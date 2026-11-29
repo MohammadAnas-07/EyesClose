@@ -115,6 +115,13 @@ describe('the built site', () => {
       expect(body, path).not.toMatch(/can wait|no hurry|go slowly/i);
       expect(body, path).not.toMatch(/(stay|stays|made|saved) (on|in) (your|this) phone|on your phone/i);
     }
+    // The description and share tags of every page, including /start, whose app text is not in its HTML.
+    for (const path of [...PAGES, '/does-not-exist']) {
+      const body = (await get(path)).body;
+      const tags = [...body.matchAll(/<meta (?:name="description"|property="og:description"|name="twitter:description") content="([^"]*)"/g)];
+      if (path !== '/does-not-exist') expect(tags.length, path).toBe(3);
+      for (const [, text] of tags) expect(text, path).not.toMatch(/(stay|stays|made|saved) (on|in) (your|this) phone|on your phone/i);
+    }
     const home = (await get('/')).body;
     expect(home).not.toContain('a locked phone');
     expect(home).toContain('such as no death certificate yet, no nominee, a joint account, or a death abroad.');
