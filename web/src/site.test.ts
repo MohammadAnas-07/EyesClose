@@ -18,6 +18,8 @@ let server: PreviewServer;
 let base: string;
 
 beforeAll(async () => {
+  // Share tags must be absolute https URLs. Locally SITE_URL falls back to http://localhost, so set it here.
+  process.env.SITE_URL = 'https://eyesclose.example';
   outDir = mkdtempSync(join(tmpdir(), 'eyesclose-site-'));
   await build({ root, configFile, logLevel: 'silent', build: { outDir, emptyOutDir: true } });
   server = await preview({ root, configFile, logLevel: 'silent', build: { outDir }, preview: { port: 0, open: false } });
@@ -176,8 +178,8 @@ describe('the built site', () => {
     }
   });
 
-  it('makes the landing page load only files from our own origin', async () => {
-    for (const path of ['/', '/data', '/help', '/help/no-nominee', '/does-not-exist']) {
+  it('makes every page load only files from our own origin', async () => {
+    for (const path of [...PAGES, '/does-not-exist']) {
       const urls = await loadedUrls((await get(path)).body);
       expect(urls.length).toBeGreaterThan(0);
       for (const url of urls) expect(url, `${path} loads ${url}`).toMatch(/^(\/(?!\/)|\.\/|data:)/);
@@ -207,6 +209,42 @@ describe('the built site', () => {
     const sitemap = (await get('/sitemap.xml')).body;
     for (const path of PAGES) expect(sitemap).toContain(`${path}</loc>`);
     expect((await fetch(`${base}/og-image.png`)).headers.get('content-type')).toBe('image/png');
+  });
+
+  it('gives every page the favicon links, and every real page the share image tags with an absolute https URL', async () => {
+    for (const path of [...PAGES, '/does-not-exist']) {
+      const head = /<head>[\s\S]*<\/head>/.exec((await get(path)).body)![0];
+      expect(head, path).toContain('<link rel="icon" href="/favicon.ico" sizes="32x32" />');
+      expect(head, path).toContain('<link rel="icon" href="/favicon.svg" type="image/svg+xml" />');
+      expect(head, path).toContain('<link rel="apple-touch-icon" href="/apple-touch-icon.png" />');
+      expect(head, path).not.toContain('href="data:,"');
+      if (path === '/does-not-exist') continue;
+      expect(head, path).toContain('<meta property="og:image" content="https://eyesclose.example/og-image.png" />');
+      expect(head, path).toContain('<meta property="og:image:width" content="1200" />');
+      expect(head, path).toContain('<meta property="og:image:height" content="630" />');
+      expect(head, path).toMatch(/<meta property="og:image:alt" content="EyesClose\. [^"]+" \/>/);
+      expect(head, path).toMatch(/<meta property="og:title" content="[^"]+" \/>/);
+      expect(head, path).toMatch(/<meta property="og:description" content="[^"]+" \/>/);
+      expect(head, path).toContain('<meta name="twitter:card" content="summary_large_image" />');
+    }
+  });
+
+  it('serves the share image at 1200 by 630 under 150 KB, and the favicons at their sizes', async () => {
+    const png = async (path: string) => {
+      const res = await fetch(base + path);
+      expect(res.headers.get('content-type'), path).toBe(path.endsWith('.ico') ? 'image/x-icon' : 'image/png');
+      return Buffer.from(await res.arrayBuffer());
+    };
+    const size = (b: Buffer) => [b.readUInt32BE(16), b.readUInt32BE(20)];
+    const og = await png('/og-image.png');
+    expect(size(og)).toEqual([1200, 630]);
+    expect(og.length).toBeLessThan(150 * 1024);
+    expect(size(await png('/apple-touch-icon.png'))).toEqual([180, 180]);
+    // favicon.ico holds one 32px PNG after a 22-byte header.
+    expect(size((await png('/favicon.ico')).subarray(22))).toEqual([32, 32]);
+    const svg = await (await fetch(`${base}/favicon.svg`)).text();
+    expect(svg).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 32 32">/);
+    expect(svg).not.toMatch(/<text|<image|href|font/);
   });
 
   it('has no broken links between our own pages', async () => {

@@ -23,14 +23,15 @@ function head(title: string, description: string, path: string): string {
     <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#ecebe7" />
     <link rel="canonical" href="%SITE_URL%${path}" />
-    <link rel="icon" href="data:," />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="EyesClose" />
     <meta property="og:title" content="${t}" />
     <meta property="og:description" content="${d}" />
     <meta property="og:url" content="%SITE_URL%${path}" />
     <meta property="og:image" content="%SITE_URL%/og-image.png" />
-    <meta property="og:image:alt" content="EyesClose. What to close after someone dies, and in what order." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="EyesClose. A free checklist of what to close after a family member dies in India, and who to contact." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${t}" />
     <meta name="twitter:description" content="${d}" />

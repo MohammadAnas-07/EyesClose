@@ -79,12 +79,20 @@ function helpFiles(): Plugin {
 function siteFiles(): Plugin {
   return {
     name: 'eyesclose-site-files',
-    // Every page preloads the one font file, so text does not swap late.
+    // Every page gets the favicons (web/public, made by scripts/make-images.mjs) and preloads the one font file,
+    // so text does not swap late.
     transformIndexHtml: (html) =>
       html
         .replaceAll('%SITE_URL%', SITE_URL)
         .replaceAll('%YEAR%', String(new Date().getFullYear()))
-        .replace('</head>', '  <link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />\n  </head>'),
+        .replace(
+          '</head>',
+          `  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  </head>`,
+        ),
     generateBundle() {
       this.emitFile({
         type: 'asset',
