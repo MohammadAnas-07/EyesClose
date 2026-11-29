@@ -29,7 +29,7 @@ Home page only: waitlist.js -> /api/waitlist    Postgres (Supabase, Mumbai)
   `content/help/*.json` into the shells in `web/help/`. A help file with a claim that lacks a source, a date or
   `verifiedBy` fails the build. Unknown `/help/...` paths get the 404 page.
 - `/start` and anything under it: the app (`web/start/index.html`, React).
-- `/data`: how we handle data. Plain HTML (`web/data/index.html`). Draft until a professional reviews it.
+- `/data`: how we handle data. Plain HTML (`web/data/index.html`). It has not been checked by a professional yet.
 - `/leave`, `/leave/done`, `/leave/check`, `/leave/error`: leave the waitlist. Plain HTML, no script. The form posts
   to `/api/leave`, which answers with a redirect (303) to one of the result pages, so it works without JavaScript.
 - Anything else: `web/404.html`, with a 404 status.

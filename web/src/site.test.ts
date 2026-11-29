@@ -109,8 +109,16 @@ describe('the built site', () => {
       'we have not sent any emails yet',
       'Supabase',
       'waitlist.js',
+      'This page has not been checked by a professional yet.',
     ])
       expect(body).toContain(text);
+  });
+
+  it('promises no professional review on any page, only says what is true now', async () => {
+    for (const path of ['/', '/help', '/help/no-nominee', '/data', '/leave']) {
+      const body = (await get(path)).body.replace(/\s+/g, ' ');
+      expect(body, path).not.toMatch(/professional will|will (be )?(review|check)|before launch/i);
+    }
   });
 
   it('serves /help and each help page as plain HTML with the CSP, and a friendly 404 for unknown slugs', async () => {
