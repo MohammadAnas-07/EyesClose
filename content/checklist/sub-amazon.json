@@ -1,15 +1,15 @@
 {
   "id": "sub-amazon",
-  "version": 3,
+  "version": 4,
   "title": "Amazon, if they had it",
-  "official": "Amazon acts only on a request from the authorised person of the estate, with a copy of the death certificate and a declaration form. Closing the account is permanent and deletes content like photos, music and books.",
+  "official": "Amazon shares account information or acts on the account only for the authorised person of the estate. If you cannot sign in with the account's email, Amazon asks for a copy of the death certificate and a declaration form showing you have authority. Closing the account is permanent and deletes content like photos, music and books.",
   "suggestion": "Save any photos or files you want to keep before asking for closure.",
   "group": "later",
   "category": "subscriptions",
   "contact": "Amazon customer service",
   "source": "https://www.amazon.in/gp/help/customer/display.html?nodeId=TzcJJiVFnIi3pG2yDA",
-  "lastChecked": "2026-11-27",
-  "confirms": "Amazon bereavement page: request from authorised person, death certificate and declaration; closure is permanent.",
+  "lastChecked": "2026-11-29",
+  "confirms": "Amazon.in bereavement page (English): authorised person of the estate only; without sign-in, death certificate and declaration form; closure is permanent and deletes content.",
   "verifiedBy": null,
   "when": [
     {
