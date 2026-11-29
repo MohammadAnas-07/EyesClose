@@ -152,6 +152,12 @@ describe('the built site', () => {
     for (const id of anchors) expect(body, id).toContain(`id="${id}"`);
   });
 
+  it('says plainly that nothing is checked yet, without naming a lawyer or CA or saying anyone is on it', async () => {
+    const home = (await get('/')).body.replace(/\s+/g, ' ');
+    expect(home).toContain('Nothing here has been checked by a professional yet.');
+    expect(home).not.toMatch(/lawyer and a chartered|chartered accountant|working on it/i);
+  });
+
   it('never says things can wait, and does not tie answers to a phone', async () => {
     for (const path of ['/', '/help', '/help/no-nominee', '/data']) {
       const body = (await get(path)).body;
