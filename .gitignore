@@ -34,3 +34,6 @@ screenshots/
 
 # Review memos. Not committed.
 docs/reviews/
+
+# Made by npm run review-packet:pdf
+docs/REVIEW_PACKET.pdf

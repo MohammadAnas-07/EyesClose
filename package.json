@@ -18,6 +18,7 @@
     "build": "npm run build --workspaces",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build",
     "review-packet": "node scripts/review-packet.mjs",
+    "review-packet:pdf": "node scripts/review-packet-pdf.mjs",
     "db:up": "docker compose up -d db",
     "db:down": "docker compose down",
     "db:migrate": "npm run migrate -w server -- up"
