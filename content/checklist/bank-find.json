@@ -1,15 +1,15 @@
 {
   "id": "bank-find",
-  "version": 2,
+  "version": 3,
   "title": "Find their bank accounts",
-  "official": null,
+  "official": "RBI's UDGAM portal lets a registered user search for unclaimed deposits at many banks in one place. It covers only accounts that have moved to RBI's DEA Fund, and not every bank is on it. You search with the account holder's name, the bank, and one detail such as PAN or date of birth, or their address. You register with your name and mobile number. The money can be claimed only from the bank.",
   "suggestion": "Look for passbooks, cheque books, bank letters and bank messages on their phone. Then tell each bank about the death.",
   "group": "first-7-days",
   "category": "bank",
   "contact": null,
-  "source": null,
-  "lastChecked": null,
-  "confirms": null,
+  "source": "https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3579",
+  "lastChecked": "2026-11-29",
+  "confirms": "RBI FAQ on UDGAM: registered users search unclaimed deposits in the DEA Fund across many banks; not all banks are on it; claims only from the bank.",
   "verifiedBy": null,
   "when": [
     {

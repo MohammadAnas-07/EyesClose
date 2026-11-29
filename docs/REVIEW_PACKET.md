@@ -73,13 +73,14 @@ checked that page. "What the source says" is our note of the source's own words.
 | Help: If police or a post-mortem are involved (/help/police-case) | When a woman dies within seven years of her marriage, a relative can ask for this medical examination. | https://training.delhipolice.gov.in/PDF/PublicData/NOTICE_20240614145643825.pdf | 2026-11-27 | BNSS Section 194(3)(iii): death of a woman within seven years of marriage "and any relative of the woman has made a request in this behalf". |
 | Help: If police or a post-mortem are involved (/help/police-case) | For LIC's accident benefit, papers like the FIR and the post-mortem report are normally asked for. | https://licindia.in/web/guest/claims-settlement-requirements | 2026-11-27 | LIC claims requirements, Double Accident Benefit Claims: "documents like FIR, Post-mortem Report are insisted upon". |
 
-### Checklist items (23 claims from 33 items)
+### Checklist items (24 claims from 33 items)
 
 | Where | Claim | Source | Checked | What the source says |
 | --- | --- | --- | --- | --- |
 | Checklist: Axis Bank accounts | Axis Bank asks for its death claim form, the death certificate and the nominee's or survivor's ID document. The papers are different when there is no nominee or joint holder, and above Rs. 15 lakh. | https://www.axis.bank.in/docs/default-source/default-document-library/documents-required-for-settlement-of-deceased-accounts-bank-deposits.pdf | 2026-11-27 | Axis PDF: claim form, death certificate, OVD of nominee/survivor; separate lists without nomination up to and above 15 lakh. |
 | Checklist: Bank of Baroda accounts | The papers needed depend on whether there is a nominee. With a nominee, the nominee signs the claim form (Annex I-A). | https://bankofbaroda.bank.in/personal-banking/other-services/settlement-of-claims | 2026-11-27 | BoB page: separate "With Nomination" and "Without Nomination" lists; nominee signs claim form in Annex I-A. |
 | Checklist: Canara Bank accounts | You can submit the claim on Canara Bank's online death claim portal, or give the documents to the branch, which enters them for you. The original documents go to the branch before the money is paid. | https://www.canarabank.bank.in/documents/d/guest/5-death-claim-settlement-policy | 2026-11-27 | Canara policy PDF: claim online through the death claim portal, or documents at branch updated in the portal by staff. |
+| Checklist: Find their bank accounts | RBI's UDGAM portal lets a registered user search for unclaimed deposits at many banks in one place. It covers only accounts that have moved to RBI's DEA Fund, and not every bank is on it. You search with the account holder's name, the bank, and one detail such as PAN or date of birth, or their address. You register with your name and mobile number. The money can be claimed only from the bank. | https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3579 | 2026-11-29 | RBI FAQ on UDGAM: registered users search unclaimed deposits in the DEA Fund across many banks; not all banks are on it; claims only from the bank. |
 | Checklist: HDFC Bank accounts | A nominee needs the claim form (Annex I-A), the death certificate and their own ID document. The papers are different when there is no nominee. | https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/our-corporate-commitment/Deceased_Claim_Process_CASA_and_Deposits.pdf | 2026-11-27 | HDFC process PDF: nominee documents are death certificate, OVD of nominee and claim application in Annex I-A. |
 | Checklist: ICICI Bank accounts | ICICI Bank's page has the claim forms to download. The papers needed depend on whether there is a nominee, and, when there is none, on the amount. | https://www.icici.bank.in/deceased-claim-policy-and-forms | 2026-11-27 | ICICI page: Annex 1 and Annex 2 claim forms; papers split by nominee status and, without one, by amount. |
 | Checklist: Kotak Mahindra Bank accounts | Download the claim form from Kotak's page. When you hand in documents at the branch, collect the Service Request number so you can track the claim. | https://www.kotak.bank.in/en/customer-service/important-customer-information/deceased-claim.html | 2026-11-27 | Kotak page: "Download the Claim Form"; collect the Service Request number when submitting documents at the branch. |
@@ -133,7 +134,6 @@ These were not confirmed from an official page, so they are not stated as fact i
 - Help: If police or a post-mortem are involved. Compensation claims after a road accident (Motor Accident Claims Tribunal). (left out of the page)
 - Help: If police or a post-mortem are involved. What other insurers, apart from LIC's accident benefit, ask for after an unnatural death. (left out of the page)
 - Help: If police or a post-mortem are involved. The official text of section 194 of the Bharatiya Nagarik Suraksha Sanhita. India Code and the Home Ministry site did not load when we tried. (left out of the page)
-- Checklist: Find their bank accounts. No official page found yet; the app shows "Source needed".
 - Checklist: Crypto and online investments. No official page found yet; the app shows "Source needed".
 - Checklist: Other email and social accounts. No official page found yet; the app shows "Source needed".
 - Checklist: Airtel mobile number. No official page found yet; the app shows "Source needed".
@@ -257,4 +257,5 @@ These are marked in the app as our own suggestion, not from an official page.
 - https://www.mea.gov.in/transfer-of-mortal-remains.htm
 - https://www.myvi.in/help-support/faqs/how-to-change-sim-card-owner-name
 - https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12300
+- https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3579
 - https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12901&Mode=0
