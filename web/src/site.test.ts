@@ -140,6 +140,20 @@ describe('the built site', () => {
     expect(body.indexOf('id="letter"')).toBeLessThan(body.indexOf('id="harder"'));
   });
 
+  it('gives each "How it works" step a decorative inline icon with no outside references', async () => {
+    const body = (await get('/')).body;
+    const section = /<section aria-labelledby="how"[\s\S]*?<\/section>/.exec(body)![0];
+    const icons = [...section.matchAll(/<span class="step-icon">(<svg[\s\S]*?<\/svg>)<\/span>/g)].map((m) => m[1]!);
+    expect(icons).toHaveLength(3);
+    for (const svg of icons) {
+      expect(svg).toContain('viewBox="0 0 24 24"');
+      expect(svg).toContain('stroke="currentColor"');
+      expect(svg).toContain('stroke-width="1.5"');
+      expect(svg).toContain('aria-hidden="true"');
+      expect(svg).not.toMatch(/href|url\(|#[0-9a-f]{3,6}\b|<image|<use/i);
+    }
+  });
+
   it('has a native FAQ: five <details name="faq"> rows, summary first, no script needed', async () => {
     const body = (await get('/')).body;
     const rows = [...body.matchAll(/<details name="faq" class="faq-item">\s*<summary>/g)];
