@@ -109,8 +109,16 @@ describe('the built site', () => {
       'we have not sent any emails yet',
       'Supabase',
       'waitlist.js',
+      'This page has not been checked by a professional yet.',
     ])
       expect(body).toContain(text);
+  });
+
+  it('promises no professional review on any page, only says what is true now', async () => {
+    for (const path of ['/', '/help', '/help/no-nominee', '/data', '/leave']) {
+      const body = (await get(path)).body.replace(/\s+/g, ' ');
+      expect(body, path).not.toMatch(/professional will|will (be )?(review|check)|before launch/i);
+    }
   });
 
   it('serves /help and each help page as plain HTML with the CSP, and a friendly 404 for unknown slugs', async () => {
@@ -150,6 +158,12 @@ describe('the built site', () => {
     expect(anchors).toEqual(new Set(['main', 'how', 'today', 'harder', 'faq']));
     expect(body).toContain('href="/help"');
     for (const id of anchors) expect(body, id).toContain(`id="${id}"`);
+  });
+
+  it('says plainly that nothing is checked yet, without naming a lawyer or CA or saying anyone is on it', async () => {
+    const home = (await get('/')).body.replace(/\s+/g, ' ');
+    expect(home).toContain('Nothing here has been checked by a professional yet.');
+    expect(home).not.toMatch(/lawyer and a chartered|chartered accountant|working on it/i);
   });
 
   it('never says things can wait, and does not tie answers to a phone', async () => {
