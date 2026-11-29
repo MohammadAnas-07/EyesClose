@@ -48,7 +48,7 @@ clears it. (An opt-in "save on this device" may come later; see prd.md open ques
 
 Only small endpoints, and none of them touch case data:
 
-- **Waitlist (built):** `POST /api/waitlist` takes JSON with exactly `email`, `consent` and `website` (a
+- **Waitlist (built):** `POST /api/waitlist` takes JSON with exactly `email`, `consent` and `extra` (a
   honeypot people never see). `POST /api/leave` takes a plain form with only `email` and deletes the row. Both
   accept same-origin requests only (`Sec-Fetch-Site: same-origin`, or an exact `Origin` match; `Origin: null` is
   refused), 1 KB bodies, and give the same answer whether or not the address is on the list. Rate limits are in

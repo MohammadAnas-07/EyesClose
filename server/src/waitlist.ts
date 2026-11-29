@@ -16,8 +16,8 @@ export interface WaitlistStore {
 
 export const MAX_EMAIL_LENGTH = 254;
 export const MAX_BODY_BYTES = 1024;
-/** The only fields the landing page may send. `website` is the honeypot: people never see it, bots fill it. */
-export const JOIN_FIELDS = ['email', 'consent', 'website'] as const;
+/** The only fields the landing page may send. `extra` is the honeypot: people never see it, bots fill it. Its name means nothing to autofill. */
+export const JOIN_FIELDS = ['email', 'consent', 'extra'] as const;
 
 // The HTML spec's email pattern (what <input type="email"> checks), plus at least one dot in the domain.
 // ASCII only, so look-alike letters cannot make a second copy of an address. No nested repeats, so no ReDoS,
@@ -156,7 +156,7 @@ export function createHandlers(deps: Deps) {
       if (!Object.keys(fields).every((k) => (JOIN_FIELDS as readonly string[]).includes(k))) return rejected(400);
 
       // A bot filled the hidden field: say yes, store nothing.
-      if (typeof fields.website === 'string' && fields.website !== '') return json(200, { ok: true });
+      if (typeof fields.extra === 'string' && fields.extra !== '') return json(200, { ok: true });
       if (fields.consent !== true) return json(400, { error: 'consent' });
       const email = cleanEmail(fields.email);
       if (!email) return json(400, { error: 'email' });

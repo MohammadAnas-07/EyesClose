@@ -55,8 +55,8 @@ describe('the waitlist form', () => {
     expect(init.credentials).toBe('omit');
     expect(init.headers).toEqual({ 'Content-Type': 'application/json' });
     const body = JSON.parse(init.body as string) as Record<string, unknown>;
-    expect(Object.keys(body).sort()).toEqual(['consent', 'email', 'website']);
-    expect(body).toEqual({ email: 'Test.Person@Example.com', consent: true, website: '' });
+    expect(Object.keys(body).sort()).toEqual(['consent', 'email', 'extra']);
+    expect(body).toEqual({ email: 'Test.Person@Example.com', consent: true, extra: '' });
   });
 
   it('shows "sending", then the success message, and moves focus to it', async () => {
@@ -134,7 +134,7 @@ describe('the waitlist form', () => {
   });
 
   it('has a hidden honeypot that people cannot reach', () => {
-    const trap = document.getElementById('waitlist-website')!;
+    const trap = document.getElementById('waitlist-extra')!;
     expect(trap.getAttribute('tabindex')).toBe('-1');
     expect(trap.closest('[aria-hidden="true"]')).not.toBeNull();
     expect(trap.closest('.honeypot')).not.toBeNull();

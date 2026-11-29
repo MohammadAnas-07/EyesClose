@@ -369,8 +369,9 @@
                 <p id="waitlist-email-error" class="text-error empty:hidden"></p>
               </div>
               <div class="honeypot" aria-hidden="true">
-                <label for="waitlist-website">Leave this empty</label>
-                <input id="waitlist-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+                <label for="waitlist-extra">Leave this empty</label>
+                <!-- A name autofill does not know, and password managers told to skip it, so a real person's browser never fills it. -->
+                <input id="waitlist-extra" name="extra" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" />
               </div>
               <div class="flex flex-col gap-2">
                 <div class="flex items-start gap-3">

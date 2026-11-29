@@ -52,7 +52,7 @@ keyword, a wildcard or a third-party origin, or drops Trusted Types, `form-actio
 - `server/src/outbound.test.ts`: the server has one runtime dependency (`pg`), no email package is in the
   lockfile, and server code makes no network calls of its own.
 - `web/src/waitlist.test.ts`: the real form and `waitlist.js`. One request, to `/api/waitlist`, with only
-  `email`, `consent` and `website`. Every state: empty, invalid, sending, success, server error (address kept),
+  `email`, `consent` and `extra`. Every state: empty, invalid, sending, success, server error (address kept),
   too many tries, offline.
 Any change to the CSP needs a reason in the PR.
 

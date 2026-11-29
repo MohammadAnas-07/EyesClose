@@ -77,7 +77,7 @@ describe('cleanEmail', () => {
 describe('POST /api/waitlist', () => {
   it('stores a good address, lowercased', async () => {
     const { handlers, emails } = setup();
-    const res = await handlers.join(join({ email: 'New.Person@Example.com', consent: true, website: '' }));
+    const res = await handlers.join(join({ email: 'New.Person@Example.com', consent: true, extra: '' }));
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true });
     expect([...emails]).toEqual(['new.person@example.com']);
@@ -95,7 +95,7 @@ describe('POST /api/waitlist', () => {
 
   it('drops a filled honeypot quietly', async () => {
     const { handlers, emails } = setup();
-    const res = await handlers.join(join({ email: 'bot@example.com', consent: true, website: 'http://spam.example' }));
+    const res = await handlers.join(join({ email: 'bot@example.com', consent: true, extra: 'http://spam.example' }));
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true });
     expect(emails.size).toBe(0);
@@ -145,7 +145,7 @@ describe('POST /api/waitlist', () => {
 
   it('rejects a big body', async () => {
     const { handlers, emails } = setup();
-    const big = JSON.stringify({ email: 'a@example.com', consent: true, website: 'x'.repeat(5000) });
+    const big = JSON.stringify({ email: 'a@example.com', consent: true, extra: 'x'.repeat(5000) });
     expect((await handlers.join(join(big))).status).toBe(413);
     expect((await handlers.join(join('{}', { 'content-length': '999999' }))).status).toBe(413);
     expect(emails.size).toBe(0);

@@ -151,7 +151,7 @@ describe.skipIf(!url)('the waitlist table', () => {
           new Request('https://eyesclose.test/api/waitlist', {
             method: 'POST',
             headers: { 'content-type': 'application/json', 'sec-fetch-site': 'same-origin' },
-            body: JSON.stringify({ email, consent: true, website: '' }),
+            body: JSON.stringify({ email, consent: true, extra: '' }),
           }),
         );
       const leave = (email: string) =>

@@ -64,7 +64,7 @@ describe('the no-network rule', () => {
   it('keeps the payload to email, consent and the honeypot', () => {
     const code = readFileSync(join(root, NETWORK_EXCEPTION), 'utf8');
     expect(code.match(/JSON\.stringify\(\{[^}]*\}\)/g)).toEqual([
-      'JSON.stringify({ email: email.value.trim(), consent: consent.checked, website: website.value })',
+      'JSON.stringify({ email: email.value.trim(), consent: consent.checked, extra: extra.value })',
     ]);
   });
 });

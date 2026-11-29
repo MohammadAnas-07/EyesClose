@@ -9,7 +9,7 @@
   if (!form || !done) return;
   var email = form.elements.namedItem('email');
   var consent = form.elements.namedItem('consent');
-  var website = form.elements.namedItem('website');
+  var extra = form.elements.namedItem('extra');
   var emailError = document.getElementById('waitlist-email-error');
   var consentError = document.getElementById('waitlist-consent-error');
   var status = document.getElementById('waitlist-status');
@@ -89,7 +89,7 @@
     fetch('/api/waitlist', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email.value.trim(), consent: consent.checked, website: website.value }),
+      body: JSON.stringify({ email: email.value.trim(), consent: consent.checked, extra: extra.value }),
       credentials: 'omit',
       cache: 'no-store',
       referrerPolicy: 'no-referrer',
