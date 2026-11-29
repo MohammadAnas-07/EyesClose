@@ -10,6 +10,7 @@ Run everything with `npm run check` from the repo root.
 | Component | Vitest + Testing Library (jsdom) | `web/src/**/*.test.tsx` | `npm run test` |
 | Content | Vitest (planned) | checks every file in `content/` has `source`, `lastChecked`, `verifiedBy`, `version` | `npm run test` |
 | End to end (planned) | agent-browser or Playwright | `e2e/` | to be added |
+| Database | Vitest against Postgres | `server/src/db.test.ts`: roles, RLS, join and leave | `npm run test` (needs `DATABASE_URL`; CI sets `REQUIRE_DB=1`) |
 | Lint rules | ESLint | no network calls in form and letter code | `npm run lint` |
 
 ## Test data
@@ -42,6 +43,17 @@ Layer 3 is still to come; it needs the letters and PDFs.
 
 `web/src/csp.test.ts` reads `vercel.json` and fails if the CSP loses `default-src 'none'`, gains any `unsafe-`
 keyword, a wildcard or a third-party origin, or drops Trusted Types, `form-action 'none'` or `frame-ancestors 'none'`.
+`/leave` is the one path with `form-action 'self'`, and the test checks that this is its only difference.
+
+## Waitlist tests
+
+- `server/src/waitlist.test.ts`: good and bad addresses, script tags, long strings, wrong content type, big
+  bodies, other origins, extra fields, honeypot, duplicates, rate limits, and that logs hold no address.
+- `server/src/outbound.test.ts`: the server has one runtime dependency (`pg`), no email package is in the
+  lockfile, and server code makes no network calls of its own.
+- `web/src/waitlist.test.ts`: the real form and `waitlist.js`. One request, to `/api/waitlist`, with only
+  `email`, `consent` and `website`. Every state: empty, invalid, sending, success, server error (address kept),
+  too many tries, offline.
 Any change to the CSP needs a reason in the PR.
 
 ## Manual phone test (before each release)

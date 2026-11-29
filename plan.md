@@ -27,7 +27,10 @@ This is a backlog, not an order of work. Chunks and their order are decided by t
 
 - [x] Content schema check in CI (source, lastChecked, verifiedBy required).
 - [x] "Not yet checked by a professional" label for unverified items.
-- [ ] Waitlist button ("I want the full pack"): email and consent only, Resend confirmation, deletion on request.
+- [x] Waitlist (chunk 6): a section on the home page, email and consent only, stored in Supabase (Mumbai),
+      deleted on `/leave`. No email is sent yet and addresses are not verified.
+- [ ] Sending waitlist emails: its own chunk, with a domain, a sending service and a confirmation step. It can
+      email the addresses already on the list.
 - [ ] Feedback form with consent.
 - [ ] First-party event counter (event names only).
 - [ ] Network test that proves form data is never sent (see docs/test.md).
