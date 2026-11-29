@@ -29,10 +29,13 @@ These are the real rules for the project. CLAUDE.md is ignored by git and only p
 - Calm, gentle and kind. Never rude, cold or pushy.
 - One short, gentle line of condolence at the start. Do not repeat it on every screen.
 - No urgency tricks: no countdowns, no "act now", no red alarm wording, no fake scarcity.
-- No upsell on the first screens. The waitlist button appears only after the user has their free checklist.
+- No upsell. The waitlist is one quiet section near the end of the home page. It never appears inside /start,
+  the checklist, the letters or the help pages.
 - Everyday words, not formal ones. Say "the person who died" or "your family member", not "the deceased",
   on screen. ("Deceased" is fine inside letters to banks, where it is the expected word.)
-- Tell people what they can do now, and reassure them that it is fine to go slowly.
+- Tell people what they can do now. Stay calm and kind, but never say that things can wait or that there is no
+  hurry: some steps have real time limits (telling the insurer early, 30 days for a vehicle, 21 days to register
+  a death). State a time limit plainly, without alarm.
 - Motion is calm and minimal. Honour prefers-reduced-motion.
 
 ## Privacy rules

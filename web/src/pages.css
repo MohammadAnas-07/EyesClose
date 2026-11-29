@@ -14,6 +14,15 @@
     top: 1rem;
   }
 
+  /* The waitlist honeypot: off screen, so people never see it. Bots that fill every field fill it. */
+  .honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
   .step-number {
     display: inline-flex;
     flex-shrink: 0;

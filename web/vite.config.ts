@@ -1,5 +1,6 @@
 /// <reference types="vitest/config" />
 import { readdirSync, readFileSync } from 'node:fs';
+import type { IncomingMessage, ServerResponse } from 'node:http';
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -19,11 +20,16 @@ import type { Letter } from './src/features/letters/content';
 import { letterPreview, PREVIEW_MARK } from './src/features/letters/preview';
 
 interface VercelConfig {
-  headers: { headers: { key: string; value: string }[] }[];
+  headers: { source: string; headers: { key: string; value: string }[] }[];
   rewrites: { source: string; destination: string }[];
 }
 const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')) as VercelConfig;
-const productionHeaders = Object.fromEntries(vercel.headers[0]!.headers.map((h) => [h.key, h.value]));
+
+/** The headers vercel.json gives a path. Our header sources are plain regular expressions, such as "/((?!leave).*)". */
+export function productionHeadersFor(path: string): Record<string, string> {
+  const rules = vercel.headers.filter((rule) => new RegExp(`^${rule.source}$`).test(path));
+  return Object.fromEntries(rules.flatMap((rule) => rule.headers.map((h) => [h.key, h.value])));
+}
 
 /**
  * The public address used in canonical links, share tags, robots.txt and the sitemap.
@@ -48,7 +54,9 @@ const bankLetter = JSON.parse(
 ) as Letter;
 
 /** The real pages, for the sitemap. The 404 page is left out on purpose. */
-export const PAGES = ['/', '/start', '/data', '/help', ...helpPages.map((p) => `/help/${p.slug}`)];
+export const PAGES = ['/', '/start', '/data', '/help', ...helpPages.map((p) => `/help/${p.slug}`), '/leave'];
+/** The pages /api/leave sends people to. Not in the sitemap. */
+export const LEAVE_RESULTS = ['/leave/done', '/leave/check', '/leave/error'];
 
 /** Fills the /help page shells (web/help/index.html and web/help/<slug>/index.html), the shared footer and the home page cards from content/help. */
 function helpFiles(): Plugin {
@@ -120,6 +128,33 @@ function rewriteFor(url: string): string | null {
 }
 
 /**
+ * Runs the server functions (api/*.ts on Vercel) on the same origin, so the waitlist works in `npm run dev` and
+ * `vite preview`. Loaded only when a request comes in, so the database driver never enters the web build.
+ */
+async function apiFunction(req: IncomingMessage, res: ServerResponse): Promise<boolean> {
+  const path = req.url?.split('?')[0];
+  const name = path === '/api/waitlist' ? 'join' : path === '/api/leave' ? 'leave' : null;
+  if (!name) return false;
+  if (req.method !== 'POST') {
+    res.statusCode = 405;
+    res.end();
+    return true;
+  }
+  const chunks: Buffer[] = [];
+  for await (const chunk of req) chunks.push(chunk as Buffer);
+  const headers = new Headers();
+  for (const [key, value] of Object.entries(req.headers)) if (typeof value === 'string') headers.set(key, value);
+  const { handlers } = await import('../server/src/app');
+  const response = await handlers[name](
+    new Request(`http://${req.headers.host}${req.url}`, { method: 'POST', headers, body: Buffer.concat(chunks) }),
+  );
+  res.statusCode = response.status;
+  response.headers.forEach((value, key) => res.setHeader(key, value));
+  res.end(Buffer.from(await response.arrayBuffer()));
+  return true;
+}
+
+/**
  * `vite preview` routes like Vercel: the same rewrites, and 404.html for anything else.
  * The dev server gets the same rewrites (not the CSP, which would block Vite's dev scripts), so /start, /data
  * and /help work in `npm run dev` too.
@@ -128,6 +163,9 @@ function vercelRouting(): Plugin {
   return {
     name: 'eyesclose-vercel-routing',
     configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        apiFunction(req, res).then((handled) => handled || next(), next);
+      });
       server.middlewares.use((req, _res, next) => {
         const target = rewriteFor(req.url ?? '/');
         if (target) req.url = target;
@@ -136,8 +174,11 @@ function vercelRouting(): Plugin {
     },
     configurePreviewServer(server) {
       server.middlewares.use((req, res, next) => {
-        for (const [key, value] of Object.entries(productionHeaders)) res.setHeader(key, value);
+        apiFunction(req, res).then((handled) => handled || next(), next);
+      });
+      server.middlewares.use((req, res, next) => {
         const path = req.url?.split('?')[0] ?? '/';
+        for (const [key, value] of Object.entries(productionHeadersFor(path))) res.setHeader(key, value);
         const target = rewriteFor(path);
         // Like Vercel: rewrites first, then a folder's index.html.
         if (target) req.url = target;
@@ -171,13 +212,14 @@ export default defineConfig({
         notFound: resolve(import.meta.dirname, '404.html'),
         help: resolve(import.meta.dirname, 'help/index.html'),
         ...Object.fromEntries(helpPages.map((p) => [`help-${p.slug}`, resolve(import.meta.dirname, 'help', p.slug, 'index.html')])),
+        ...Object.fromEntries(['/leave', ...LEAVE_RESULTS].map((p) => [p.slice(1).replace('/', '-'), resolve(import.meta.dirname, `${p.slice(1)}/index.html`)])),
       },
     },
   },
   // Checklist and letter content lives in ../content and is bundled at build time.
   server: { fs: { allow: ['..'] } },
-  // `vite preview` sends the same security headers as production (vercel.json), so the CSP is tested locally.
-  preview: { headers: productionHeaders },
+  // `vite preview` sends the same security headers as production (vercel.json, per path, in vercelRouting above),
+  // so the CSP is tested locally.
   test: {
     environment: 'jsdom',
     globals: true,

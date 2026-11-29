@@ -154,11 +154,11 @@ Items marked "Decided" were settled by the project owner. The others are still o
    **Decided 2026-11-27: yes, from day one.** A clear consent checkbox (not pre-ticked), a short privacy
    notice, a way to ask for deletion, and as few fields as possible. Ask the lawyer to confirm the wording.
 7. **Is a backend needed for the MVP, and which database and region?** **Decided 2026-11-27: Supabase in
-   Mumbai (ap-south-1), with Row Level Security on, and insert-only for the waitlist.** A very small backend
+   Mumbai (ap-south-1), with Row Level Security on.** A very small backend
    (Vercel serverless functions in Node and TypeScript) handles only the waitlist, feedback and counters.
-   RLS is enabled on every table. The public role may only insert into the waitlist; it cannot read, update
-   or delete rows. Reading and deleting (for deletion requests) happen only with the server-side key, never
-   from the browser. Docker Postgres for local work. (Neon had no India region on 2026-11-27.)
+   RLS is enabled on every table. The public roles (anon, authenticated) have no access to the waitlist at all:
+   no insert, read, update or delete. Only the server writes, through its own database role, and the browser
+   never talks to the database. (Updated 2026-11-29 in chunk 6; see docs/database.md.) Docker Postgres for local work. (Neon had no India region on 2026-11-27.)
 8. **Should the app work fully offline after the first visit (PWA)?** **Decided 2026-11-27: yes.** A service
    worker caches the app, the content and the PDF library. The waitlist and feedback forms say
    "You are offline. Please try again later."

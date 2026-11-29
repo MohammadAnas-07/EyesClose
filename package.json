@@ -13,7 +13,7 @@
   "scripts": {
     "dev": "npm run dev -w web",
     "lint": "eslint .",
-    "typecheck": "npm run typecheck --workspaces",
+    "typecheck": "npm run typecheck --workspaces && tsc -p api --noEmit",
     "test": "npm run test --workspaces",
     "build": "npm run build --workspaces",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build",

@@ -35,7 +35,8 @@ function main(args) {
   const bin = path.resolve(path.dirname(pkgPath), binRel);
   const result = spawnSync(
     process.execPath,
-    [bin, '-m', path.resolve(here, '../migrations'), '-j', 'sql', ...args],
+    // The migrations table lives in its own schema, so Supabase's default grants on public never reach it.
+    [bin, '-m', path.resolve(here, '../migrations'), '-j', 'sql', '--migrations-schema', 'migrations', '--create-migrations-schema', ...args],
     { stdio: 'inherit', env: { ...process.env, DATABASE_URL: databaseUrl } },
   );
   return result.status ?? 1;

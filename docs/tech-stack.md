@@ -16,14 +16,16 @@ Last updated 2026-11-29.
 | pdf-lib (planned) | Makes PDFs in the browser. Built-in Helvetica, so no font download. Lazy loaded. See prd.md open question 4. |
 | Vitest + Testing Library | Unit and component tests, same config as Vite. |
 | ESLint (typescript-eslint, react-hooks) | Lint. Also enforces "no network calls" in form, letter and help code, and in `web/public/menu.js`. |
+| `web/public/waitlist.js` (our own, about 130 lines) | Runs the waitlist form on the home page: checks the fields, sends one POST to our own `/api/waitlist` with the email, the tick and the honeypot, and shows each state. The only file ESLint lets call `fetch`. Loaded only on the home page. |
 | `web/public/menu.js` (our own, about 20 lines) | The only script on the plain HTML pages. Closes the home page's phone menu after a link is tapped, or on Escape. It reads nothing and sends nothing. The menu is a `<details>`, so it still works if the file does not load. Served from our own origin, so the CSP stays `script-src 'self'`. |
 | `scripts/make-images.mjs` | Makes the share image `web/public/og-image.png` (1200 by 630, from `scripts/share-image.html`) and the favicon fallbacks `favicon.ico` (32px) and `apple-touch-icon.png` (180px, both from `web/public/favicon.svg`) in headless Chrome. No dependency: it uses the Chrome that agent-browser installed, or the one in `CHROME`. Run it again after changing a source: `node scripts/make-images.mjs`. Commit the files it writes. |
 | `scripts/review-packet.mjs` | Builds `docs/REVIEW_PACKET.md` from `content/` (`npm run review-packet`). A test fails if the packet is out of date. |
-| Node.js + TypeScript (`server/`) | Only for the waitlist, feedback and counters. Plain functions, deployed as Vercel functions. |
+| Node.js + TypeScript (`server/`, `api/`) | Only for the waitlist (built), feedback and counters (planned). Plain functions with Web `Request` and `Response`, re-exported from `api/` as Vercel functions in Mumbai (`bom1`). |
+| pg (node-postgres) | The server's only runtime dependency. Parameterised queries only. |
 | node-pg-migrate | Plain SQL migrations for the small database. |
 | Postgres 17 in Docker | Local database. Mirrors production. |
-| Supabase (Mumbai, ap-south-1) | Recommended production database, used only as plain Postgres. Neon had no India region on 2026-11-27. See prd.md open question 7. |
-| Resend | Waitlist confirmation email only. |
+| Supabase (Mumbai, ap-south-1) | Production database for the waitlist, used only as plain Postgres. The Supabase API keys and Data API are not used. Neon had no India region on 2026-11-27. See prd.md open question 7 and docs/database.md. |
+| No email service | Dropped on 2026-11-29: there is no domain yet, and no email is sent. A later chunk adds sending with a confirmation step. |
 | Vercel | Hosting. Security headers (CSP) are set in `vercel.json`. |
 | GitHub Actions | CI: lint, type check, tests, build. |
 

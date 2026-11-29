@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>How we handle your data | EyesClose</title>
-    <meta name="description" content="What EyesClose does with your answers and letters: they stay on your device. What our hosting provider records, and for how long." />
+    <meta name="description" content="What EyesClose does with your answers and letters: they stay on your device. What the waitlist stores, and what our hosting provider records." />
     <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#ecebe7" />
     <link rel="canonical" href="%SITE_URL%/data" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="EyesClose" />
     <meta property="og:title" content="How we handle your data | EyesClose" />
-    <meta property="og:description" content="What EyesClose does with your answers and letters: they stay on your device. What our hosting provider records, and for how long." />
+    <meta property="og:description" content="What EyesClose does with your answers and letters: they stay on your device. What the waitlist stores, and what our hosting provider records." />
     <meta property="og:url" content="%SITE_URL%/data" />
     <meta property="og:image" content="%SITE_URL%/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -19,7 +19,7 @@
     <meta property="og:image:alt" content="EyesClose. A free checklist of what to close after a family member dies in India, and who to contact." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="How we handle your data | EyesClose" />
-    <meta name="twitter:description" content="What EyesClose does with your answers and letters: they stay on your device. What our hosting provider records, and for how long." />
+    <meta name="twitter:description" content="What EyesClose does with your answers and letters: they stay on your device. What the waitlist stores, and what our hosting provider records." />
     <meta name="twitter:image" content="%SITE_URL%/og-image.png" />
     <link rel="stylesheet" href="/src/index.css" />
   </head>
@@ -39,7 +39,8 @@
             Draft. A professional will review this page before launch.
           </p>
           <p class="text-lg">
-            Short version: what you type into EyesClose stays on your device. We do not receive it and we do not keep it.
+            Short version: what you type into the checklist and the letters stays on your device. We do not receive it
+            and we do not keep it. The only thing we keep is an email address, and only if you join the waitlist.
           </p>
         </div>
 
@@ -61,6 +62,31 @@
           </p>
         </section>
 
+        <section aria-labelledby="waitlist" class="flex flex-col gap-3">
+          <h2 id="waitlist" class="text-xl sm:text-2xl">The waitlist</h2>
+          <p>
+            The checklist and the letters send nothing. The waitlist on the home page is separate, and joining it is your
+            choice. If you join, we store two things: your email address, and the time you ticked the box to agree. The
+            database also notes when the row was made. Nothing else: no name, no answers, no IP address.
+          </p>
+          <p>
+            We keep your address for as long as you stay on the list. You can delete it at any time on the
+            <a href="/leave" class="text-link">leave page</a>. That deletes the row itself; we do not keep a copy.
+          </p>
+          <p>
+            We do not check that an address is real or belongs to the person who typed it, and we have not sent any
+            emails yet. If we start sending them, we will first ask each address to confirm, and say so on this page.
+          </p>
+          <p>
+            The address is stored by Supabase, a database service. We chose its Mumbai, India region for this. On the
+            way, it passes through our own small server code at Vercel, set to run in Mumbai too. Nobody else gets it,
+            and we do not use it for anything except the emails you agreed to.
+          </p>
+          <p class="flex flex-col gap-1">
+            <a href="https://supabase.com/privacy" rel="noopener noreferrer" class="text-link self-start">Supabase privacy policy</a>
+          </p>
+        </section>
+
         <section aria-labelledby="none" class="flex flex-col gap-3">
           <h2 id="none" class="text-xl sm:text-2xl">What we do not use</h2>
           <p>
@@ -68,9 +94,16 @@
             The pages load files only from our own site.
           </p>
           <p>
-            The home page has one small script of our own, menu.js. It closes the phone menu after you tap a link in it.
-            It does not read anything you type and does not send anything. The help pages and this page have no script.
+            The home page has two small scripts of our own, both loaded from our own site:
           </p>
+          <ul class="flex list-disc flex-col gap-2 pl-5 marker:text-ink-soft">
+            <li>menu.js closes the phone menu after you tap a link in it. It reads nothing and sends nothing.</li>
+            <li>
+              waitlist.js runs the waitlist form. When you press the button, it sends your email address and the tick to
+              our own server, and nothing else. It does not run anywhere else on the site.
+            </li>
+          </ul>
+          <p>The checklist app at /start runs its own code and sends nothing. The help pages, the leave page and this page have no script.</p>
         </section>
 
         <section aria-labelledby="links" class="flex flex-col gap-3">
@@ -103,12 +136,12 @@
         <section aria-labelledby="later" class="flex flex-col gap-3">
           <h2 id="later" class="text-xl sm:text-2xl">If this changes</h2>
           <p>
-            If we ever add something that collects data, such as a way to ask for updates by email, it will ask first,
-            collect as little as it can, and be described on this page before it goes live.
+            If we ever add something else that collects data, or start sending emails, it will ask first, collect as
+            little as it can, and be described on this page before it goes live.
           </p>
         </section>
 
-        <p class="text-sm text-ink-soft">Last updated 27 November 2026.</p>
+        <p class="text-sm text-ink-soft">Last updated 29 November 2026.</p>
       </main>
     </div>
 

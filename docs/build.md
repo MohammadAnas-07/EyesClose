@@ -4,13 +4,13 @@
 
 - Node.js 22 or later (CI uses 22; developed on 24).
 - npm 10 or later.
-- Docker, only for work on the waitlist or feedback database.
+- Docker, only for the database tests and for trying the waitlist locally (see docs/database.md).
 
 ## First time
 
 ```sh
 npm ci
-cp .env.example .env   # only needed for database or email work
+cp .env.example .env   # only needed for database work
 ```
 
 ## Everyday commands (from the repo root)
@@ -19,8 +19,8 @@ cp .env.example .env   # only needed for database or email work
 | --- | --- |
 | `npm run dev` | Starts the web app at http://localhost:5173 |
 | `npm run lint` | ESLint over the whole repo |
-| `npm run typecheck` | TypeScript in every workspace |
-| `npm run test` | Unit tests in every workspace |
+| `npm run typecheck` | TypeScript in every workspace, and the Vercel functions in `api/` |
+| `npm run test` | Unit tests in every workspace (database tests run only when `DATABASE_URL` is set) |
 | `npm run build` | Builds the web app (`web/dist`) and the server (`server/dist`) |
 | `npm run check` | All four above, in order. Run this before every PR. |
 | `npm run db:up` / `npm run db:down` | Start or stop local Postgres |
@@ -101,14 +101,15 @@ the app is static and makes no server calls.
 - Locally, `npm run build && npm run preview -w web` sends the same headers, because `web/vite.config.ts`
   reads them from `vercel.json`.
 
-### Later: keys for the waitlist and email
+### Server functions and their keys
 
-When the waitlist chunk adds server functions, add these in **Settings > Environment Variables**, scoped to
-**Preview** and **Production** separately. They go only in the Vercel dashboard, never in `vercel.json` or
-the repo. The names match `.env.example`:
+`api/waitlist.ts` and `api/leave.ts` are Vercel functions (Node, Web `Request` and `Response`). They only
+re-export the handlers in `server/src/`. They run in Mumbai (`"regions": ["bom1"]` in `vercel.json`).
+Locally, `npm run dev` and `npm run preview -w web` run the same handlers on the same origin (see
+`web/vite.config.ts`), so the form works against the Docker database.
 
-- `DATABASE_URL`: the Supabase (Mumbai) Postgres connection string.
-- `RESEND_API_KEY`: the Resend API key, for the waitlist confirmation email only.
-- `WAITLIST_FROM_EMAIL`: the verified sender address in Resend.
+The keys are `DATABASE_URL` and `DATABASE_CA_CERT`. How to make them and where to put them: docs/database.md.
+No email service is used and there is no email key.
 
-Use separate values for Preview and Production, so test sign-ups never reach the real list.
+After the first deploy with keys, check on a preview: join the list, see the row in Supabase, leave, and see it
+gone. The local build cannot prove that Vercel bundles `api/` the same way.

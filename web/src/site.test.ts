@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build, createServer, preview, type PreviewServer } from 'vite';
-import { PAGES } from '../vite.config';
+import { LEAVE_RESULTS, PAGES } from '../vite.config';
 import { letters } from './features/letters/content';
 import { letterPreview } from './features/letters/preview';
 
@@ -51,12 +51,13 @@ async function loadedUrls(html: string): Promise<string[]> {
 }
 
 describe('the built site', () => {
-  it('serves the landing page at / with only our menu script and the production CSP', async () => {
+  it('serves the landing page at / with only our menu and waitlist scripts and the production CSP', async () => {
     const page = await get('/');
     expect(page.status).toBe(200);
     expect(title(page.body)).toMatch(/^EyesClose: what to close after someone dies/);
-    expect(page.body.match(/<script[^>]*>/gi)).toEqual(['<script src="/menu.js" defer>']);
+    expect(page.body.match(/<script[^>]*>/gi)).toEqual(['<script src="/menu.js" defer>', '<script src="/waitlist.js" defer>']);
     expect(page.body).toContain('<script src="/menu.js" defer></script>');
+    expect(page.csp).toContain("form-action 'none'");
     expect(page.csp).toContain("default-src 'none'");
     expect(page.csp).toContain("script-src 'self';");
   });
@@ -68,6 +69,48 @@ describe('the built site', () => {
     const code = await res.text();
     expect(code.split('\n').length).toBeLessThan(25);
     expect(code).not.toMatch(/fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|localStorage|sessionStorage|indexedDB|cookie|innerHTML|import\(|\.value\b|location/);
+  });
+
+  it('serves waitlist.js from our origin, small, posting only to /api/waitlist and reading no storage', async () => {
+    const res = await fetch(`${base}/waitlist.js`);
+    expect(res.status).toBe(200);
+    const code = await res.text();
+    expect(code.split('\n').length).toBeLessThan(140);
+    expect(code.match(/fetch\(/g)).toEqual(['fetch(']);
+    expect(code).toContain("fetch('/api/waitlist', {");
+    expect(code).not.toMatch(/XMLHttpRequest|sendBeacon|WebSocket|EventSource|localStorage|sessionStorage|indexedDB|cookie|innerHTML|import\(|location|https?:/);
+  });
+
+  it('serves /leave and its result pages as plain HTML with no script, and lets only them post a form', async () => {
+    for (const path of ['/leave', ...LEAVE_RESULTS]) {
+      const page = await get(path);
+      expect(page.status, path).toBe(200);
+      expect(page.body, path).not.toMatch(/<script/i);
+      expect(page.body, path).toContain('<meta name="robots" content="noindex" />');
+      expect(page.csp, path).toContain("form-action 'self'");
+      if (path !== '/leave/done') {
+        expect(page.body.match(/<form[^>]*>/g), path).toEqual(['<form method="post" action="/api/leave" class="flex flex-col gap-5">']);
+        expect([...page.body.matchAll(/<input[^>]*name="([^"]+)"/g)].map((m) => m[1]), path).toEqual(['email']);
+      }
+    }
+    expect((await get('/leave')).body).toContain('You will see the same message whether or not the address was on the list');
+    expect((await get('/leave/done')).body).toContain('If that address was on the list, it has been deleted.');
+  });
+
+  it('says plainly on /data what the waitlist stores, for how long, and how to leave', async () => {
+    const body = (await get('/data')).body.replace(/\s+/g, ' ');
+    for (const text of [
+      'The checklist and the letters send nothing.',
+      'your email address, and the time you ticked the box to agree',
+      'no name, no answers, no IP address',
+      'for as long as you stay on the list',
+      'href="/leave"',
+      'We do not check that an address is real',
+      'we have not sent any emails yet',
+      'Supabase',
+      'waitlist.js',
+    ])
+      expect(body).toContain(text);
   });
 
   it('serves /help and each help page as plain HTML with the CSP, and a friendly 404 for unknown slugs', async () => {
@@ -167,8 +210,8 @@ describe('the built site', () => {
     const body = (await get('/')).body;
     const rows = [...body.matchAll(/<details name="faq" class="faq-item">\s*<summary>/g)];
     expect(rows).toHaveLength(5);
-    // The only script on the page is the menu file, which has nothing to do with the FAQ.
-    expect(body.match(/<script[^>]*>/gi)).toEqual(['<script src="/menu.js" defer>']);
+    // The only scripts on the page are the menu and waitlist files, which have nothing to do with the FAQ.
+    expect(body.match(/<script[^>]*>/gi)).toEqual(['<script src="/menu.js" defer>', '<script src="/waitlist.js" defer>']);
   });
 
   it('gives /, /help, a help page and /data the black footer with every help page, and no inline styles or handlers', async () => {
@@ -186,7 +229,7 @@ describe('the built site', () => {
   });
 
   it('makes every page load only files from our own origin', async () => {
-    for (const path of [...PAGES, '/does-not-exist']) {
+    for (const path of [...PAGES, ...LEAVE_RESULTS, '/does-not-exist']) {
       const urls = await loadedUrls((await get(path)).body);
       expect(urls.length).toBeGreaterThan(0);
       for (const url of urls) expect(url, `${path} loads ${url}`).toMatch(/^(\/(?!\/)|\.\/|data:)/);
@@ -255,7 +298,7 @@ describe('the built site', () => {
   });
 
   it('has no broken links between our own pages', async () => {
-    for (const path of ['/', '/data', '/help', ...PAGES.filter((p) => p.startsWith('/help/')), '/does-not-exist']) {
+    for (const path of ['/', '/data', '/help', ...PAGES.filter((p) => p.startsWith('/help/')), '/leave', ...LEAVE_RESULTS, '/does-not-exist']) {
       const links = [...(await get(path)).body.matchAll(/<a\b[^>]*\bhref="(\/[^"#]*)"/g)].map((m) => m[1]!);
       for (const link of new Set(links)) expect((await get(link)).status, `${path} -> ${link}`).toBe(200);
     }

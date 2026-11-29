@@ -24,6 +24,8 @@
     <link rel="stylesheet" href="/src/index.css" />
     <!-- Our own small file: closes the phone menu after a link is tapped. Reads and sends nothing. -->
     <script src="/menu.js" defer></script>
+    <!-- Our own small file: sends the waitlist form to /api/waitlist on this site, and nothing else. -->
+    <script src="/waitlist.js" defer></script>
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to the main content</a>
@@ -323,6 +325,90 @@
                 </p>
               </div>
             </details>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="updates" class="bg-surface gutter section">
+        <div class="mx-auto grid w-full max-w-300 gap-8 lg:grid-cols-[1fr_2fr] lg:gap-x-16">
+          <div class="section-intro">
+            <h2 id="updates" class="text-section text-balance">Hear when we add more</h2>
+            <p class="text-ink-soft">
+              We are writing more letters and guides, and asking a lawyer and a chartered accountant to check them.
+            </p>
+          </div>
+          <div class="flex max-w-xl flex-col gap-6">
+            <p>
+              Leave your email address and we will email you when new letters and guides are added, or when a
+              professional has checked them. Nothing else. You can leave the list at any time.
+            </p>
+            <noscript>
+              <p class="rounded-control bg-note px-4 py-3 text-note-ink">
+                This form needs JavaScript, which is turned off in your browser. Everything else on this site works
+                without it.
+              </p>
+            </noscript>
+            <!-- Shown by /waitlist.js. It sends only the email address, the tick and the empty hidden field below. -->
+            <form id="waitlist" class="flex flex-col gap-5" novalidate hidden>
+              <div class="flex flex-col gap-2">
+                <label for="waitlist-email" class="font-medium">Your email address</label>
+                <input
+                  id="waitlist-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  maxlength="254"
+                  required
+                  aria-describedby="waitlist-email-error"
+                  placeholder="name@example.com"
+                  class="min-h-13 w-full rounded-card border border-line-control bg-paper px-4 text-lg transition-colors duration-fast placeholder:text-ink-soft hover:border-ink aria-invalid:border-error"
+                />
+                <p id="waitlist-email-error" class="text-error empty:hidden"></p>
+              </div>
+              <div class="honeypot" aria-hidden="true">
+                <label for="waitlist-extra">Leave this empty</label>
+                <!-- A name autofill does not know, and password managers told to skip it, so a real person's browser never fills it. -->
+                <input id="waitlist-extra" name="extra" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" />
+              </div>
+              <div class="flex flex-col gap-2">
+                <div class="flex items-start gap-3">
+                  <input
+                    id="waitlist-consent"
+                    name="consent"
+                    type="checkbox"
+                    required
+                    aria-describedby="waitlist-consent-error"
+                    class="tick mt-0.5 size-6 shrink-0 cursor-pointer appearance-none rounded-control border-2 border-line-control bg-paper transition-colors duration-fast checked:border-ink checked:bg-ink aria-invalid:border-error"
+                  />
+                  <label for="waitlist-consent" class="cursor-pointer">
+                    Send me an email when new letters and guides are added. I can leave at any time.
+                  </label>
+                </div>
+                <p id="waitlist-consent-error" class="text-error empty:hidden"></p>
+              </div>
+              <div>
+                <button
+                  type="submit"
+                  class="press inline-flex min-h-12 items-center justify-center rounded-control bg-ink px-6 font-medium text-surface hover:bg-ink/85 aria-disabled:cursor-wait aria-disabled:bg-ink/70"
+                >
+                  Add me to the list
+                </button>
+              </div>
+              <p id="waitlist-status" role="status" class="empty:hidden"></p>
+            </form>
+            <p id="waitlist-done" class="font-medium text-lg" tabindex="-1" hidden>
+              You are on the list. We will email you when new letters and guides are added.
+            </p>
+            <p class="text-sm text-ink-soft">
+              We keep only your email address and the time you agreed, until you leave. We have not sent any emails yet.
+            </p>
+            <ul class="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+              <li><a href="/data#waitlist" class="text-link">How we handle your email</a></li>
+              <li><a href="/leave" class="text-link">Leave the list</a></li>
+            </ul>
           </div>
         </div>
       </section>
