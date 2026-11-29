@@ -176,6 +176,9 @@ describe('the built site', () => {
     expect(home).toContain(`${sourced} of those steps link to the official page`);
     expect(home).toContain(`For the other ${checklistItems.length - sourced} we have not found an official page yet`);
     expect(home).not.toMatch(/%STEPS_/);
+    const data = (await get('/data')).body.replace(/\s+/g, ' ');
+    expect(data).toContain(`${sourced} of the ${checklistItems.length} checklist steps link to an official page`);
+    expect(data).not.toMatch(/%STEPS_/);
   });
 
   it('never says things can wait, and does not tie answers to a phone', async () => {
