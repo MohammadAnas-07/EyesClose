@@ -1,5 +1,5 @@
 import type { Answers } from './answers';
-import { CATEGORY_ORDER, buildChecklist, checklistItemSchema, type ChecklistGroup } from './checklist';
+import { CATEGORY_ORDER, buildChecklist, checklistItemSchema, hasSource, type ChecklistGroup } from './checklist';
 import { checklistItems } from './content';
 import { notesFor } from './notes';
 
@@ -90,10 +90,27 @@ describe('buildChecklist', () => {
   });
 
   it('rejects official text without a source, and an item with neither text', () => {
-    const good = byIdRaw('sim-airtel');
+    const good = byIdRaw('crypto-online');
     expect(checklistItemSchema.safeParse(good).success).toBe(true);
     expect(checklistItemSchema.safeParse({ ...good, official: 'Made up rule.' }).success).toBe(false);
     expect(checklistItemSchema.safeParse({ ...good, suggestion: null }).success).toBe(false);
+  });
+
+  it('checks every per-service link like a claim: source, date and reviewer', () => {
+    const good = byIdRaw('online-other');
+    expect(checklistItemSchema.safeParse(good).success).toBe(true);
+    const link = good.links![0]!;
+    for (const key of ['source', 'lastChecked', 'verifiedBy', 'confirms'] as const) {
+      const { [key]: _dropped, ...rest } = link;
+      expect(checklistItemSchema.safeParse({ ...good, links: [rest] }).success, key).toBe(false);
+    }
+    expect(checklistItemSchema.safeParse({ ...good, links: [] }).success).toBe(false);
+    expect(hasSource(good)).toBe(true);
+    expect(hasSource(byIdRaw('crypto-online'))).toBe(false);
+  });
+
+  it('has no Hindi or Devanagari in any checklist step', () => {
+    for (const i of checklistItems) expect(JSON.stringify(i), i.id).not.toMatch(/[ऀ-ॿ]/);
   });
 
   it('crypto yes: a later step and the crypto note', () => {

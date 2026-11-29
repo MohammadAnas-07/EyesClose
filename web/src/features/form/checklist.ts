@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { helpClaimSchema } from '../help/schema';
 import { ANSWER_KEYS, type AnswerKey, type Answers } from './answers';
 
 export const GROUPS = [
@@ -43,6 +44,8 @@ export const checklistItemSchema = z
     lastChecked: date.nullable(),
     confirms: z.string().min(1).max(200).nullable(),
     verifiedBy: z.string().min(1).nullable(),
+    // For a step that covers several services: one official page per service, each with its own claim.
+    links: z.array(helpClaimSchema.extend({ name: z.string().min(1).max(40) })).min(1).optional(),
     when: z
       .array(z.object({ question: z.enum(ANSWER_KEYS as [AnswerKey, ...AnswerKey[]]), anyOf: z.array(z.string()).min(1) }))
       .min(1),
@@ -57,6 +60,9 @@ export const checklistItemSchema = z
   .refine((i) => i.official !== null || i.suggestion !== null, { error: 'An item needs official text or a suggestion.' });
 
 export type ChecklistItem = z.infer<typeof checklistItemSchema>;
+
+/** A step has an official source if it links to one page, or to one page per service. Otherwise it shows "Source needed". */
+export const hasSource = (i: Pick<ChecklistItem, 'source' | 'links'>): boolean => i.source !== null || i.links !== undefined;
 
 export interface ChecklistGroup {
   id: (typeof GROUPS)[number]['id'];

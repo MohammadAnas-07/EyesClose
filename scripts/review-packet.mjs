@@ -25,16 +25,19 @@ export function buildPacket() {
   const helpRows = help.flatMap((p) =>
     p.official.map((c) => row(`Help: ${p.title} (/help/${p.slug})`, c.text, c.source, c.lastChecked, c.confirms)),
   );
-  const checklistRows = checklist
-    .filter((i) => i.official)
-    .map((i) => row(`Checklist: ${i.title}`, i.official, i.source, i.lastChecked, i.confirms));
+  const checklistRows = checklist.flatMap((i) => [
+    ...(i.official ? [row(`Checklist: ${i.title}`, i.official, i.source, i.lastChecked, i.confirms)] : []),
+    ...(i.links ?? []).map((l) => row(`Checklist: ${i.title} (${l.name})`, l.text, l.source, l.lastChecked, l.confirms)),
+  ]);
+  // Same rule as hasSource in web/src/features/form/checklist.ts.
+  const unsourced = checklist.filter((i) => !i.source && !i.links);
   const letterRows = letters.flatMap((l) =>
     (l.sources ?? []).map((s) => row(`Letter: ${l.title} (${l.id})`, l.about, s.url, l.lastChecked, s.confirms)),
   );
 
   const sourceNeeded = [
     ...help.flatMap((p) => p.sourceNeeded.map((s) => `- Help: ${p.title}. ${s} (left out of the page)`)),
-    ...checklist.filter((i) => !i.source).map((i) => `- Checklist: ${i.title}. No official page found yet; the app shows "Source needed".`),
+    ...unsourced.map((i) => `- Checklist: ${i.title}. No official page found yet; the app shows "Source needed".`),
     ...letters.filter((l) => !l.sources).map((l) => `- Letter: ${l.title}. ${l.sourceNote}`),
   ];
   const suggestions = [
@@ -43,7 +46,7 @@ export function buildPacket() {
   ];
   const notes = help.filter((p) => p.note).map((p) => `- Help: ${p.title}. ${p.note}`);
   const lawyer = help.flatMap((p) => [`**${p.title}**`, '', ...p.lawyer.map((s) => `- ${s}`), '']);
-  const urls = [...new Set([...help.flatMap((p) => p.official.map((c) => c.source)), ...checklist.map((i) => i.source), ...letters.flatMap((l) => (l.sources ?? []).map((s) => s.url))].filter(Boolean))].sort();
+  const urls = [...new Set([...help.flatMap((p) => p.official.map((c) => c.source)), ...checklist.flatMap((i) => [i.source, ...(i.links ?? []).map((l) => l.source)]), ...letters.flatMap((l) => (l.sources ?? []).map((s) => s.url))].filter(Boolean))].sort();
 
   return `# EyesClose: review packet
 
@@ -54,6 +57,9 @@ This file is made by \`npm run review-packet\` from the files in \`content/\`. D
 EyesClose is a free website for families in India after a death. A family member answers about ten questions.
 The site then shows a checklist of what to close or claim, who to contact, and a link to each official page.
 It also makes three letters to print, and has pages for harder situations.
+
+The checklist has ${checklist.length} possible steps. ${checklist.length - unsourced.length} link to an official page. ${unsourced.length} still say
+"Source needed".
 
 Answers stay on the phone. Nothing typed is sent to us or stored.
 
