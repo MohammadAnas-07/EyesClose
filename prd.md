@@ -107,7 +107,7 @@ and feedback.
 ## Risks and how we design for them
 
 - **Legal accuracy.** Every letter and checklist step records its official source, the date it was last
-  checked, and who verified it. Nothing is shown as verified until a CA or lawyer has filled that in.
+  checked, and who verified it. Nothing is shown as verified until a professional has checked it and filled that in.
 - **Tone.** The user is grieving. Gentle, plain wording. No urgency tricks. No upsell on the first screens.
   One short line of condolence, not repeated.
 - **Trust.** "Nothing leaves your phone" must be true and checkable: strict Content-Security-Policy, no
@@ -136,7 +136,7 @@ Items marked "Decided" were settled by the project owner. The others are still o
    - UPI apps: in-app support or support email, per app. To be checked.
    - Subscriptions (Netflix, Amazon and so on): usually online cancellation or a support email.
 2. **Who reviews content for legal accuracy, and how do we show "not yet verified"?**
-   Recommendation: one CA or lawyer reviews every item before launch. Until `verifiedBy` is filled, each item
+   Recommendation: a professional reviews every item before it is shown as checked. No specific reviewer is named or promised. Until `verifiedBy` is filled, each item
    shows a small, calm label: "Not yet checked by a professional." Reason: honest, and easy to remove per item.
 3. **Should answers ever be saved on the device?** **Decided 2026-11-27: no save-on-device by default.**
    Answers live in memory only. An opt-in "save on this device" with a "delete everything" button may come
@@ -152,7 +152,7 @@ Items marked "Decided" were settled by the project owner. The others are still o
    promise checkable.
 6. **Does waitlist and feedback data need DPDP Act 2023 consent and deletion flows from day one?**
    **Decided 2026-11-27: yes, from day one.** A clear consent checkbox (not pre-ticked), a short privacy
-   notice, a way to ask for deletion, and as few fields as possible. Ask the lawyer to confirm the wording.
+   notice, a way to ask for deletion, and as few fields as possible. Ask a professional to confirm the wording.
 7. **Is a backend needed for the MVP, and which database and region?** **Decided 2026-11-27: Supabase in
    Mumbai (ap-south-1), with Row Level Security on.** A very small backend
    (Vercel serverless functions in Node and TypeScript) handles only the waitlist, feedback and counters.
