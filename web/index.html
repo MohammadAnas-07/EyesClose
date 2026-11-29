@@ -173,7 +173,33 @@
         </div>
       </section>
 
-      <section aria-labelledby="harder" class="scroll-mt-16 bg-surface gutter section">
+      <section aria-labelledby="letter" class="scroll-mt-16 bg-surface gutter section">
+        <div class="mx-auto grid w-full max-w-300 gap-8 lg:grid-cols-[5fr_7fr] lg:gap-x-16 lg:gap-y-10">
+          <div class="section-intro lg:self-end">
+            <h2 id="letter" class="text-section text-balance">What a letter looks like</h2>
+            <p class="text-ink-soft">This is the start of the letter for a bank. Fill in two names and a date, then print it.</p>
+          </div>
+          <figure class="flex flex-col gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <div class="sheet-frame">
+              <div class="sheet">
+                <p class="sheet-label">Sample</p>
+                <!--letter-preview-->
+              </div>
+            </div>
+            <figcaption class="text-sm text-ink-soft">Sample: the covering letter for a bank. Blank lines are left for you to fill in by hand.</figcaption>
+          </figure>
+          <ul class="flex flex-col gap-4 lg:col-start-1 lg:row-start-2 lg:self-start">
+            <li class="tick-item">The letter goes with the bank's own claim form. It does not replace it.</li>
+            <li class="tick-item">Banks ask for their claim form. This letter is not a legal requirement.</li>
+            <li class="tick-item">
+              Account numbers, phone numbers and addresses are not typed into the app. Write them by hand on the printed
+              letter. Nothing you type is sent to us.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="harder" class="scroll-mt-16 bg-paper gutter section">
         <div class="mx-auto flex w-full max-w-300 flex-col gap-8 lg:gap-10">
           <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
             <div class="section-intro">
@@ -191,7 +217,7 @@
         </div>
       </section>
 
-      <section aria-labelledby="who" class="gutter section">
+      <section aria-labelledby="who" class="bg-surface gutter section">
         <div class="mx-auto grid w-full max-w-300 gap-12 md:grid-cols-2 md:gap-16">
           <div class="flex flex-col gap-8">
             <div class="section-intro">
@@ -223,14 +249,14 @@
         </div>
       </section>
 
-      <section aria-labelledby="faq" class="scroll-mt-16 bg-surface gutter section">
+      <section aria-labelledby="faq" class="scroll-mt-16 gutter section">
         <div class="mx-auto grid w-full max-w-300 gap-8 lg:grid-cols-[1fr_2fr] lg:grid-rows-[auto_1fr] lg:gap-x-16">
             <div class="section-intro">
               <p class="text-sm font-medium text-ink-soft">FAQ</p>
               <h2 id="faq" class="text-section">Questions</h2>
               <p class="text-ink-soft">Short answers to what people ask first.</p>
             </div>
-            <div class="order-last flex flex-col gap-3 self-start rounded-card border border-line-strong bg-paper p-5 lg:order-none lg:col-start-1 lg:row-start-2">
+            <div class="order-last flex flex-col gap-3 self-start rounded-card border border-line-strong bg-surface p-5 lg:order-none lg:col-start-1 lg:row-start-2">
               <p class="font-medium">Can't find your answer?</p>
               <p class="text-ink-soft">See how we handle your data, or read the pages on harder situations.</p>
               <ul class="flex flex-col gap-1">
@@ -238,7 +264,7 @@
                 <li><a href="/help" class="text-link">Harder situations</a></li>
               </ul>
             </div>
-          <div class="faq self-start overflow-hidden rounded-card border border-line-strong bg-paper lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div class="faq self-start overflow-hidden rounded-card border border-line-strong bg-surface lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <details name="faq" class="faq-item">
               <summary><span>Is it free?</span><span class="faq-icon" aria-hidden="true"></span></summary>
               <div class="faq-answer">

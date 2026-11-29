@@ -7,6 +7,8 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build, createServer, preview, type PreviewServer } from 'vite';
 import { PAGES } from '../vite.config';
+import { letters } from './features/letters/content';
+import { letterPreview } from './features/letters/preview';
 
 // Builds the site and serves it with `vite preview`, which uses the same headers and rewrites as vercel.json.
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -123,6 +125,19 @@ describe('the built site', () => {
     const cards = [...section.matchAll(/<a href="(\/help\/[a-z0-9-]+)" class="card-link/g)].map((m) => m[1]!);
     expect(cards).toEqual(PAGES.filter((p) => p.startsWith('/help/')));
     for (const card of cards) expect((await get(card)).status, card).toBe(200);
+  });
+
+  it('shows a sample of the bank letter, built from its content file, labelled and captioned, with nothing to type into', async () => {
+    const body = (await get('/')).body;
+    const section = /<section aria-labelledby="letter"[\s\S]*?<\/section>/.exec(body)![0];
+    const bank = letters.find((l) => l.id === 'bank-covering-letter')!;
+    expect(section).toContain(letterPreview(bank));
+    expect(section).toContain('<p class="sheet-label">Sample</p>');
+    expect(section).toMatch(/<figure[\s\S]*<figcaption[^>]*>Sample: the covering letter for a bank\. Blank lines are left for you to fill in by hand\.<\/figcaption>\s*<\/figure>/);
+    expect(section).not.toMatch(/<input|<textarea|<select|<button|contenteditable|tabindex|<a\b/i);
+    // It sits after "What you get today" and before "If your situation is harder".
+    expect(body.indexOf('id="today"')).toBeLessThan(body.indexOf('id="letter"'));
+    expect(body.indexOf('id="letter"')).toBeLessThan(body.indexOf('id="harder"'));
   });
 
   it('has a native FAQ: five <details name="faq"> rows, summary first, no script needed', async () => {
