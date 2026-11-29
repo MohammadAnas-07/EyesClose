@@ -8,7 +8,7 @@ EyesClose is a free website for families in India after a death. A family member
 The site then shows a checklist of what to close or claim, who to contact, and a link to each official page.
 It also makes three letters to print, and has pages for harder situations.
 
-The checklist has 33 possible steps. 25 link to an official page. 8 still say
+The checklist has 33 possible steps. 28 link to an official page. 5 still say
 "Source needed".
 
 Answers stay on the phone. Nothing typed is sent to us or stored.
@@ -76,7 +76,7 @@ checked that page. "What the source says" is our note of the source's own words.
 | Help: If police or a post-mortem are involved (/help/police-case) | When a woman dies within seven years of her marriage, a relative can ask for this medical examination. | https://training.delhipolice.gov.in/PDF/PublicData/NOTICE_20240614145643825.pdf | 2026-11-27 | BNSS Section 194(3)(iii): death of a woman within seven years of marriage "and any relative of the woman has made a request in this behalf". |
 | Help: If police or a post-mortem are involved (/help/police-case) | For LIC's accident benefit, papers like the FIR and the post-mortem report are normally asked for. | https://licindia.in/web/guest/claims-settlement-requirements | 2026-11-27 | LIC claims requirements, Double Accident Benefit Claims: "documents like FIR, Post-mortem Report are insisted upon". |
 
-### Checklist items (29 claims from 33 items)
+### Checklist items (32 claims from 33 items)
 
 | Where | Claim | Source | Checked | What the source says |
 | --- | --- | --- | --- | --- |
@@ -103,7 +103,10 @@ checked that page. "What the source says" is our note of the source's own words.
 | Checklist: Other email and social accounts (Instagram) | Anyone can ask Instagram to memorialise the profile, with proof of death such as an obituary or news article. An immediate family member can ask for the profile to be removed, with proof such as the death certificate. Instagram does not give out login details. | https://help.instagram.com/264154560391256 | 2026-11-29 | Instagram page: memorialise on valid request with proof of death; immediate family may request removal with proof such as birth or death certificate; no login information. |
 | Checklist: Other email and social accounts (X) | A verified immediate family member, or a person who can act for the estate, can ask X to deactivate the account. X then asks by email for details, a copy of your ID and the death certificate. X does not give account access to anyone. | https://help.x.com/en/rules-and-policies/contact-x-about-a-deceased-family-members-account | 2026-11-29 | X page: estate representative or verified immediate family can request deactivation; X emails for details, requester ID and death certificate; no account access. |
 | Checklist: Other email and social accounts (LinkedIn) | You can report the person as deceased. LinkedIn memorialises the profile once it confirms you are connected to them or share their last name. To close the account, a person authorised for the estate needs a court document such as Letters of Administration. LinkedIn does not share login details. | https://www.linkedin.com/help/linkedin/answer/a1336663/memorialize-or-close-the-account-of-a-deceased-member | 2026-11-29 | LinkedIn page: report a member as deceased to memorialise after confirming connection or last name; closure needs court-issued papers such as Letters of Administration; no passwords shared. |
+| Checklist: Airtel mobile number | A DoT rule for all mobile companies says a number cannot be passed to another person, except by a change of name between blood relatives or legal heirs. The relative fills a new customer form, goes through the checks for a new customer, and gets a new SIM. When the owner has died, the death certificate is enough in place of their consent. The address cannot be changed. | https://www.dot.gov.in/static/uploads/2026/02/7584a7bd36234512e26ece5d2c7b5017.pdf | 2026-11-29 | DoT instruction of 9 Aug 2012 to all mobile licensees, para 7: name change only between blood relatives or legal heirs, new CAF and new SIM; death certificate instead of NOC; no address change. |
+| Checklist: BSNL mobile number | A DoT rule for all mobile companies says a number cannot be passed to another person, except by a change of name between blood relatives or legal heirs. The relative fills a new customer form, goes through the checks for a new customer, and gets a new SIM. When the owner has died, the death certificate is enough in place of their consent. The address cannot be changed. | https://www.dot.gov.in/static/uploads/2026/02/7584a7bd36234512e26ece5d2c7b5017.pdf | 2026-11-29 | DoT instruction of 9 Aug 2012 to all mobile licensees, para 7: name change only between blood relatives or legal heirs, new CAF and new SIM; death certificate instead of NOC; no address change. |
 | Checklist: Jio mobile number | Jio allows the number to move to a blood relative or legal heir, with the death certificate and a new customer form. Service may stop if the SIM is not used or not paid for 90 days in a row. | https://myjiostatic.cdn.jio.com/jio/regulatory/rjil-telecom-charter-2025.pdf | 2026-11-27 | Jio charter p.19: name change between blood relatives/legal heirs allowed with death certificate and new CAF; 90-day no-usage stop. |
+| Checklist: Their other mobile number | A DoT rule for all mobile companies says a number cannot be passed to another person, except by a change of name between blood relatives or legal heirs. The relative fills a new customer form, goes through the checks for a new customer, and gets a new SIM. When the owner has died, the death certificate is enough in place of their consent. The address cannot be changed. | https://www.dot.gov.in/static/uploads/2026/02/7584a7bd36234512e26ece5d2c7b5017.pdf | 2026-11-29 | DoT instruction of 9 Aug 2012 to all mobile licensees, para 7: name change only between blood relatives or legal heirs, new CAF and new SIM; death certificate instead of NOC; no address change. |
 | Checklist: Vi mobile number | A blood relative or legal heir can take over the number at a Vi store. Take the death certificate, proof of relationship or a legal heir certificate, your own ID and address proof, and Vi's transfer of ownership form. | https://www.myvi.in/help-support/faqs/how-to-change-sim-card-owner-name | 2026-11-27 | Vi FAQ: transfer allowed to blood relatives and legal heirs; lists death certificate, relationship proof, POI/POA and request form. |
 | Checklist: Amazon, if they had it | Amazon acts only on a request from the authorised person of the estate, with a copy of the death certificate and a declaration form. Closing the account is permanent and deletes content like photos, music and books. | https://www.amazon.in/gp/help/customer/display.html?nodeId=TzcJJiVFnIi3pG2yDA | 2026-11-27 | Amazon bereavement page: request from authorised person, death certificate and declaration; closure is permanent. |
 | Checklist: Netflix, if they had it | If you have access to the account, use the Cancel Membership link on the Account page. If not, contact Netflix with the account email or phone number and the full payment details. | https://help.netflix.com/en/node/110165 | 2026-11-27 | Netflix help: cancel from the Account page if you have access; otherwise contact them with email/phone and payment info. |
@@ -143,9 +146,6 @@ These were not confirmed from an official page, so they are not stated as fact i
 - Help: If police or a post-mortem are involved. What other insurers, apart from LIC's accident benefit, ask for after an unnatural death. (left out of the page)
 - Help: If police or a post-mortem are involved. The official text of section 194 of the Bharatiya Nagarik Suraksha Sanhita. India Code and the Home Ministry site did not load when we tried. (left out of the page)
 - Checklist: Crypto and online investments. No official page found yet; the app shows "Source needed".
-- Checklist: Airtel mobile number. No official page found yet; the app shows "Source needed".
-- Checklist: BSNL mobile number. No official page found yet; the app shows "Source needed".
-- Checklist: Their other mobile number. No official page found yet; the app shows "Source needed".
 - Checklist: Other subscriptions. No official page found yet; the app shows "Source needed".
 - Checklist: Other UPI or wallet apps. No official page found yet; the app shows "Source needed".
 - Checklist: Paytm. No official page found yet; the app shows "Source needed".
@@ -259,6 +259,7 @@ These are marked in the app as our own suggestion, not from an official page.
 - https://www.amazon.in/gp/help/customer/display.html?nodeId=TzcJJiVFnIi3pG2yDA
 - https://www.axis.bank.in/docs/default-source/default-document-library/documents-required-for-settlement-of-deceased-accounts-bank-deposits.pdf
 - https://www.canarabank.bank.in/documents/d/guest/5-death-claim-settlement-policy
+- https://www.dot.gov.in/static/uploads/2026/02/7584a7bd36234512e26ece5d2c7b5017.pdf
 - https://www.epfo.gov.in/
 - https://www.facebook.com/help/150486848354038
 - https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/our-corporate-commitment/Deceased_Claim_Process_CASA_and_Deposits.pdf

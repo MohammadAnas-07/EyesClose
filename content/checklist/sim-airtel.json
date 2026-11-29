@@ -1,15 +1,15 @@
 {
   "id": "sim-airtel",
-  "version": 2,
+  "version": 3,
   "title": "Airtel mobile number",
-  "official": null,
+  "official": "A DoT rule for all mobile companies says a number cannot be passed to another person, except by a change of name between blood relatives or legal heirs. The relative fills a new customer form, goes through the checks for a new customer, and gets a new SIM. When the owner has died, the death certificate is enough in place of their consent. The address cannot be changed.",
   "suggestion": "Ask at an Airtel store how to close the number or keep it in the family, and which papers to bring.",
   "group": "first-7-days",
   "category": "sim",
   "contact": "An Airtel store",
-  "source": null,
-  "lastChecked": null,
-  "confirms": null,
+  "source": "https://www.dot.gov.in/static/uploads/2026/02/7584a7bd36234512e26ece5d2c7b5017.pdf",
+  "lastChecked": "2026-11-29",
+  "confirms": "DoT instruction of 9 Aug 2012 to all mobile licensees, para 7: name change only between blood relatives or legal heirs, new CAF and new SIM; death certificate instead of NOC; no address change.",
   "verifiedBy": null,
   "when": [
     {
