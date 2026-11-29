@@ -1,6 +1,6 @@
 # Tech stack
 
-Last updated 2026-11-27.
+Last updated 2026-11-29.
 
 ## Product code
 
@@ -10,12 +10,14 @@ Last updated 2026-11-27.
 | Vite | Fast builds, small output, simple config. |
 | Tailwind CSS v4 | Tokens from design.md live in one `@theme` block in `web/src/index.css`. Unused CSS is dropped, so pages stay light. |
 | Host Grotesk, self-hosted (`web/public/fonts/host-grotesk.woff2`, SIL Open Font License) | The self-hostable font in design.md's font stack. One 18 KB variable file, cut to Latin and weights 300 to 500, preloaded on every page. Served from our own site, so no font CDN is contacted, the CSP stays `'self'`, and it works offline. |
+| Lucide icons, copied in (ISC licence, `web/public/licenses/lucide.txt`) | The three "How it works" icons (`circle-help`, `list-checks`, `printer`), pasted into `web/index.html` as inline SVG from lucide-static 1.83.0, with the stroke set to 1.5. Lucide is not a project dependency: no package, no request, nothing to update. |
 | motion | Animation library. Used sparingly, for calm fades only. Not imported yet, so it adds nothing to the bundle. |
 | dialkit (dev only) | A tuning panel to adjust motion values while building. Dev dependency only; never shipped. |
 | pdf-lib (planned) | Makes PDFs in the browser. Built-in Helvetica, so no font download. Lazy loaded. See prd.md open question 4. |
 | Vitest + Testing Library | Unit and component tests, same config as Vite. |
 | ESLint (typescript-eslint, react-hooks) | Lint. Also enforces "no network calls" in form, letter and help code, and in `web/public/menu.js`. |
 | `web/public/menu.js` (our own, about 20 lines) | The only script on the plain HTML pages. Closes the home page's phone menu after a link is tapped, or on Escape. It reads nothing and sends nothing. The menu is a `<details>`, so it still works if the file does not load. Served from our own origin, so the CSP stays `script-src 'self'`. |
+| `scripts/make-images.mjs` | Makes the share image `web/public/og-image.png` (1200 by 630, from `scripts/share-image.html`) and the favicon fallbacks `favicon.ico` (32px) and `apple-touch-icon.png` (180px, both from `web/public/favicon.svg`) in headless Chrome. No dependency: it uses the Chrome that agent-browser installed, or the one in `CHROME`. Run it again after changing a source: `node scripts/make-images.mjs`. Commit the files it writes. |
 | `scripts/review-packet.mjs` | Builds `docs/REVIEW_PACKET.md` from `content/` (`npm run review-packet`). A test fails if the packet is out of date. |
 | Node.js + TypeScript (`server/`) | Only for the waitlist, feedback and counters. Plain functions, deployed as Vercel functions. |
 | node-pg-migrate | Plain SQL migrations for the small database. |

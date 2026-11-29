@@ -7,6 +7,8 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build, createServer, preview, type PreviewServer } from 'vite';
 import { PAGES } from '../vite.config';
+import { letters } from './features/letters/content';
+import { letterPreview } from './features/letters/preview';
 
 // Builds the site and serves it with `vite preview`, which uses the same headers and rewrites as vercel.json.
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -16,6 +18,8 @@ let server: PreviewServer;
 let base: string;
 
 beforeAll(async () => {
+  // Share tags must be absolute https URLs. Locally SITE_URL falls back to http://localhost, so set it here.
+  process.env.SITE_URL = 'https://eyesclose.example';
   outDir = mkdtempSync(join(tmpdir(), 'eyesclose-site-'));
   await build({ root, configFile, logLevel: 'silent', build: { outDir, emptyOutDir: true } });
   server = await preview({ root, configFile, logLevel: 'silent', build: { outDir }, preview: { port: 0, open: false } });
@@ -111,6 +115,13 @@ describe('the built site', () => {
       expect(body, path).not.toMatch(/can wait|no hurry|go slowly/i);
       expect(body, path).not.toMatch(/(stay|stays|made|saved) (on|in) (your|this) phone|on your phone/i);
     }
+    // The description and share tags of every page, including /start, whose app text is not in its HTML.
+    for (const path of [...PAGES, '/does-not-exist']) {
+      const body = (await get(path)).body;
+      const tags = [...body.matchAll(/<meta (?:name="description"|property="og:description"|name="twitter:description") content="([^"]*)"/g)];
+      if (path !== '/does-not-exist') expect(tags.length, path).toBe(3);
+      for (const [, text] of tags) expect(text, path).not.toMatch(/(stay|stays|made|saved) (on|in) (your|this) phone|on your phone/i);
+    }
     const home = (await get('/')).body;
     expect(home).not.toContain('a locked phone');
     expect(home).toContain('such as no death certificate yet, no nominee, a joint account, or a death abroad.');
@@ -123,6 +134,33 @@ describe('the built site', () => {
     const cards = [...section.matchAll(/<a href="(\/help\/[a-z0-9-]+)" class="card-link/g)].map((m) => m[1]!);
     expect(cards).toEqual(PAGES.filter((p) => p.startsWith('/help/')));
     for (const card of cards) expect((await get(card)).status, card).toBe(200);
+  });
+
+  it('shows a sample of the bank letter, built from its content file, labelled and captioned, with nothing to type into', async () => {
+    const body = (await get('/')).body;
+    const section = /<section aria-labelledby="letter"[\s\S]*?<\/section>/.exec(body)![0];
+    const bank = letters.find((l) => l.id === 'bank-covering-letter')!;
+    expect(section).toContain(letterPreview(bank));
+    expect(section).toContain('<p class="sheet-label">Sample</p>');
+    expect(section).toMatch(/<figure[\s\S]*<figcaption[^>]*>Sample: the covering letter for a bank\. Blank lines are left for you to fill in by hand\.<\/figcaption>\s*<\/figure>/);
+    expect(section).not.toMatch(/<input|<textarea|<select|<button|contenteditable|tabindex|<a\b/i);
+    // It sits after "What you get today" and before "If your situation is harder".
+    expect(body.indexOf('id="today"')).toBeLessThan(body.indexOf('id="letter"'));
+    expect(body.indexOf('id="letter"')).toBeLessThan(body.indexOf('id="harder"'));
+  });
+
+  it('gives each "How it works" step a decorative inline icon with no outside references', async () => {
+    const body = (await get('/')).body;
+    const section = /<section aria-labelledby="how"[\s\S]*?<\/section>/.exec(body)![0];
+    const icons = [...section.matchAll(/<span class="step-icon">(<svg[\s\S]*?<\/svg>)<\/span>/g)].map((m) => m[1]!);
+    expect(icons).toHaveLength(3);
+    for (const svg of icons) {
+      expect(svg).toContain('viewBox="0 0 24 24"');
+      expect(svg).toContain('stroke="currentColor"');
+      expect(svg).toContain('stroke-width="1.5"');
+      expect(svg).toContain('aria-hidden="true"');
+      expect(svg).not.toMatch(/href|url\(|#[0-9a-f]{3,6}\b|<image|<use/i);
+    }
   });
 
   it('has a native FAQ: five <details name="faq"> rows, summary first, no script needed', async () => {
@@ -147,8 +185,8 @@ describe('the built site', () => {
     }
   });
 
-  it('makes the landing page load only files from our own origin', async () => {
-    for (const path of ['/', '/data', '/help', '/help/no-nominee', '/does-not-exist']) {
+  it('makes every page load only files from our own origin', async () => {
+    for (const path of [...PAGES, '/does-not-exist']) {
       const urls = await loadedUrls((await get(path)).body);
       expect(urls.length).toBeGreaterThan(0);
       for (const url of urls) expect(url, `${path} loads ${url}`).toMatch(/^(\/(?!\/)|\.\/|data:)/);
@@ -178,6 +216,42 @@ describe('the built site', () => {
     const sitemap = (await get('/sitemap.xml')).body;
     for (const path of PAGES) expect(sitemap).toContain(`${path}</loc>`);
     expect((await fetch(`${base}/og-image.png`)).headers.get('content-type')).toBe('image/png');
+  });
+
+  it('gives every page the favicon links, and every real page the share image tags with an absolute https URL', async () => {
+    for (const path of [...PAGES, '/does-not-exist']) {
+      const head = /<head>[\s\S]*<\/head>/.exec((await get(path)).body)![0];
+      expect(head, path).toContain('<link rel="icon" href="/favicon.ico" sizes="32x32" />');
+      expect(head, path).toContain('<link rel="icon" href="/favicon.svg" type="image/svg+xml" />');
+      expect(head, path).toContain('<link rel="apple-touch-icon" href="/apple-touch-icon.png" />');
+      expect(head, path).not.toContain('href="data:,"');
+      if (path === '/does-not-exist') continue;
+      expect(head, path).toContain('<meta property="og:image" content="https://eyesclose.example/og-image.png" />');
+      expect(head, path).toContain('<meta property="og:image:width" content="1200" />');
+      expect(head, path).toContain('<meta property="og:image:height" content="630" />');
+      expect(head, path).toMatch(/<meta property="og:image:alt" content="EyesClose\. [^"]+" \/>/);
+      expect(head, path).toMatch(/<meta property="og:title" content="[^"]+" \/>/);
+      expect(head, path).toMatch(/<meta property="og:description" content="[^"]+" \/>/);
+      expect(head, path).toContain('<meta name="twitter:card" content="summary_large_image" />');
+    }
+  });
+
+  it('serves the share image at 1200 by 630 under 150 KB, and the favicons at their sizes', async () => {
+    const png = async (path: string) => {
+      const res = await fetch(base + path);
+      expect(res.headers.get('content-type'), path).toBe(path.endsWith('.ico') ? 'image/x-icon' : 'image/png');
+      return Buffer.from(await res.arrayBuffer());
+    };
+    const size = (b: Buffer) => [b.readUInt32BE(16), b.readUInt32BE(20)];
+    const og = await png('/og-image.png');
+    expect(size(og)).toEqual([1200, 630]);
+    expect(og.length).toBeLessThan(150 * 1024);
+    expect(size(await png('/apple-touch-icon.png'))).toEqual([180, 180]);
+    // favicon.ico holds one 32px PNG after a 22-byte header.
+    expect(size((await png('/favicon.ico')).subarray(22))).toEqual([32, 32]);
+    const svg = await (await fetch(`${base}/favicon.svg`)).text();
+    expect(svg).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 32 32">/);
+    expect(svg).not.toMatch(/<text|<image|href|font/);
   });
 
   it('has no broken links between our own pages', async () => {

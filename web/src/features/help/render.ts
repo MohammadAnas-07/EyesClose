@@ -4,7 +4,7 @@ import { lastCheckedOf, type HelpPage } from './schema';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-const esc = (s: string) =>
+export const esc = (s: string) =>
   s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 
 /** "2026-11-27" becomes "27 November 2026". */
@@ -23,14 +23,15 @@ function head(title: string, description: string, path: string): string {
     <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#ecebe7" />
     <link rel="canonical" href="%SITE_URL%${path}" />
-    <link rel="icon" href="data:," />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="EyesClose" />
     <meta property="og:title" content="${t}" />
     <meta property="og:description" content="${d}" />
     <meta property="og:url" content="%SITE_URL%${path}" />
     <meta property="og:image" content="%SITE_URL%/og-image.png" />
-    <meta property="og:image:alt" content="EyesClose. What to close after someone dies, and in what order." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="EyesClose. A free checklist of what to close after a family member dies in India, and who to contact." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${t}" />
     <meta name="twitter:description" content="${d}" />
@@ -57,7 +58,7 @@ export function helpCards(pages: HelpPage[]): string {
   return pages
     .map(
       (p) => `<li>
-            <a href="/help/${p.slug}" class="card-link press group flex h-full min-h-13 items-start gap-4 rounded-card border border-line-strong bg-paper p-5 sm:p-6">
+            <a href="/help/${p.slug}" class="card-link press group flex h-full min-h-13 items-start gap-4 rounded-card border border-line-strong bg-surface p-5 sm:p-6">
               <span class="flex flex-1 flex-col gap-2">
                 <span class="text-lg font-medium leading-snug">${esc(p.title)}</span>
                 <span class="text-ink-soft">${esc(p.description)}</span>

@@ -63,7 +63,9 @@ One scale on every page (`.gutter` and `.section` in `web/src/pages.css`):
 - The gap between a section's heading block and its content is 32px, 40px from 1024px. Inside a heading
   block, the heading and its intro are 12px apart (`.section-intro`).
 - Content sits in a 1200px container. The header and footer use the same gutter, so their edges line up.
-- Home sections alternate between `paper` and `surface`. The footer is `paper-dark`: 64px top and 40px bottom
+- Home sections alternate between `paper` and `surface`. The letter sample section is `surface`, so the
+  sections after it swapped tones, and the cards and FAQ box inside them swapped with them. The sample sheet
+  is `surface` on a `paper` panel, so it still reads as a sheet on a light section. The footer is `paper-dark`: 64px top and 40px bottom
   on phones, 96px and 64px from 1024px.
 
 ## Checked

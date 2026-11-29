@@ -8,7 +8,6 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#ecebe7" />
     <link rel="canonical" href="%SITE_URL%/" />
-    <link rel="icon" href="data:," />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="EyesClose" />
     <meta property="og:title" content="EyesClose: what to close after someone dies" />
@@ -17,7 +16,7 @@
     <meta property="og:image" content="%SITE_URL%/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="EyesClose. What to close after someone dies, and in what order." />
+    <meta property="og:image:alt" content="EyesClose. A free checklist of what to close after a family member dies in India, and who to contact." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="EyesClose: what to close after someone dies" />
     <meta name="twitter:description" content="A free checklist of what to close first, and who to contact, after a family member dies in India. Your answers stay in your browser." />
@@ -112,7 +111,11 @@
           </div>
           <ol class="grid gap-4 lg:grid-cols-3 lg:gap-6">
             <li class="flex flex-col gap-4 rounded-card bg-paper p-6">
-              <span class="step-number" aria-hidden="true">1</span>
+              <div class="flex items-center justify-between">
+                <!-- Lucide "circle-help" (ISC, web/public/licenses/lucide.txt) -->
+                <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="size-6"><circle cx="12" cy="12" r="10" /><path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5" /><path d="M12 17h.01" /></svg></span>
+                <span class="step-number" aria-hidden="true">1</span>
+              </div>
               <p>
                 <span class="font-medium">Answer about ten short questions.</span>
                 Which banks they used, their mobile network, any pension or insurance. If you do not know, choose
@@ -120,14 +123,22 @@
               </p>
             </li>
             <li class="flex flex-col gap-4 rounded-card bg-paper p-6">
-              <span class="step-number" aria-hidden="true">2</span>
+              <div class="flex items-center justify-between">
+                <!-- Lucide "list-checks" (ISC, web/public/licenses/lucide.txt) -->
+                <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="size-6"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg></span>
+                <span class="step-number" aria-hidden="true">2</span>
+              </div>
               <p>
                 <span class="font-medium">Get your checklist.</span>
                 Steps are grouped into the first 7 days, weeks 2 to 4, and later. Each one says who to contact.
               </p>
             </li>
             <li class="flex flex-col gap-4 rounded-card bg-paper p-6">
-              <span class="step-number" aria-hidden="true">3</span>
+              <div class="flex items-center justify-between">
+                <!-- Lucide "printer" (ISC, web/public/licenses/lucide.txt) -->
+                <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="size-6"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg></span>
+                <span class="step-number" aria-hidden="true">3</span>
+              </div>
               <p>
                 <span class="font-medium">Print a letter where it helps.</span>
                 Fill in two names and a date, then print it. Write account and phone numbers by hand, sign it, and take
@@ -173,7 +184,34 @@
         </div>
       </section>
 
-      <section aria-labelledby="harder" class="scroll-mt-16 bg-surface gutter section">
+      <section aria-labelledby="letter" class="scroll-mt-16 bg-surface gutter section">
+        <div class="mx-auto grid w-full max-w-300 gap-8 lg:grid-cols-[5fr_7fr] lg:gap-x-16 lg:gap-y-10">
+          <div class="section-intro lg:self-end">
+            <h2 id="letter" class="text-section text-balance">What a letter looks like</h2>
+            <p class="text-ink-soft">This is the start of the letter for a bank. Fill in two names and a date, then print it.</p>
+          </div>
+          <figure class="flex flex-col gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <div class="sheet-frame">
+              <div class="sheet">
+                <p class="sheet-label">Sample</p>
+                <!--letter-preview-->
+              </div>
+              <div class="sheet-fade"></div>
+            </div>
+            <figcaption class="text-sm text-ink-soft">Sample: the covering letter for a bank. Blank lines are left for you to fill in by hand.</figcaption>
+          </figure>
+          <ul class="flex flex-col gap-4 lg:col-start-1 lg:row-start-2 lg:self-start">
+            <li class="tick-item">The letter goes with the bank's own claim form. It does not replace it.</li>
+            <li class="tick-item">Banks ask for their claim form. This letter is not a legal requirement.</li>
+            <li class="tick-item">
+              Account numbers, phone numbers and addresses are not typed into the app. Write them by hand on the printed
+              letter. Nothing you type is sent to us.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="harder" class="scroll-mt-16 bg-paper gutter section">
         <div class="mx-auto flex w-full max-w-300 flex-col gap-8 lg:gap-10">
           <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
             <div class="section-intro">
@@ -191,7 +229,7 @@
         </div>
       </section>
 
-      <section aria-labelledby="who" class="gutter section">
+      <section aria-labelledby="who" class="bg-surface gutter section">
         <div class="mx-auto grid w-full max-w-300 gap-12 md:grid-cols-2 md:gap-16">
           <div class="flex flex-col gap-8">
             <div class="section-intro">
@@ -223,14 +261,14 @@
         </div>
       </section>
 
-      <section aria-labelledby="faq" class="scroll-mt-16 bg-surface gutter section">
+      <section aria-labelledby="faq" class="scroll-mt-16 gutter section">
         <div class="mx-auto grid w-full max-w-300 gap-8 lg:grid-cols-[1fr_2fr] lg:grid-rows-[auto_1fr] lg:gap-x-16">
             <div class="section-intro">
               <p class="text-sm font-medium text-ink-soft">FAQ</p>
               <h2 id="faq" class="text-section">Questions</h2>
               <p class="text-ink-soft">Short answers to what people ask first.</p>
             </div>
-            <div class="order-last flex flex-col gap-3 self-start rounded-card border border-line-strong bg-paper p-5 lg:order-none lg:col-start-1 lg:row-start-2">
+            <div class="order-last flex flex-col gap-3 self-start rounded-card border border-line-strong bg-surface p-5 lg:order-none lg:col-start-1 lg:row-start-2">
               <p class="font-medium">Can't find your answer?</p>
               <p class="text-ink-soft">See how we handle your data, or read the pages on harder situations.</p>
               <ul class="flex flex-col gap-1">
@@ -238,7 +276,7 @@
                 <li><a href="/help" class="text-link">Harder situations</a></li>
               </ul>
             </div>
-          <div class="faq self-start overflow-hidden rounded-card border border-line-strong bg-paper lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div class="faq self-start overflow-hidden rounded-card border border-line-strong bg-surface lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <details name="faq" class="faq-item">
               <summary><span>Is it free?</span><span class="faq-icon" aria-hidden="true"></span></summary>
               <div class="faq-answer">

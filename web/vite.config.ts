@@ -15,6 +15,8 @@ import {
   helpPageHead,
   siteFooter,
 } from './src/features/help/render';
+import type { Letter } from './src/features/letters/content';
+import { letterPreview, PREVIEW_MARK } from './src/features/letters/preview';
 
 interface VercelConfig {
   headers: { headers: { key: string; value: string }[] }[];
@@ -40,6 +42,11 @@ export const helpPages = parseHelpPages(
     .map((f) => JSON.parse(readFileSync(new URL(f, helpDir), 'utf8')) as unknown),
 );
 
+/** The bank covering letter, for the sample on the home page. Its shape is checked by the letter tests. */
+const bankLetter = JSON.parse(
+  readFileSync(new URL('../content/letters/bank-covering-letter.json', import.meta.url), 'utf8'),
+) as Letter;
+
 /** The real pages, for the sitemap. The 404 page is left out on purpose. */
 export const PAGES = ['/', '/start', '/data', '/help', ...helpPages.map((p) => `/help/${p.slug}`)];
 
@@ -59,7 +66,11 @@ function helpFiles(): Plugin {
             .replace('<!--help-body-->', page ? helpPageBody(page) : helpIndexBody(helpPages));
         }
         // Every plain page shares one footer, and the home page lists the help pages, all from content/help.
-        return html.replace(FOOTER_MARK, siteFooter(helpPages)).replace(CARDS_MARK, helpCards(helpPages));
+        // The home page's sample letter comes from content/letters.
+        return html
+          .replace(FOOTER_MARK, siteFooter(helpPages))
+          .replace(CARDS_MARK, helpCards(helpPages))
+          .replace(PREVIEW_MARK, letterPreview(bankLetter));
       },
     },
   };
@@ -68,12 +79,20 @@ function helpFiles(): Plugin {
 function siteFiles(): Plugin {
   return {
     name: 'eyesclose-site-files',
-    // Every page preloads the one font file, so text does not swap late.
+    // Every page gets the favicons (web/public, made by scripts/make-images.mjs) and preloads the one font file,
+    // so text does not swap late.
     transformIndexHtml: (html) =>
       html
         .replaceAll('%SITE_URL%', SITE_URL)
         .replaceAll('%YEAR%', String(new Date().getFullYear()))
-        .replace('</head>', '  <link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />\n  </head>'),
+        .replace(
+          '</head>',
+          `  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  </head>`,
+        ),
     generateBundle() {
       this.emitFile({
         type: 'asset',
