@@ -53,7 +53,8 @@ Only small endpoints, and none of them touch case data:
   accept same-origin requests only (`Sec-Fetch-Site: same-origin`, or an exact `Origin` match; `Origin: null` is
   refused), 1 KB bodies, and give the same answer whether or not the address is on the list. Rate limits are in
   memory per server instance: 10 tries per caller per 10 minutes (shared by both), and one real write per address
-  per 10 minutes. Callers are keyed by Vercel's `x-real-ip`, hashed with a random salt made at start-up; no IP is
+  per 10 minutes. These reset on a cold start, so the database also enforces a hard cap of 5,000 rows and 500 new
+  rows per UTC day (docs/database.md). Callers are keyed by Vercel's `x-real-ip`, hashed with a random salt made at start-up; no IP is
   stored. Logs hold only a database error code, never an address. The only outbound connection is to Postgres.
 - **Feedback:** a short message and a consent flag. The form tells people not to type personal details.
 - **Counter:** an event name such as `checklist_downloaded`. No answers, no user id, no cookie, no IP stored.

@@ -82,6 +82,64 @@ describe.skipIf(!url)('the waitlist table', () => {
     expect(await as('waitlist_writer', 'INSERT INTO public.waitlist (email, consent_at) VALUES ($1, now())', [`${'a'.repeat(250)}@x.co`])).toBe('23514');
   });
 
+  /**
+   * Inside a transaction that is always rolled back: loads rows straight in (trigger off) so the table is one row
+   * short of a limit, then, as the server role, joins twice through the real handler. The first fits, the second
+   * hits the limit. Both must get the same answer, and only the first is stored.
+   */
+  async function oneShortOf(limit: 'max_rows' | 'max_new_per_day') {
+    const max = (await admin.query(`SELECT waitlist_private.${limit}() AS n`)).rows[0].n as number;
+    const today = "created_at >= date_trunc('day', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'";
+    const existing = (await admin.query(`SELECT count(*)::int AS n FROM public.waitlist${limit === 'max_rows' ? '' : ` WHERE ${today}`}`)).rows[0].n as number;
+    // Rows for the total cap are dated two days ago, so they do not touch the per-day limit.
+    const createdAt = limit === 'max_rows' ? "now() - interval '2 days'" : 'now()';
+    await admin.query('BEGIN');
+    try {
+      await admin.query('ALTER TABLE public.waitlist DISABLE TRIGGER waitlist_limits');
+      await admin.query(
+        `INSERT INTO public.waitlist (email, consent_at, created_at)
+         SELECT 'fill' || i || '.${MARK}@example.com', now(), ${createdAt} FROM generate_series(1, $1::int) i`,
+        [max - existing - 1],
+      );
+      await admin.query('ALTER TABLE public.waitlist ENABLE TRIGGER waitlist_limits');
+      await admin.query('SET LOCAL ROLE waitlist_writer');
+      const handlers = createHandlers({ store: pgStore(admin), callers: createLimiter(100, 60_000), addresses: createLimiter(100, 60_000) });
+      const post = (email: string) =>
+        handlers.join(
+          new Request('https://eyesclose.test/api/waitlist', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', 'sec-fetch-site': 'same-origin' },
+            body: JSON.stringify({ email, consent: true }),
+          }),
+        );
+      const fits = await post(addr(`${limit}-fits`));
+      const over = await post(addr(`${limit}-over`));
+      expect([fits.status, await fits.json()]).toEqual([200, { ok: true }]);
+      expect([over.status, await over.json()]).toEqual([200, { ok: true }]);
+      const stored = async (e: string) => (await admin.query('SELECT 1 FROM public.waitlist WHERE email = $1', [e])).rowCount;
+      expect(await stored(addr(`${limit}-fits`))).toBe(1);
+      expect(await stored(addr(`${limit}-over`))).toBe(0);
+      return max;
+    } finally {
+      await admin.query('ROLLBACK');
+    }
+  }
+
+  it('stops adding rows at the total cap, with the same answer', async () => {
+    expect(await oneShortOf('max_rows')).toBe(5000);
+  });
+
+  it('stops adding rows at the daily limit, with the same answer', async () => {
+    expect(await oneShortOf('max_new_per_day')).toBe(500);
+  });
+
+  it('keeps the limit functions out of reach of the API roles', async () => {
+    for (const role of ['anon', 'authenticated', 'waitlist_writer']) {
+      expect(await as(role, 'SELECT waitlist_private.max_rows()'), role).toBe('42501');
+      expect(await as(role, 'SELECT waitlist_private.enforce_limits()'), role).not.toBeNull();
+    }
+  });
+
   it('joins, keeps one row for a repeat, and leaves with a real delete, as the server role', async () => {
     const client = new pg.Client({ connectionString: url! });
     await client.connect();

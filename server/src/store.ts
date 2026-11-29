@@ -28,6 +28,10 @@ export function poolFromEnv(env: NodeJS.ProcessEnv = process.env): pg.Pool {
   if (!connectionString) throw new Error('DATABASE_URL is not set');
   const ca = env.DATABASE_CA_CERT;
   if (env.VERCEL && !ca) throw new Error('DATABASE_CA_CERT is not set');
+  // pg lets ssl settings in the connection string replace the ssl object below, which could switch the check off.
+  if (ca && /[?&](ssl|sslmode|sslrootcert|sslcert|sslkey|uselibpqcompat)=/i.test(connectionString)) {
+    throw new Error('Remove the ssl settings from DATABASE_URL; DATABASE_CA_CERT sets them');
+  }
   return new pg.Pool({
     connectionString,
     ssl: ca ? { ca, rejectUnauthorized: true } : undefined,

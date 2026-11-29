@@ -36,6 +36,16 @@ Row Level Security is on. There are no policies for `anon` or `authenticated`, a
 - The server logs in as a role that is a member of `waitlist_writer` (production: `waitlist_app`, see below).
 - `server/src/db.test.ts` checks all of this against a real Postgres.
 
+## Limits in the database
+
+A `BEFORE INSERT` trigger (`waitlist_private.enforce_limits`) skips a new row quietly when the table already
+holds `waitlist_private.max_rows()` rows (5,000) or when `waitlist_private.max_new_per_day()` rows (500) were
+added since midnight UTC. The endpoint still gives its usual answer, so nobody can tell a limit was hit. These
+hold however many server instances run; the in-memory limits in `server/src/waitlist.ts` are only a cheap first
+filter inside one instance. The functions live in the `waitlist_private` schema, which no API role can see or
+call. Change a limit with a new migration. If the cap is reached, people who try to join are not added and are
+not told; check the row count in Supabase now and then.
+
 The migrations table lives in its own `migrations` schema, so Supabase's default grants on `public` never reach it.
 
 ## Where it runs
@@ -80,7 +90,7 @@ In **Settings > Environment Variables**. Values go only there, never in the repo
 
 | Name | Value |
 | --- | --- |
-| `DATABASE_URL` | The **Transaction pooler** connection string, with user `waitlist_app.<project ref>` and its password. |
+| `DATABASE_URL` | The **Transaction pooler** connection string, with user `waitlist_app.<project ref>` and its password. No `sslmode` or other `ssl` settings in it: the server refuses them, because they would replace the certificate check. |
 | `DATABASE_CA_CERT` | The whole text of the CA certificate from step 4, including the BEGIN and END lines. |
 
 On Vercel the server refuses to connect without `DATABASE_CA_CERT`, so the connection is always checked.
