@@ -1,15 +1,15 @@
 {
   "id": "upi-paytm",
-  "version": 2,
+  "version": 3,
   "title": "Paytm",
-  "official": null,
+  "official": "This covers digital gold only. Paytm's digital gold terms say that if the person bought digital gold on Paytm, their legal heirs can ask for it to be moved to a gold account in their own name, after checks. Paytm may ask for papers such as the death certificate, a legal heir or survivor certificate, and the heirs' KYC.",
   "suggestion": "Contact Paytm support, tell them about the death, and ask which papers they need. If they had money in a Paytm wallet, ask how the family can claim it.",
   "group": "first-7-days",
   "category": "upi",
   "contact": "Paytm support",
-  "source": null,
-  "lastChecked": null,
-  "confirms": null,
+  "source": "https://paytm.com/company/terms-and-conditions",
+  "lastChecked": "2026-11-29",
+  "confirms": "Paytm T&Cs, One 97 Digital Gold terms, clause 19: on death, legal heirs may ask for the gold balance to move to their own Gold Account after due diligence; papers may include death certificate.",
   "verifiedBy": null,
   "when": [
     {

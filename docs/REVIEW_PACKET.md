@@ -8,7 +8,7 @@ EyesClose is a free website for families in India after a death. A family member
 The site then shows a checklist of what to close or claim, who to contact, and a link to each official page.
 It also makes three letters to print, and has pages for harder situations.
 
-The checklist has 33 possible steps. 28 link to an official page. 5 still say
+The checklist has 33 possible steps. 29 link to an official page. 4 still say
 "Source needed".
 
 Answers stay on the phone. Nothing typed is sent to us or stored.
@@ -76,7 +76,7 @@ checked that page. "What the source says" is our note of the source's own words.
 | Help: If police or a post-mortem are involved (/help/police-case) | When a woman dies within seven years of her marriage, a relative can ask for this medical examination. | https://training.delhipolice.gov.in/PDF/PublicData/NOTICE_20240614145643825.pdf | 2026-11-27 | BNSS Section 194(3)(iii): death of a woman within seven years of marriage "and any relative of the woman has made a request in this behalf". |
 | Help: If police or a post-mortem are involved (/help/police-case) | For LIC's accident benefit, papers like the FIR and the post-mortem report are normally asked for. | https://licindia.in/web/guest/claims-settlement-requirements | 2026-11-27 | LIC claims requirements, Double Accident Benefit Claims: "documents like FIR, Post-mortem Report are insisted upon". |
 
-### Checklist items (32 claims from 33 items)
+### Checklist items (33 claims from 33 items)
 
 | Where | Claim | Source | Checked | What the source says |
 | --- | --- | --- | --- | --- |
@@ -111,6 +111,7 @@ checked that page. "What the source says" is our note of the source's own words.
 | Checklist: Amazon, if they had it | Amazon acts only on a request from the authorised person of the estate, with a copy of the death certificate and a declaration form. Closing the account is permanent and deletes content like photos, music and books. | https://www.amazon.in/gp/help/customer/display.html?nodeId=TzcJJiVFnIi3pG2yDA | 2026-11-27 | Amazon bereavement page: request from authorised person, death certificate and declaration; closure is permanent. |
 | Checklist: Netflix, if they had it | If you have access to the account, use the Cancel Membership link on the Account page. If not, contact Netflix with the account email or phone number and the full payment details. | https://help.netflix.com/en/node/110165 | 2026-11-27 | Netflix help: cancel from the Account page if you have access; otherwise contact them with email/phone and payment info. |
 | Checklist: Google Pay | Google can work with immediate family to close the Google account of a person who died. Its request page also has an option to ask about funds in the account. | https://support.google.com/accounts/troubleshooter/6357590 | 2026-11-27 | Google deceased-user request page: can close the account of a deceased person; option to request funds. |
+| Checklist: Paytm | This covers digital gold only. Paytm's digital gold terms say that if the person bought digital gold on Paytm, their legal heirs can ask for it to be moved to a gold account in their own name, after checks. Paytm may ask for papers such as the death certificate, a legal heir or survivor certificate, and the heirs' KYC. | https://paytm.com/company/terms-and-conditions | 2026-11-29 | Paytm T&Cs, One 97 Digital Gold terms, clause 19: on death, legal heirs may ask for the gold balance to move to their own Gold Account after due diligence; papers may include death certificate. |
 | Checklist: Vehicle and its insurance | To keep using the vehicle, tell the RTO about the death within 30 days. Then apply with Form 31 within three months to move it into your name. | https://parivahan.gov.in/en/content/ownership-transfer | 2026-11-27 | Parivahan page: inform the registering authority within 30 days of death; apply in Form 31 within three months. |
 
 ### Letters (3 letters)
@@ -148,7 +149,6 @@ These were not confirmed from an official page, so they are not stated as fact i
 - Checklist: Crypto and online investments. No official page found yet; the app shows "Source needed".
 - Checklist: Other subscriptions. No official page found yet; the app shows "Source needed".
 - Checklist: Other UPI or wallet apps. No official page found yet; the app shows "Source needed".
-- Checklist: Paytm. No official page found yet; the app shows "Source needed".
 - Checklist: PhonePe. No official page found yet; the app shows "Source needed".
 - Letter: Letter to tell them about the death. We did not find an official public page that describes the process at these places. So this letter names no form, rule, deadline or process, and does not ask for a transfer or a closure. It only tells them about the death, says who is writing, and asks them to explain in writing what they need and to acknowledge the letter.
 
@@ -247,6 +247,7 @@ These are marked in the app as our own suggestion, not from an official page.
 - https://licindia.in/web/guest/claims-settlement-requirements
 - https://myjiostatic.cdn.jio.com/jio/regulatory/rjil-telecom-charter-2025.pdf
 - https://parivahan.gov.in/en/content/ownership-transfer
+- https://paytm.com/company/terms-and-conditions
 - https://pnb.bank.in/Deceased-Claim-cases.html
 - https://policyholder.gov.in/how-to-make-a-claim-life
 - https://revenue.delhi.gov.in/revenue/issue-orders-delayed-registration-birthdeath
