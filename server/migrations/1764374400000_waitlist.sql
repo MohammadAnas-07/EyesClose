@@ -35,6 +35,7 @@ $$;
 
 -- The server may add a row and delete a row. Deleting by address needs to read the email column, and Postgres
 -- checks SELECT policies for that, so the writer gets a SELECT policy too. No UPDATE for anyone.
+GRANT USAGE ON SCHEMA public TO waitlist_writer;
 GRANT SELECT (email), INSERT (email, consent_at), DELETE ON public.waitlist TO waitlist_writer;
 CREATE POLICY waitlist_writer_insert ON public.waitlist FOR INSERT TO waitlist_writer WITH CHECK (true);
 CREATE POLICY waitlist_writer_select ON public.waitlist FOR SELECT TO waitlist_writer USING (true);
