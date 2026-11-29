@@ -17,6 +17,24 @@ jobs:
     name: Lint, types, tests, build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Postgres for the database tests. Same image and the same migration as local Docker.
+    services:
+      db:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: eyesclose
+          POSTGRES_PASSWORD: eyesclose_ci_only
+          POSTGRES_DB: eyesclose
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U eyesclose"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://eyesclose:eyesclose_ci_only@localhost:5432/eyesclose
+      # The database tests fail instead of skipping if the database is missing.
+      REQUIRE_DB: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

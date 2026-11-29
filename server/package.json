@@ -12,9 +12,12 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
     "node-pg-migrate": "^9.0.0",
-    "pg": "^8.23.1",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
   }
 }
