@@ -29,15 +29,17 @@ export function buildPacket() {
     ...(i.official ? [row(`Checklist: ${i.title}`, i.official, i.source, i.lastChecked, i.confirms)] : []),
     ...(i.links ?? []).map((l) => row(`Checklist: ${i.title} (${l.name})`, l.text, l.source, l.lastChecked, l.confirms)),
   ]);
-  // Same rule as hasSource in web/src/features/form/checklist.ts.
+  // Same rules as hasSource and countSteps in web/src/features/form/checklist.ts.
   const unsourced = checklist.filter((i) => !i.source && !i.links);
+  const partial = checklist.filter((i) => (i.source || i.links) && i.partialCoverage);
+  const full = checklist.length - unsourced.length - partial.length;
   const letterRows = letters.flatMap((l) =>
     (l.sources ?? []).map((s) => row(`Letter: ${l.title} (${l.id})`, l.about, s.url, l.lastChecked, s.confirms)),
   );
 
   const sourceNeeded = [
     ...help.flatMap((p) => p.sourceNeeded.map((s) => `- Help: ${p.title}. ${s} (left out of the page)`)),
-    ...unsourced.map((i) => `- Checklist: ${i.title}. No official page found yet; the app shows "Source needed".`),
+    ...unsourced.map((i) => `- Checklist: ${i.title}. ${i.sourceNeeded ?? 'We did not find an official page yet.'} The app shows "Source needed".`),
     ...letters.filter((l) => !l.sources).map((l) => `- Letter: ${l.title}. ${l.sourceNote}`),
   ];
   const suggestions = [
@@ -58,8 +60,8 @@ EyesClose is a free website for families in India after a death. A family member
 The site then shows a checklist of what to close or claim, who to contact, and a link to each official page.
 It also makes three letters to print, and has pages for harder situations.
 
-The checklist has ${checklist.length} possible steps. ${checklist.length - unsourced.length} link to an official page. ${unsourced.length} still say
-"Source needed".
+The checklist has ${checklist.length} possible steps. ${full} link to an official page. ${partial.length} more link to a page that
+covers only part of the step. ${unsourced.length} still have no source and say "Source needed".
 
 Answers stay on the phone. Nothing typed is sent to us or stored.
 
@@ -97,6 +99,12 @@ ${table(letterRows)}
 ### Notes shown with the official points
 
 ${notes.join('\n')}
+
+## Partly covered
+
+These steps link to an official page that covers only part of the step. The app shows "Partly covered" with this line.
+
+${partial.map((i) => `- Checklist: ${i.title}. ${i.partialCoverage}`).join('\n')}
 
 ## Source needed
 

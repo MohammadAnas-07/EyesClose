@@ -110,6 +110,13 @@ describe('buildChecklist', () => {
     expect(hasSource(byIdRaw('crypto-online'))).toBe(false);
   });
 
+  it('marks only sourced steps as partly covered, and only unsourced steps with what we did not find', () => {
+    expect(checklistItems.filter((i) => i.partialCoverage).map((i) => i.id).sort()).toEqual(['bank-find', 'upi-paytm']);
+    expect(checklistItemSchema.safeParse({ ...byIdRaw('crypto-online'), partialCoverage: 'Some.' }).success).toBe(false);
+    expect(checklistItemSchema.safeParse({ ...byIdRaw('bank-find'), sourceNeeded: 'Some.' }).success).toBe(false);
+    for (const i of checklistItems) expect(`${i.sourceNeeded ?? ''} ${i.partialCoverage ?? ''}`, i.id).not.toMatch(/there is no|says nothing|no regulator|no single/i);
+  });
+
   it('has no Hindi or Devanagari in any checklist step', () => {
     for (const i of checklistItems) expect(JSON.stringify(i), i.id).not.toMatch(/[ऀ-ॿ]/);
   });

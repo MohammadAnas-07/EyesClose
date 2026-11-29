@@ -1,6 +1,6 @@
 {
   "id": "upi-other",
-  "version": 2,
+  "version": 3,
   "title": "Other UPI or wallet apps",
   "official": null,
   "suggestion": "Contact each app's support team, tell them about the death, and ask which papers they need.",
@@ -11,6 +11,7 @@
   "lastChecked": null,
   "confirms": null,
   "verifiedBy": null,
+  "sourceNeeded": "We looked at NPCI's pages and the Amazon Pay wallet terms and did not find anything about a death.",
   "when": [
     {
       "question": "upi",

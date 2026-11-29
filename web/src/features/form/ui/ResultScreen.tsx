@@ -254,9 +254,9 @@ function Item({
                       {link.text}
                     </p>
                     <a href={link.source} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-medium underline decoration-ink/30 hover:decoration-ink text-sm">
-                      {link.name} official page
+                      Official page
                       <ExternalIcon className="size-4" />
-                      <span className="sr-only">(opens in a new tab)</span>
+                      <span className="sr-only">for {link.name} (opens in a new tab)</span>
                     </a>
                   </li>
                 ))}
@@ -296,6 +296,12 @@ function Item({
               </a>
             ) : (
               !hasSource(item) && <span className="rounded-control bg-note px-3 py-1 text-note-ink">Source needed</span>
+            )}
+            {item.partialCoverage && (
+              <>
+                <span className="rounded-control bg-note px-3 py-1 text-note-ink">Partly covered</span>
+                <p className="basis-full text-ink-soft">{item.partialCoverage}</p>
+              </>
             )}
           </div>
         </div>

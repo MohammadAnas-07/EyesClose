@@ -1,6 +1,6 @@
 {
   "id": "upi-phonepe",
-  "version": 2,
+  "version": 3,
   "title": "PhonePe",
   "official": null,
   "suggestion": "Contact PhonePe support, tell them about the death, and ask which papers they need. The money itself is in the linked bank account, so the bank step matters most.",
@@ -11,6 +11,7 @@
   "lastChecked": null,
   "confirms": null,
   "verifiedBy": null,
+  "sourceNeeded": "PhonePe's help page on gold after a death did not load for us. We did not find a clause on a death in the PhonePe wallet terms.",
   "when": [
     {
       "question": "upi",

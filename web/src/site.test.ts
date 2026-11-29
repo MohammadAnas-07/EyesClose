@@ -168,17 +168,22 @@ describe('the built site', () => {
     expect(home).not.toMatch(/lawyer and a chartered|chartered accountant|working on it/i);
   });
 
-  it('takes the step counts on the home page from content/checklist', async () => {
+  it('takes the full, partial and missing source counts on the home and data pages from content/checklist', async () => {
+    const sourced = checklistItems.filter(hasSource);
+    const partial = sourced.filter((i) => i.partialCoverage).length;
+    const full = sourced.length - partial;
+    const none = checklistItems.length - sourced.length;
+    expect(STEP_COUNTS).toEqual({ total: checklistItems.length, full, partial, none });
+    expect(partial).toBeGreaterThan(0);
     const home = (await get('/')).body.replace(/\s+/g, ' ');
-    const sourced = checklistItems.filter(hasSource).length;
-    expect(STEP_COUNTS).toEqual({ total: checklistItems.length, sourced, unsourced: checklistItems.length - sourced });
     expect(home).toContain(`A checklist built from ${checklistItems.length} possible steps.`);
-    expect(home).toContain(`${sourced} of those steps link to the official page`);
-    expect(home).toContain(`For the other ${checklistItems.length - sourced} we have not found an official page yet`);
-    expect(home).not.toMatch(/%STEPS_/);
+    expect(home).toContain(`${full} of those steps link to the official page`);
+    expect(home).toContain(`${partial} more link to a page that covers only part of the step`);
+    expect(home).toContain(`For the other ${none} we have not found an official page yet`);
     const data = (await get('/data')).body.replace(/\s+/g, ' ');
-    expect(data).toContain(`${sourced} of the ${checklistItems.length} checklist steps link to an official page`);
-    expect(data).not.toMatch(/%STEPS_/);
+    expect(data).toContain(`${full} checklist steps link to an official page`);
+    expect(data).toContain(`${partial} more link to a page that covers only part of the step, and ${none} have no source yet.`);
+    for (const body of [home, data]) expect(body).not.toMatch(/%STEPS_/);
   });
 
   it('never says things can wait, and does not tie answers to a phone', async () => {

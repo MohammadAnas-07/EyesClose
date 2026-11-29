@@ -10,10 +10,12 @@ for (const item of checklistItems)
   for (const { question, anyOf } of item.when) everything[question] = [...new Set([...((everything[question] as string[]) ?? []), ...anyOf])];
 
 describe('Sources on the checklist', () => {
-  it('shows "Source needed" on exactly the steps the content has no source for', () => {
+  it('shows "Source needed" and "Partly covered" on exactly the steps the content marks', () => {
     render(<ResultScreen answers={everything as unknown as Answers} items={checklistItems} checked={[]} dispatch={vi.fn()} />);
     expect(screen.getAllByRole('heading', { level: 3 }).length).toBeGreaterThanOrEqual(checklistItems.length);
     expect(screen.queryAllByText('Source needed')).toHaveLength(checklistItems.filter((i) => !hasSource(i)).length);
+    expect(screen.queryAllByText('Partly covered')).toHaveLength(checklistItems.filter((i) => i.partialCoverage).length);
+    for (const i of checklistItems) if (i.partialCoverage) expect(screen.getByText(i.partialCoverage)).toBeInTheDocument();
     const official = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
     for (const i of checklistItems) for (const url of [i.source, ...(i.links ?? []).map((l) => l.source)]) if (url) expect(official).toContain(url);
   });

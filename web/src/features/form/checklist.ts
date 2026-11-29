@@ -46,6 +46,10 @@ export const checklistItemSchema = z
     verifiedBy: z.string().min(1).nullable(),
     // For a step that covers several services: one official page per service, each with its own claim.
     links: z.array(helpClaimSchema.extend({ name: z.string().min(1).max(40) })).min(1).optional(),
+    // Set when the source covers only part of the step: one plain line on what is and is not covered.
+    partialCoverage: z.string().min(1).max(200).optional(),
+    // For a step without a source: what we looked for and did not find. Listed in the review packet only.
+    sourceNeeded: z.string().min(1).max(300).optional(),
     when: z
       .array(z.object({ question: z.enum(ANSWER_KEYS as [AnswerKey, ...AnswerKey[]]), anyOf: z.array(z.string()).min(1) }))
       .min(1),
@@ -57,12 +61,25 @@ export const checklistItemSchema = z
   .refine((i) => (i.official === null) === (i.source === null), {
     error: 'Official text needs a source, and a sourced item needs official text. Unsourced advice goes in suggestion.',
   })
-  .refine((i) => i.official !== null || i.suggestion !== null, { error: 'An item needs official text or a suggestion.' });
+  .refine((i) => i.official !== null || i.suggestion !== null, { error: 'An item needs official text or a suggestion.' })
+  .refine((i) => i.partialCoverage === undefined || i.source !== null || i.links !== undefined, {
+    error: 'Only a step with a source can be partly covered.',
+  })
+  .refine((i) => i.sourceNeeded === undefined || (i.source === null && i.links === undefined), {
+    error: 'sourceNeeded is only for a step without a source.',
+  });
 
 export type ChecklistItem = z.infer<typeof checklistItemSchema>;
 
 /** A step has an official source if it links to one page, or to one page per service. Otherwise it shows "Source needed". */
 export const hasSource = (i: Pick<ChecklistItem, 'source' | 'links'>): boolean => i.source !== null || i.links !== undefined;
+
+/** Counts shown on the home page, the data page and in the review packet: full source, partial source, none. */
+export function countSteps(items: readonly ChecklistItem[]) {
+  const sourced = items.filter(hasSource);
+  const partial = sourced.filter((i) => i.partialCoverage !== undefined).length;
+  return { total: items.length, full: sourced.length - partial, partial, none: items.length - sourced.length };
+}
 
 export interface ChecklistGroup {
   id: (typeof GROUPS)[number]['id'];
