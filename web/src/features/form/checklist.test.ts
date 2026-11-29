@@ -1,5 +1,5 @@
 import type { Answers } from './answers';
-import { CATEGORY_ORDER, buildChecklist, checklistItemSchema, type ChecklistGroup } from './checklist';
+import { CATEGORY_ORDER, buildChecklist, checklistItemSchema, hasSource, type ChecklistGroup } from './checklist';
 import { checklistItems } from './content';
 import { notesFor } from './notes';
 
@@ -90,10 +90,35 @@ describe('buildChecklist', () => {
   });
 
   it('rejects official text without a source, and an item with neither text', () => {
-    const good = byIdRaw('sim-airtel');
+    const good = byIdRaw('crypto-online');
     expect(checklistItemSchema.safeParse(good).success).toBe(true);
     expect(checklistItemSchema.safeParse({ ...good, official: 'Made up rule.' }).success).toBe(false);
     expect(checklistItemSchema.safeParse({ ...good, suggestion: null }).success).toBe(false);
+  });
+
+  it('checks every per-service link like a claim: source, date and reviewer', () => {
+    const good = byIdRaw('online-other');
+    expect(checklistItemSchema.safeParse(good).success).toBe(true);
+    const link = good.links![0]!;
+    for (const key of ['source', 'lastChecked', 'verifiedBy', 'confirms'] as const) {
+      const rest: Record<string, unknown> = { ...link };
+      delete rest[key];
+      expect(checklistItemSchema.safeParse({ ...good, links: [rest] }).success, key).toBe(false);
+    }
+    expect(checklistItemSchema.safeParse({ ...good, links: [] }).success).toBe(false);
+    expect(hasSource(good)).toBe(true);
+    expect(hasSource(byIdRaw('crypto-online'))).toBe(false);
+  });
+
+  it('marks only sourced steps as partly covered, and only unsourced steps with what we did not find', () => {
+    expect(checklistItems.filter((i) => i.partialCoverage).map((i) => i.id).sort()).toEqual(['bank-find', 'upi-paytm']);
+    expect(checklistItemSchema.safeParse({ ...byIdRaw('crypto-online'), partialCoverage: 'Some.' }).success).toBe(false);
+    expect(checklistItemSchema.safeParse({ ...byIdRaw('bank-find'), sourceNeeded: 'Some.' }).success).toBe(false);
+    for (const i of checklistItems) expect(`${i.sourceNeeded ?? ''} ${i.partialCoverage ?? ''}`, i.id).not.toMatch(/there is no|says nothing|no regulator|no single/i);
+  });
+
+  it('has no Hindi or Devanagari in any checklist step', () => {
+    for (const i of checklistItems) expect(JSON.stringify(i), i.id).not.toMatch(/[ऀ-ॿ]/);
   });
 
   it('crypto yes: a later step and the crypto note', () => {

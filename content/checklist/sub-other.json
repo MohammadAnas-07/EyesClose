@@ -1,6 +1,6 @@
 {
   "id": "sub-other",
-  "version": 2,
+  "version": 3,
   "title": "Other subscriptions",
   "official": null,
   "suggestion": "Look at bank and card statements for regular payments. Then cancel each one with the company.",
@@ -11,6 +11,7 @@
   "lastChecked": null,
   "confirms": null,
   "verifiedBy": null,
+  "sourceNeeded": "We did not find one official page for this. We checked RBI's e-mandate rules, which are written for the cardholder.",
   "when": [
     {
       "question": "subscriptions",

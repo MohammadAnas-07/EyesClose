@@ -1,7 +1,7 @@
 import type { Dispatch } from 'react';
 import { Button } from '../../../shared/ui/Button';
 import type { Answers } from '../answers';
-import { buildChecklist, type ChecklistItem } from '../checklist';
+import { buildChecklist, hasSource, type ChecklistItem } from '../checklist';
 import type { FlowAction } from '../flow';
 import { notesFor } from '../notes';
 import { letterForItem, type LetterChoice } from '../../letters/content';
@@ -222,7 +222,7 @@ function Item({
           type="checkbox"
           checked={checked}
           onChange={onToggle}
-          aria-describedby={[item.official && `${id}-official`, item.suggestion && `${id}-suggestion`]
+          aria-describedby={[item.official && `${id}-official`, item.links && `${id}-links`, item.suggestion && `${id}-suggestion`]
             .filter(Boolean)
             .join(' ')}
           className="tick mt-0.5 size-6 shrink-0 cursor-pointer appearance-none rounded-control border-2 border-line-control bg-surface transition-colors duration-fast checked:border-ink checked:bg-ink"
@@ -241,6 +241,26 @@ function Item({
             <div id={`${id}-official`}>
               <p className="text-sm font-medium text-ink-soft">From the official page</p>
               <p>{item.official}</p>
+            </div>
+          )}
+          {item.links && (
+            <div id={`${id}-links`}>
+              <p className="text-sm font-medium text-ink-soft">From each service's official page</p>
+              <ul className="flex flex-col gap-1">
+                {item.links.map((link) => (
+                  <li key={link.source}>
+                    <p>
+                      <span className="font-medium">{link.name}: </span>
+                      {link.text}
+                    </p>
+                    <a href={link.source} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-medium underline decoration-ink/30 hover:decoration-ink text-sm">
+                      Official page
+                      <ExternalIcon className="size-4" />
+                      <span className="sr-only">for {link.name} (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
           {item.suggestion && (
@@ -275,7 +295,13 @@ function Item({
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             ) : (
-              <span className="rounded-control bg-note px-3 py-1 text-note-ink">Source needed</span>
+              !hasSource(item) && <span className="rounded-control bg-note px-3 py-1 text-note-ink">Source needed</span>
+            )}
+            {item.partialCoverage && (
+              <>
+                <span className="rounded-control bg-note px-3 py-1 text-note-ink">Partly covered</span>
+                <p className="basis-full text-ink-soft">{item.partialCoverage}</p>
+              </>
             )}
           </div>
         </div>

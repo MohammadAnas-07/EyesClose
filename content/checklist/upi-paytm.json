@@ -1,16 +1,17 @@
 {
   "id": "upi-paytm",
-  "version": 2,
+  "version": 5,
   "title": "Paytm",
-  "official": null,
+  "official": "This covers digital gold only. Two of Paytm's sets of gold terms (One 97 with MMTC-PAMP, and Augmont) say the gold can pass to the legal heirs after checks. The One 97 terms say Paytm may ask for papers such as the death certificate, a legal heir or survivor certificate, and the heirs' identity checks (KYC).",
   "suggestion": "Contact Paytm support, tell them about the death, and ask which papers they need. If they had money in a Paytm wallet, ask how the family can claim it.",
   "group": "first-7-days",
   "category": "upi",
   "contact": "Paytm support",
-  "source": null,
-  "lastChecked": null,
-  "confirms": null,
+  "source": "https://paytm.com/company/terms-and-conditions",
+  "lastChecked": "2026-11-29",
+  "confirms": "Paytm T&Cs: One 97 gold terms cl. 19 and Augmont gold terms cl. 19 let legal heirs receive the gold after due diligence. We did not find a death clause in ZariVault's gold terms.",
   "verifiedBy": null,
+  "partialCoverage": "This page covers digital gold only. We did not find anything on the Paytm wallet or UPI.",
   "when": [
     {
       "question": "upi",

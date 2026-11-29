@@ -8,6 +8,9 @@ EyesClose is a free website for families in India after a death. A family member
 The site then shows a checklist of what to close or claim, who to contact, and a link to each official page.
 It also makes three letters to print, and has pages for harder situations.
 
+The checklist has 33 possible steps. 27 link to an official page. 2 more link to a page that
+covers only part of the step. 4 still have no source and say "Source needed".
+
 Answers stay on the phone. Nothing typed is sent to us or stored.
 
 ## What it does not do
@@ -73,13 +76,14 @@ checked that page. "What the source says" is our note of the source's own words.
 | Help: If police or a post-mortem are involved (/help/police-case) | When a woman dies within seven years of her marriage, a relative can ask for this medical examination. | https://training.delhipolice.gov.in/PDF/PublicData/NOTICE_20240614145643825.pdf | 2026-11-27 | BNSS Section 194(3)(iii): death of a woman within seven years of marriage "and any relative of the woman has made a request in this behalf". |
 | Help: If police or a post-mortem are involved (/help/police-case) | For LIC's accident benefit, papers like the FIR and the post-mortem report are normally asked for. | https://licindia.in/web/guest/claims-settlement-requirements | 2026-11-27 | LIC claims requirements, Double Accident Benefit Claims: "documents like FIR, Post-mortem Report are insisted upon". |
 
-### Checklist items (23 claims from 33 items)
+### Checklist items (33 claims from 33 items)
 
 | Where | Claim | Source | Checked | What the source says |
 | --- | --- | --- | --- | --- |
 | Checklist: Axis Bank accounts | Axis Bank asks for its death claim form, the death certificate and the nominee's or survivor's ID document. The papers are different when there is no nominee or joint holder, and above Rs. 15 lakh. | https://www.axis.bank.in/docs/default-source/default-document-library/documents-required-for-settlement-of-deceased-accounts-bank-deposits.pdf | 2026-11-27 | Axis PDF: claim form, death certificate, OVD of nominee/survivor; separate lists without nomination up to and above 15 lakh. |
 | Checklist: Bank of Baroda accounts | The papers needed depend on whether there is a nominee. With a nominee, the nominee signs the claim form (Annex I-A). | https://bankofbaroda.bank.in/personal-banking/other-services/settlement-of-claims | 2026-11-27 | BoB page: separate "With Nomination" and "Without Nomination" lists; nominee signs claim form in Annex I-A. |
 | Checklist: Canara Bank accounts | You can submit the claim on Canara Bank's online death claim portal, or give the documents to the branch, which enters them for you. The original documents go to the branch before the money is paid. | https://www.canarabank.bank.in/documents/d/guest/5-death-claim-settlement-policy | 2026-11-27 | Canara policy PDF: claim online through the death claim portal, or documents at branch updated in the portal by staff. |
+| Checklist: Find their bank accounts | RBI's UDGAM portal lets a registered user search for unclaimed deposits at many banks in one place. It covers only accounts moved to RBI's fund for unclaimed deposits (the DEA Fund), and not every bank is on it. Search with the account holder's name, the bank, and one detail such as PAN, date of birth or address. You register with your name and mobile number. Claims are made only at the bank. | https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3579 | 2026-11-29 | RBI FAQ on UDGAM: registered users search unclaimed deposits in the DEA Fund across many banks; not all banks are on it; claims only from the bank. |
 | Checklist: HDFC Bank accounts | A nominee needs the claim form (Annex I-A), the death certificate and their own ID document. The papers are different when there is no nominee. | https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/our-corporate-commitment/Deceased_Claim_Process_CASA_and_Deposits.pdf | 2026-11-27 | HDFC process PDF: nominee documents are death certificate, OVD of nominee and claim application in Annex I-A. |
 | Checklist: ICICI Bank accounts | ICICI Bank's page has the claim forms to download. The papers needed depend on whether there is a nominee, and, when there is none, on the amount. | https://www.icici.bank.in/deceased-claim-policy-and-forms | 2026-11-27 | ICICI page: Annex 1 and Annex 2 claim forms; papers split by nominee status and, without one, by amount. |
 | Checklist: Kotak Mahindra Bank accounts | Download the claim form from Kotak's page. When you hand in documents at the branch, collect the Service Request number so you can track the claim. | https://www.kotak.bank.in/en/customer-service/important-customer-information/deceased-claim.html | 2026-11-27 | Kotak page: "Download the Claim Form"; collect the Service Request number when submitting documents at the branch. |
@@ -92,13 +96,22 @@ checked that page. "What the source says" is our note of the source's own words.
 | Checklist: Health insurance | If the policyholder dies, the claim money is paid to the nominee. In a family floater policy, all family members share one sum insured. | https://irdai.gov.in/health-dept | 2026-11-27 | IRDAI health FAQ: on death of policyholder, claim proceeds go to the nominee; floater members share one sum insured. |
 | Checklist: Life insurance | Tell the insurance company as early as possible. It will then ask for a filled claim form, the death certificate and the policy document. | https://policyholder.gov.in/how-to-make-a-claim-life | 2026-11-27 | IRDAI policyholder page: send claim intimation as early as possible; insurer asks for claim form, death certificate, policy. |
 | Checklist: Loans and credit cards | Card companies must state in their Most Important Terms how they recover dues after a cardholder dies. | https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12300 | 2026-11-27 | RBI card directions: Most Important Terms must cover "Recovery of dues in case of death" of the cardholder. |
-| Checklist: Facebook | You can ask Facebook to turn the profile into a memorial account. Facebook does this after it gets a valid request about the death. | https://www.facebook.com/help/150486848354038 | 2026-11-27 | Facebook help page (read in its Hindi version): profile is memorialised after a valid request about the death. |
+| Checklist: Facebook | You can ask Facebook to turn the profile into a memorial account. Facebook does this after it gets a valid request about the death. | https://www.facebook.com/help/150486848354038 | 2026-11-29 | Facebook help page (English): an account is memorialised after a valid request about the death; no login details are given. |
 | Checklist: Google account and Gmail | Google can work with immediate family to close the account of a person who died, and may share some of its data. Google cannot give out passwords. | https://support.google.com/accounts/troubleshooter/6357590 | 2026-11-27 | Google deceased-user request page: close account, may provide content, "We cannot provide passwords". |
+| Checklist: Other email and social accounts (Microsoft (Outlook, OneDrive)) | You do not need to tell Microsoft about the death. If you know the login, you can close the account. If not, it closes after 2 years without use. Outlook.com and OneDrive are frozen after 1 year, and emails and files are deleted soon after. Even with a court order, Microsoft may not share content. | https://support.microsoft.com/en-us/account-billing/accessing-outlook-com-onedrive-and-other-microsoft-services-when-someone-has-died-ebbd2860-917e-4b39-9913-212362da6b2f | 2026-11-29 | Microsoft page: no need to report a death; close if you know the login, else closes after 2 years inactive; frozen after 1 year; content only considered with a valid subpoena or court order. |
+| Checklist: Other email and social accounts (Apple) | Apple asks for legal papers before it helps, usually a death certificate and sometimes a court order. If the person chose a Legacy Contact, that person can use the access key to ask for their data. Family can also ask Apple to delete the account. | https://support.apple.com/en-us/102431 | 2026-11-29 | Apple page: legal documents needed, generally a death certificate, maybe a court order; Legacy Contact access key route; request to delete the account. Court-order access route named for U.S., Israel and other locales. |
+| Checklist: Other email and social accounts (Instagram) | Anyone can ask Instagram to memorialise the profile, with proof of death such as an obituary or news article. An immediate family member can ask for the profile to be removed, with proof such as the death certificate. Instagram does not give out login details. | https://help.instagram.com/264154560391256 | 2026-11-29 | Instagram page: memorialise on valid request with proof of death; immediate family may request removal with proof such as birth or death certificate; no login information. |
+| Checklist: Other email and social accounts (X) | A verified immediate family member, or a person who can act for the estate, can ask X to deactivate the account. X then asks by email for details, a copy of your ID and the death certificate. X does not give account access to anyone. | https://help.x.com/en/rules-and-policies/contact-x-about-a-deceased-family-members-account | 2026-11-29 | X page: estate representative or verified immediate family can request deactivation; X emails for details, requester ID and death certificate; no account access. |
+| Checklist: Other email and social accounts (LinkedIn) | You can report the person as deceased. LinkedIn memorialises the profile once it confirms you are connected to them or share their last name. To close the account, a person authorised for the estate needs a court document such as Letters of Administration. LinkedIn does not share login details. | https://www.linkedin.com/help/linkedin/answer/a1336663/memorialize-or-close-the-account-of-a-deceased-member | 2026-11-29 | LinkedIn page: report a member as deceased to memorialise after confirming connection or last name; closure needs court-issued papers such as Letters of Administration; no passwords shared. |
+| Checklist: Airtel mobile number | A DoT rule for all mobile companies says a number cannot be passed to another person, except by a change of name between blood relatives or legal heirs. The relative fills a new customer form, goes through the checks for a new customer, and gets a new SIM. When the owner has died, the death certificate is enough in place of their consent. The address cannot be changed. | https://www.dot.gov.in/static/uploads/2026/02/7584a7bd36234512e26ece5d2c7b5017.pdf | 2026-11-29 | DoT instruction of 9 Aug 2012 to all mobile licensees, para 7: name change only between blood relatives or legal heirs, new CAF and new SIM; death certificate instead of NOC; no address change. |
+| Checklist: BSNL mobile number | A DoT rule for all mobile companies says a number cannot be passed to another person, except by a change of name between blood relatives or legal heirs. The relative fills a new customer form, goes through the checks for a new customer, and gets a new SIM. When the owner has died, the death certificate is enough in place of their consent. The address cannot be changed. | https://www.dot.gov.in/static/uploads/2026/02/7584a7bd36234512e26ece5d2c7b5017.pdf | 2026-11-29 | DoT instruction of 9 Aug 2012 to all mobile licensees, para 7: name change only between blood relatives or legal heirs, new CAF and new SIM; death certificate instead of NOC; no address change. |
 | Checklist: Jio mobile number | Jio allows the number to move to a blood relative or legal heir, with the death certificate and a new customer form. Service may stop if the SIM is not used or not paid for 90 days in a row. | https://myjiostatic.cdn.jio.com/jio/regulatory/rjil-telecom-charter-2025.pdf | 2026-11-27 | Jio charter p.19: name change between blood relatives/legal heirs allowed with death certificate and new CAF; 90-day no-usage stop. |
+| Checklist: Their other mobile number | A DoT rule for all mobile companies says a number cannot be passed to another person, except by a change of name between blood relatives or legal heirs. The relative fills a new customer form, goes through the checks for a new customer, and gets a new SIM. When the owner has died, the death certificate is enough in place of their consent. The address cannot be changed. | https://www.dot.gov.in/static/uploads/2026/02/7584a7bd36234512e26ece5d2c7b5017.pdf | 2026-11-29 | DoT instruction of 9 Aug 2012 to all mobile licensees, para 7: name change only between blood relatives or legal heirs, new CAF and new SIM; death certificate instead of NOC; no address change. |
 | Checklist: Vi mobile number | A blood relative or legal heir can take over the number at a Vi store. Take the death certificate, proof of relationship or a legal heir certificate, your own ID and address proof, and Vi's transfer of ownership form. | https://www.myvi.in/help-support/faqs/how-to-change-sim-card-owner-name | 2026-11-27 | Vi FAQ: transfer allowed to blood relatives and legal heirs; lists death certificate, relationship proof, POI/POA and request form. |
-| Checklist: Amazon, if they had it | Amazon acts only on a request from the authorised person of the estate, with a copy of the death certificate and a declaration form. Closing the account is permanent and deletes content like photos, music and books. | https://www.amazon.in/gp/help/customer/display.html?nodeId=TzcJJiVFnIi3pG2yDA | 2026-11-27 | Amazon bereavement page: request from authorised person, death certificate and declaration; closure is permanent. |
+| Checklist: Amazon, if they had it | Amazon shares account information or acts on the account only for the authorised person of the estate. If you cannot sign in with the account's email, Amazon asks for a copy of the death certificate and a declaration form showing you have authority. Closing the account is permanent and deletes content like photos, music and books. | https://www.amazon.in/gp/help/customer/display.html?nodeId=TzcJJiVFnIi3pG2yDA | 2026-11-29 | Amazon.in bereavement page (English): authorised person of the estate only; without sign-in, death certificate and declaration form; closure is permanent and deletes content. |
 | Checklist: Netflix, if they had it | If you have access to the account, use the Cancel Membership link on the Account page. If not, contact Netflix with the account email or phone number and the full payment details. | https://help.netflix.com/en/node/110165 | 2026-11-27 | Netflix help: cancel from the Account page if you have access; otherwise contact them with email/phone and payment info. |
 | Checklist: Google Pay | Google can work with immediate family to close the Google account of a person who died. Its request page also has an option to ask about funds in the account. | https://support.google.com/accounts/troubleshooter/6357590 | 2026-11-27 | Google deceased-user request page: can close the account of a deceased person; option to request funds. |
+| Checklist: Paytm | This covers digital gold only. Two of Paytm's sets of gold terms (One 97 with MMTC-PAMP, and Augmont) say the gold can pass to the legal heirs after checks. The One 97 terms say Paytm may ask for papers such as the death certificate, a legal heir or survivor certificate, and the heirs' identity checks (KYC). | https://paytm.com/company/terms-and-conditions | 2026-11-29 | Paytm T&Cs: One 97 gold terms cl. 19 and Augmont gold terms cl. 19 let legal heirs receive the gold after due diligence. We did not find a death clause in ZariVault's gold terms. |
 | Checklist: Vehicle and its insurance | To keep using the vehicle, tell the RTO about the death within 30 days. Then apply with Form 31 within three months to move it into your name. | https://parivahan.gov.in/en/content/ownership-transfer | 2026-11-27 | Parivahan page: inform the registering authority within 30 days of death; apply in Form 31 within three months. |
 
 ### Letters (3 letters)
@@ -112,6 +125,13 @@ checked that page. "What the source says" is our note of the source's own words.
 
 - Help: Legal heir and succession certificates. The Puducherry order is one example from one place. It does not show what happens in other states.
 - Help: If police or a post-mortem are involved. The first four points come from section 194 of the Bharatiya Nagarik Suraksha Sanhita, 2023, as printed in a Delhi Police Academy handbook. We could not fetch the official text of the law itself.
+
+## Partly covered
+
+These steps link to an official page that covers only part of the step. The app shows "Partly covered" with this line.
+
+- Checklist: Find their bank accounts. This page covers only accounts already moved to RBI's DEA Fund, not other accounts.
+- Checklist: Paytm. This page covers digital gold only. We did not find anything on the Paytm wallet or UPI.
 
 ## Source needed
 
@@ -133,16 +153,10 @@ These were not confirmed from an official page, so they are not stated as fact i
 - Help: If police or a post-mortem are involved. Compensation claims after a road accident (Motor Accident Claims Tribunal). (left out of the page)
 - Help: If police or a post-mortem are involved. What other insurers, apart from LIC's accident benefit, ask for after an unnatural death. (left out of the page)
 - Help: If police or a post-mortem are involved. The official text of section 194 of the Bharatiya Nagarik Suraksha Sanhita. India Code and the Home Ministry site did not load when we tried. (left out of the page)
-- Checklist: Find their bank accounts. No official page found yet; the app shows "Source needed".
-- Checklist: Crypto and online investments. No official page found yet; the app shows "Source needed".
-- Checklist: Other email and social accounts. No official page found yet; the app shows "Source needed".
-- Checklist: Airtel mobile number. No official page found yet; the app shows "Source needed".
-- Checklist: BSNL mobile number. No official page found yet; the app shows "Source needed".
-- Checklist: Their other mobile number. No official page found yet; the app shows "Source needed".
-- Checklist: Other subscriptions. No official page found yet; the app shows "Source needed".
-- Checklist: Other UPI or wallet apps. No official page found yet; the app shows "Source needed".
-- Checklist: Paytm. No official page found yet; the app shows "Source needed".
-- Checklist: PhonePe. No official page found yet; the app shows "Source needed".
+- Checklist: Crypto and online investments. We did not find an official regulator or government page on this. The app shows "Source needed".
+- Checklist: Other subscriptions. We did not find one official page for this. We checked RBI's e-mandate rules, which are written for the cardholder. The app shows "Source needed".
+- Checklist: Other UPI or wallet apps. We looked at NPCI's pages and the Amazon Pay wallet terms and did not find anything about a death. The app shows "Source needed".
+- Checklist: PhonePe. PhonePe's help page on gold after a death did not load for us. We did not find a clause on a death in the PhonePe wallet terms. The app shows "Source needed".
 - Letter: Letter to tell them about the death. We did not find an official public page that describes the process at these places. So this letter names no form, rule, deadline or process, and does not ask for a transfer or a closure. It only tells them about the death, says who is writing, and asks them to explain in writing what they need and to acknowledge the letter.
 
 ## Our suggestions
@@ -173,7 +187,7 @@ These are marked in the app as our own suggestion, not from an official page.
 - Checklist: Health insurance. Tell the insurer about the death. If others in the family are on the same policy, ask how their cover continues.
 - Checklist: Loans and credit cards. Tell each card company and lender about the death and ask how they handle the dues. We have not found an official page for loans yet.
 - Checklist: Other email and social accounts. Each service has its own steps. Look in its help pages for what to do after a death.
-- Checklist: Airtel mobile number. Ask at an Airtel store how to close the number or keep it in the family, and which papers to bring.
+- Checklist: Airtel mobile number. Airtel's own charter says numbers cannot be transferred "under any circumstances", so Airtel may refuse. Ask at an Airtel store how to close the number or keep it in the family, and which papers to bring.
 - Checklist: BSNL mobile number. Ask at a BSNL customer service centre how to close the number or keep it in the family, and which papers to bring.
 - Checklist: Their other mobile number. Check which company the number is with. Then ask at its store how to close the number or keep it in the family.
 - Checklist: Amazon, if they had it. Save any photos or files you want to keep before asking for closure.
@@ -232,29 +246,37 @@ These are marked in the app as our own suggestion, not from an official page.
 - https://dc.crsorgi.gov.in/assets/download/FAQ_of_CRS_Latest.pdf
 - https://dc.crsorgi.gov.in/assets/download/RBD_act_2026.pdf
 - https://egazette.gov.in/WriteReadData/2023/248044.pdf
+- https://help.instagram.com/264154560391256
 - https://help.netflix.com/en/node/110165
+- https://help.x.com/en/rules-and-policies/contact-x-about-a-deceased-family-members-account
 - https://highcourtchd.gov.in/sub_pages/left_menu/Rules_orders/high_court_rules/vol-II-pdf/chap6partBV2.pdf
 - https://irdai.gov.in/health-dept
 - https://licindia.in/web/guest/claims-settlement-requirements
 - https://myjiostatic.cdn.jio.com/jio/regulatory/rjil-telecom-charter-2025.pdf
 - https://parivahan.gov.in/en/content/ownership-transfer
+- https://paytm.com/company/terms-and-conditions
 - https://pnb.bank.in/Deceased-Claim-cases.html
 - https://policyholder.gov.in/how-to-make-a-claim-life
 - https://revenue.delhi.gov.in/revenue/issue-orders-delayed-registration-birthdeath
 - https://revenue.py.gov.in/downloads/notification/GO-Ms-No.-17.pdf
 - https://sbi.bank.in/web/personal-banking/information-services/deceased-settlement
+- https://support.apple.com/en-us/102431
 - https://support.google.com/accounts/troubleshooter/6357590
+- https://support.microsoft.com/en-us/account-billing/accessing-outlook-com-onedrive-and-other-microsoft-services-when-someone-has-died-ebbd2860-917e-4b39-9913-212362da6b2f
 - https://training.delhipolice.gov.in/PDF/PublicData/NOTICE_20240614145643825.pdf
 - https://www.amazon.in/gp/help/customer/display.html?nodeId=TzcJJiVFnIi3pG2yDA
 - https://www.axis.bank.in/docs/default-source/default-document-library/documents-required-for-settlement-of-deceased-accounts-bank-deposits.pdf
 - https://www.canarabank.bank.in/documents/d/guest/5-death-claim-settlement-policy
+- https://www.dot.gov.in/static/uploads/2026/02/7584a7bd36234512e26ece5d2c7b5017.pdf
 - https://www.epfo.gov.in/
 - https://www.facebook.com/help/150486848354038
 - https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/our-corporate-commitment/Deceased_Claim_Process_CASA_and_Deposits.pdf
 - https://www.icici.bank.in/deceased-claim-policy-and-forms
 - https://www.kotak.bank.in/en/customer-service/important-customer-information/deceased-claim.html
+- https://www.linkedin.com/help/linkedin/answer/a1336663/memorialize-or-close-the-account-of-a-deceased-member
 - https://www.mea.gov.in/faq-bringing-back-mortal.htm
 - https://www.mea.gov.in/transfer-of-mortal-remains.htm
 - https://www.myvi.in/help-support/faqs/how-to-change-sim-card-owner-name
 - https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12300
+- https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3579
 - https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12901&Mode=0
