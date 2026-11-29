@@ -1,6 +1,6 @@
 # Tech stack
 
-Last updated 2026-11-27.
+Last updated 2026-11-29.
 
 ## Product code
 
