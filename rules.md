@@ -32,7 +32,9 @@ These are the real rules for the project. CLAUDE.md is ignored by git and only p
 - No upsell on the first screens. The waitlist button appears only after the user has their free checklist.
 - Everyday words, not formal ones. Say "the person who died" or "your family member", not "the deceased",
   on screen. ("Deceased" is fine inside letters to banks, where it is the expected word.)
-- Tell people what they can do now, and reassure them that it is fine to go slowly.
+- Tell people what they can do now. Stay calm and kind, but never say that things can wait or that there is no
+  hurry: some steps have real time limits (telling the insurer early, 30 days for a vehicle, 21 days to register
+  a death). State a time limit plainly, without alarm.
 - Motion is calm and minimal. Honour prefers-reduced-motion.
 
 ## Privacy rules
