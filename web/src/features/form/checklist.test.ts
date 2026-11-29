@@ -101,7 +101,8 @@ describe('buildChecklist', () => {
     expect(checklistItemSchema.safeParse(good).success).toBe(true);
     const link = good.links![0]!;
     for (const key of ['source', 'lastChecked', 'verifiedBy', 'confirms'] as const) {
-      const { [key]: _dropped, ...rest } = link;
+      const rest: Record<string, unknown> = { ...link };
+      delete rest[key];
       expect(checklistItemSchema.safeParse({ ...good, links: [rest] }).success, key).toBe(false);
     }
     expect(checklistItemSchema.safeParse({ ...good, links: [] }).success).toBe(false);

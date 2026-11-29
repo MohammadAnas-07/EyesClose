@@ -6,6 +6,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { parseHelpPages } from './src/features/help/schema';
+import { checklistItemSchema, hasSource } from './src/features/form/checklist';
 import {
   CARDS_MARK,
   FOOTER_MARK,
@@ -47,6 +48,17 @@ export const helpPages = parseHelpPages(
     .filter((f) => f.endsWith('.json'))
     .map((f) => JSON.parse(readFileSync(new URL(f, helpDir), 'utf8')) as unknown),
 );
+
+/** The checklist steps, checked at build time. The home page shows how many link to an official page. */
+const checklistDir = new URL('../content/checklist/', import.meta.url);
+const checklistItems = readdirSync(checklistDir)
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => checklistItemSchema.parse(JSON.parse(readFileSync(new URL(f, checklistDir), 'utf8'))));
+export const STEP_COUNTS = {
+  total: checklistItems.length,
+  sourced: checklistItems.filter(hasSource).length,
+  unsourced: checklistItems.filter((i) => !hasSource(i)).length,
+};
 
 /** The bank covering letter, for the sample on the home page. Its shape is checked by the letter tests. */
 const bankLetter = JSON.parse(
@@ -93,6 +105,9 @@ function siteFiles(): Plugin {
       html
         .replaceAll('%SITE_URL%', SITE_URL)
         .replaceAll('%YEAR%', String(new Date().getFullYear()))
+        .replaceAll('%STEPS_TOTAL%', String(STEP_COUNTS.total))
+        .replaceAll('%STEPS_SOURCED%', String(STEP_COUNTS.sourced))
+        .replaceAll('%STEPS_UNSOURCED%', String(STEP_COUNTS.unsourced))
         .replace(
           '</head>',
           `  <link rel="icon" href="/favicon.ico" sizes="32x32" />

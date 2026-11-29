@@ -32,7 +32,11 @@ Each checklist file also has:
 - `confirms`: one line saying what the full source page itself says, written when the page was read
   in full on the `lastChecked` date. Item text must not claim more than the page says.
 
-`source: null` means no official page was found yet. The app then shows "Source needed", and
+- `links` (optional): for a step that covers several services, such as "Other email and social accounts". One entry
+  per service, each with `name`, `text` (what that page says, in plain words), `source`, `confirms`, `lastChecked`
+  and `verifiedBy`. The item's own `source` and `official` stay `null`.
+
+`source: null` with no `links` means no official page was found yet. The app then shows "Source needed", and
 `lastChecked` and `confirms` must also be `null`. Never invent a rule, deadline, form name or phone number.
 
 The schema lives in `web/src/features/form/checklist.ts`. A unit test parses every file, so a broken or

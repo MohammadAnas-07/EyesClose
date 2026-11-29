@@ -6,7 +6,9 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build, createServer, preview, type PreviewServer } from 'vite';
-import { LEAVE_RESULTS, PAGES } from '../vite.config';
+import { LEAVE_RESULTS, PAGES, STEP_COUNTS } from '../vite.config';
+import { hasSource } from './features/form/checklist';
+import { checklistItems } from './features/form/content';
 import { letters } from './features/letters/content';
 import { letterPreview } from './features/letters/preview';
 
@@ -164,6 +166,16 @@ describe('the built site', () => {
     const home = (await get('/')).body.replace(/\s+/g, ' ');
     expect(home).toContain('Nothing here has been checked by a professional yet.');
     expect(home).not.toMatch(/lawyer and a chartered|chartered accountant|working on it/i);
+  });
+
+  it('takes the step counts on the home page from content/checklist', async () => {
+    const home = (await get('/')).body.replace(/\s+/g, ' ');
+    const sourced = checklistItems.filter(hasSource).length;
+    expect(STEP_COUNTS).toEqual({ total: checklistItems.length, sourced, unsourced: checklistItems.length - sourced });
+    expect(home).toContain(`A checklist built from ${checklistItems.length} possible steps.`);
+    expect(home).toContain(`${sourced} of those steps link to the official page`);
+    expect(home).toContain(`For the other ${checklistItems.length - sourced} we have not found an official page yet`);
+    expect(home).not.toMatch(/%STEPS_/);
   });
 
   it('never says things can wait, and does not tie answers to a phone', async () => {
