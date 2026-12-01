@@ -1,6 +1,6 @@
 {
   "slug": "death-abroad",
-  "version": 1,
+  "version": 2,
   "order": 5,
   "title": "If the death happened outside India",
   "description": "The person died in another country.",
@@ -14,17 +14,17 @@
       "verifiedBy": null
     },
     {
-      "text": "For registration, the papers usually asked for include a hospital death certificate, a police report if the death was an accident or unnatural, a consent letter from the next of kin, and copies of the passport and visa.",
+      "text": "For registration, the papers usually asked for include a hospital death certificate, a police report if the death was an accident or unnatural, a notarised consent letter from the next of kin for cremation, burial or transport, and copies of the passport and visa.",
       "source": "https://www.mea.gov.in/transfer-of-mortal-remains.htm",
-      "confirms": "MEA: medical report or death certificate from a hospital; police report \"in case of accidental or unnatural death\"; notarised consent letter from next of kin; passport and visa copies.",
-      "lastChecked": "2026-11-27",
+      "confirms": "MEA: medical report or death certificate from a hospital; police report \"in case of accidental or unnatural death\"; \"Consent letter from next of kin of the deceased for local cremation / burial / transportation of mortal remains, duly attested by a notary\"; passport and visa copies.",
+      "lastChecked": "2026-12-01",
       "verifiedBy": null
     },
     {
-      "text": "To bring the body back, the papers include a death certificate, an embalming certificate, a certificate that the death was not from a communicable disease, the passport for cancellation, and a no-objection certificate from the embassy.",
+      "text": "To bring the body back, the papers include a power of attorney and consent from the legal heir, a death certificate, an embalming certificate, a certificate that the death was not from a communicable disease, the passport for cancellation, and a no-objection certificate from the embassy.",
       "source": "https://www.mea.gov.in/transfer-of-mortal-remains.htm",
-      "confirms": "MEA: clinical death certificate, embalming certificate, non-communicable disease certificate, passport for cancellation, NOC from the Indian Embassy.",
-      "lastChecked": "2026-11-27",
+      "confirms": "MEA: \"Power of attorney and consent from the legal heir\", clinical death certificate, embalming certificate, non-communicable disease certificate, passport for cancellation, NOC from the Indian Embassy.",
+      "lastChecked": "2026-12-01",
       "verifiedBy": null
     },
     {
@@ -42,10 +42,10 @@
       "verifiedBy": null
     },
     {
-      "text": "If the person had insurance that covers it, the insurer normally arranges the transport. The embassy may also ask the employer to pay.",
+      "text": "If the person had insurance that covers it, the insurer normally arranges the transport. The embassy also asks the employer to pay. If the employer refuses, the Indian Community Welfare Fund is used.",
       "source": "https://www.mea.gov.in/faq-bringing-back-mortal.htm",
-      "confirms": "MEA FAQ: transported \"by the insurance agency, if the person has an insurance policy which provides for the same\"; they \"pursue with the employer to bear the cost\".",
-      "lastChecked": "2026-11-27",
+      "confirms": "MEA FAQ: transported \"by the insurance agency, if the person has an insurance policy which provides for the same\"; they \"pursue with the employer to bear the cost and if the employer does not agree to bear it, the Indian Community Welfare Fund is used\".",
+      "lastChecked": "2026-12-01",
       "verifiedBy": null
     },
     {
@@ -53,6 +53,13 @@
       "source": "https://www.mea.gov.in/transfer-of-mortal-remains.htm",
       "confirms": "MEA transfer page: \"the Indian Embassy can consider your request on a 'means tested' basis\".",
       "lastChecked": "2026-11-27",
+      "verifiedBy": null
+    },
+    {
+      "text": "The Ministry of External Affairs lists 24/7 helplines for Gulf countries and Malaysia.",
+      "source": "https://www.mea.gov.in/24-7-help-lines-in-gulf-countries-malaysia",
+      "confirms": "MEA page \"24/7 Help-lines in Gulf Countries & Malaysia\", with toll-free numbers.",
+      "lastChecked": "2026-12-01",
       "verifiedBy": null
     },
     {
