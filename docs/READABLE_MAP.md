@@ -250,7 +250,7 @@ action line and point next to the existing sentence it restates, so a reader can
 | --- | --- | --- |
 | Action: Use Google's deceased user request form | contact | Google, through its deceased user request form |
 | Point: Google can work with immediate family to close the account. | official | Google can work with immediate family to close the account of a person who died, and may share some of its data. |
-| Point: Google may share some data, but cannot give out passwords. | official | Google cannot give out passwords. |
+| Point: Google may share some data, but cannot give out passwords. | official | and may share some of its data. Google cannot give out passwords. |
 
 ## online-other
 
