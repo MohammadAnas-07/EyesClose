@@ -23,7 +23,7 @@ docs/READABLE_MAP.md does for the checklist.
 
 | In short | Field | Shown as | Existing sentence it restates |
 | --- | --- | --- | --- |
-| The survivor receives the money as trustee (holder) of the legal heirs. | official | official | The survivor receives the money as a trustee of the legal heirs, which means they hold it for the heirs. |
+| The survivor receives the money as trustee of the legal heirs. | official | official | The survivor receives the money as a trustee of the legal heirs, which means they hold it for the heirs. |
 | The nominee's right starts only after all the account holders have died. | official | official | In a joint account, the nominee's right starts only after all the account holders have died. |
 | Tell the bank about the death before anyone uses the account. | suggestion | suggestion | Tell the bank about the death before anyone uses the account. |
 
@@ -64,10 +64,10 @@ docs/READABLE_MAP.md does for the checklist.
 These two points are not the page's exact words, so they were read against the source before keeping them as
 `official`:
 
-- joint-account, "The survivor receives the money as trustee (holder) of the legal heirs." RBI Directions 2025,
+- joint-account, "The survivor receives the money as trustee of the legal heirs." RBI Directions 2025,
   para 8 covers accounts "opened with survivorship clause" and says, in (iii), that the "nominee(s)/ survivor(s)"
-  receive the payment "as a trustee of the legal heirs of the deceased depositor(s)". "(holder)" is the plain
-  meaning the page already gives: "they hold it for the heirs".
+  receive the payment "as a trustee of the legal heirs of the deceased depositor(s)". The point uses those
+  words. It drops only "a" before "trustee".
 - death-abroad, "Bringing the body back needs registration at the Indian embassy or consulate." MEA, Transfer of
   mortal remains: "For the purpose of bringing back the mortal remains of an Indian national, registration of death
   at the concerned Indian Mission/Post is necessary".
