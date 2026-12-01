@@ -204,13 +204,16 @@
             </div>
             <figcaption class="text-sm text-ink-soft">Sample: the covering letter for a bank. Blank lines are left for you to fill in by hand.</figcaption>
           </figure>
-          <ul class="flex flex-col gap-4 lg:col-start-1 lg:row-start-2 lg:self-start">
+          <details class="group lg:col-start-1 lg:row-start-2 lg:self-start">
+            <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-control font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink [&::-webkit-details-marker]:hidden">About the letter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="size-5 shrink-0 transition-transform duration-fast group-open:rotate-180"><path d="m6 9 6 6 6-6" /></svg></summary>
+          <ul class="mt-4 flex flex-col gap-4">
             <li class="tick-item">Banks ask for their claim form. This letter is not a legal requirement.</li>
             <li class="tick-item">
               Account numbers, phone numbers and addresses are not typed into the app. Write them by hand on the printed
               letter.
             </li>
           </ul>
+          </details>
         </div>
       </section>
 
@@ -329,10 +332,13 @@
             </p>
           </div>
           <div class="flex max-w-xl flex-col gap-6">
-            <p>
-              Leave your email address and we will email you when new letters and guides are added, or when a
-              professional has checked them. Nothing else. You can leave the list at any time.
-            </p>
+            <details class="group">
+              <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-control font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink [&::-webkit-details-marker]:hidden">What the list is for <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="size-5 shrink-0 transition-transform duration-fast group-open:rotate-180"><path d="m6 9 6 6 6-6" /></svg></summary>
+              <p class="mt-2">
+                Leave your email address and we will email you when new letters and guides are added, or when a
+                professional has checked them. Nothing else. You can leave the list at any time.
+              </p>
+            </details>
             <noscript>
               <p class="rounded-control bg-note px-4 py-3 text-note-ink">
                 This form needs JavaScript, which is turned off in your browser. Everything else on this site works
