@@ -1,6 +1,6 @@
 {
   "id": "online-other",
-  "version": 3,
+  "version": 4,
   "title": "Other email and social accounts",
   "official": null,
   "suggestion": "Each service has its own steps. Look in its help pages for what to do after a death.",
@@ -16,16 +16,16 @@
       "name": "Microsoft (Outlook, OneDrive)",
       "text": "You do not need to tell Microsoft about the death. If you know the login, you can close the account. If not, it closes after 2 years without use. Outlook.com and OneDrive are frozen after 1 year, and emails and files are deleted soon after. Even with a court order, Microsoft may not share content.",
       "source": "https://support.microsoft.com/en-us/account-billing/accessing-outlook-com-onedrive-and-other-microsoft-services-when-someone-has-died-ebbd2860-917e-4b39-9913-212362da6b2f",
-      "confirms": "Microsoft page: no need to report a death; close if you know the login, else closes after 2 years inactive; frozen after 1 year; content only considered with a valid subpoena or court order.",
-      "lastChecked": "2026-11-29",
+      "confirms": "Microsoft page: no need to report a death; \"If you know the account credentials, you can close the account yourself\", else closed after 2 years inactive; frozen after 1 year and files \"deleted shortly after\"; content considered only after a valid subpoena or court order, which \"does not guarantee\" help.",
+      "lastChecked": "2026-12-01",
       "verifiedBy": null
     },
     {
       "name": "Apple",
-      "text": "Apple asks for legal papers before it helps, usually a death certificate and sometimes a court order. If the person chose a Legacy Contact, that person can use the access key to ask for their data. Family can also ask Apple to delete the account.",
+      "text": "Apple asks for legal papers before it helps, usually a death certificate and sometimes a court order. Apple names its court-order route for the U.S., Israel and other places. A chosen Legacy Contact can use the access key to ask for data. Family can also ask Apple to delete the account.",
       "source": "https://support.apple.com/en-us/102431",
-      "confirms": "Apple page: legal documents needed, generally a death certificate, maybe a court order; Legacy Contact access key route; request to delete the account. Court-order access route named for U.S., Israel and other locales.",
-      "lastChecked": "2026-11-29",
+      "confirms": "Apple page: legal documents needed, generally a death certificate, maybe a court order; Legacy Contact access key route; request to delete the account. \"In the U.S., Israel, and other locales, you can request access ... with a court order.\"",
+      "lastChecked": "2026-12-01",
       "verifiedBy": null
     },
     {

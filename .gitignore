@@ -31,3 +31,6 @@ Thumbs.db
 
 # Before and after screenshots for design review. Not shipped, not committed.
 screenshots/
+
+# Review memos. Not committed.
+docs/reviews/

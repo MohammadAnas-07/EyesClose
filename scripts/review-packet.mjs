@@ -62,8 +62,11 @@ It also makes three letters to print, and has pages for harder situations.
 
 The checklist has ${checklist.length} possible steps. ${full} link to an official page. ${partial.length} more link to a page that
 covers only part of the step. ${unsourced.length} still have no source and say "Source needed".
+The checklist table below has one row per claim, not per step. These steps have a row for each linked page:
+${checklist.filter((i) => i.links).map((i) => `"${i.title}"`).join(', ')}. Steps with no source have no row.
 
-Answers stay on the phone. Nothing typed is sent to us or stored.
+Answers stay in the browser. They are not sent to us or collected. The only thing we store is an email address, with the time of consent,
+that someone chooses to give for the waitlist.
 
 ## What it does not do
 
@@ -88,7 +91,7 @@ checked that page. "What the source says" is our note of the source's own words.
 
 ${table(helpRows)}
 
-### Checklist items (${checklistRows.length} claims from ${checklist.length} items)
+### Checklist items (${checklistRows.length} claims from the ${checklist.length - unsourced.length} steps that have a source)
 
 ${table(checklistRows)}
 

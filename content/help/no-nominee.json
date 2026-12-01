@@ -1,10 +1,10 @@
 {
   "slug": "no-nominee",
-  "version": 1,
+  "version": 2,
   "order": 2,
   "title": "If there is no nominee",
-  "description": "An account, deposit or policy has no nominee, or the nominee has also died.",
-  "opening": "A nominee is the person named to receive the money. When no one was named, the bank or insurer asks for other papers instead.",
+  "description": "An account, deposit or policy has no nominee.",
+  "opening": "A nominee is the person named to receive the money and hold it for the legal heirs. When no one was named, the bank or insurer asks for other papers instead.",
   "official": [
     {
       "text": "When there is a nominee, the bank pays the nominee. The nominee receives the money as a trustee of the legal heirs, which means they hold it for the heirs.",
@@ -14,10 +14,10 @@
       "verifiedBy": null
     },
     {
-      "text": "When there is no nominee and no surviving joint holder, banks use a simpler process for smaller amounts. The limit is 15 lakh rupees at most banks, and 5 lakh rupees at a co-operative bank.",
+      "text": "With no nominee and no surviving joint holder, a simpler process applies below a limit, interest included: 5 lakh rupees at a co-operative bank, 15 lakh at others, or more if the bank sets it. These RBI rules cover commercial and co-operative banks, not PPF or SCSS.",
       "source": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12901&Mode=0",
-      "confirms": "RBI Directions 2025, para 7(h) and 10: threshold \"₹5 lakh in case of a co-operative bank and ₹15 lakh in case of any other bank\".",
-      "lastChecked": "2026-11-27",
+      "confirms": "RBI Directions 2025, para 7(h): \"₹5 lakh in case of a co-operative bank and ₹15 lakh in case of any other bank or such higher limit as may be fixed by the bank\"; para 10: \"aggregate amount payable, including accrued interest\"; para 6: \"all commercial banks and co-operative banks\", not \"Government savings schemes administered by banks such as\" SCSS and PPF.",
+      "lastChecked": "2026-12-01",
       "verifiedBy": null
     },
     {
@@ -28,17 +28,17 @@
       "verifiedBy": null
     },
     {
-      "text": "Above that limit, the bank may ask for a succession certificate, a legal heir certificate, or a sworn affidavit, and may also ask for a surety.",
+      "text": "Above it, the bank settles on a succession certificate, a legal heir certificate, or an affidavit by an independent person who knows the family, sworn before a notary, judge or magistrate. It may also ask for a surety.",
       "source": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12901&Mode=0",
-      "confirms": "RBI Directions 2025, para 10(b): Succession Certificate, or legal heir certificate, or affidavit sworn before a Notary or Magistrate; \"may also call for a bond of surety\".",
-      "lastChecked": "2026-11-27",
+      "confirms": "RBI Directions 2025, para 10(b): \"shall settle the claim based on\" a Succession Certificate (with para 10(a) papers), OR a Legal Heir Certificate, or an affidavit \"sworn before a Notary Public/ Judge/ Judicial Magistrate\" by \"an independent person who is well known to the family\"; \"may also call for a bond of surety\". It does not say who picks.",
+      "lastChecked": "2026-12-01",
       "verifiedBy": null
     },
     {
-      "text": "The bank should settle the claim within 15 calendar days of getting all the papers it needs.",
+      "text": "The bank should settle the claim within 15 calendar days of getting all the papers it needs. If the bank causes a delay, it must pay interest.",
       "source": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12901&Mode=0",
-      "confirms": "RBI Directions 2025, para 31: \"within a period not exceeding 15 calendar days from the date of receipt of all the required documents\".",
-      "lastChecked": "2026-11-27",
+      "confirms": "RBI Directions 2025, para 31: \"within a period not exceeding 15 calendar days from the date of receipt of all the required documents\". Para 33: \"in cases of delay attributable to the bank, compensation shall be paid by the bank in the form of interest\", at least Bank Rate + 4% a year.",
+      "lastChecked": "2026-12-01",
       "verifiedBy": null
     },
     {
@@ -62,7 +62,7 @@
   ],
   "lawyer": [
     "More than one person claims the money, or the heirs do not agree.",
-    "The amount is above the bank's limit and you are asked for a succession certificate.",
+    "The amount is above the bank's limit, and the bank asks only for a succession certificate.",
     "One of the heirs is a child under 18.",
     "There is money or property in more than one state."
   ],

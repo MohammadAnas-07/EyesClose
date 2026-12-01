@@ -121,6 +121,15 @@ describe('buildChecklist', () => {
     for (const i of checklistItems) expect(JSON.stringify(i), i.id).not.toMatch(/[ऀ-ॿ]/);
   });
 
+  it('Airtel: states both the DoT rule and Airtel\'s own charter, so they do not read as a contradiction', () => {
+    const airtel = checklistItems.find((i) => i.id === 'sim-airtel')!;
+    expect(airtel.official).toContain('2012 DoT rule');
+    expect(airtel.suggestion).toContain('The DoT rule allows');
+    expect(airtel.suggestion).toContain('Airtel\'s own charter');
+    expect(airtel.links?.[0]?.source).toMatch(/^https:\/\/assets\.airtel\.in\/.+Charter/);
+    expect(airtel.links?.[0]?.text).toContain('"under any circumstances"');
+  });
+
   it('crypto yes: a later step and the crypto note', () => {
     expect(group(build({ crypto: 'yes' }), 'later')).toEqual(['crypto-online']);
     expect(noteIds({ crypto: 'yes' })).toContain('crypto');

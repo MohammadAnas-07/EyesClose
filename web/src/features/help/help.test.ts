@@ -90,10 +90,28 @@ describe('help content', () => {
     expect(all).not.toMatch(/at any time/i);
     expect(all).toContain('within 30 days, it is registered on payment of a late fee');
     expect(all).toContain('written permission from the District Registrar');
-    expect(all).toContain('From 1 October 2026');
+    expect(all).toContain('Since 1 October 2026');
     expect(all).toContain('Judicial Magistrate of the first class');
     for (const c of page.official.filter((c) => /late fee|District Registrar|Judicial Magistrate/.test(c.text)))
       expect(c.source).toMatch(/egazette\.gov\.in|crsorgi\.gov\.in|censusindia\.gov\.in/);
+  });
+
+  it('no content file says it was reviewed, checked, verified or approved by anyone', () => {
+    for (const dir of ['help', 'checklist', 'letters'])
+      for (const f of readdirSync(repo(`content/${dir}`)))
+        expect(readFileSync(repo(`content/${dir}/${f}`), 'utf8'), f).not.toMatch(/\b(reviewed|checked|verified|approved) by\b/i);
+  });
+
+  // Exceptions and conditions the source has, which a family could act wrongly without (RBI para 14, BNSS s.194).
+  const pageText = (slug: string) => helpPages.find((p) => p.slug === slug)!.official.map((c) => c.text).join(' ');
+  it('keeps the survivor exception for closing a joint fixed deposit', () => {
+    expect(pageText('joint-account')).toContain('the survivors can close it without the heirs\' consent');
+  });
+  it('gives the police the condition the law sets, not any unclear death', () => {
+    expect(pageText('police-case')).toContain('reasonable suspicion of a crime by someone else');
+  });
+  it('lists the post-mortem cases, including the seven-year cases, under State rules', () => {
+    expect(pageText('police-case')).toMatch(/Under State rules, the police send the body[\s\S]*seven years of her marriage by suicide/);
   });
 
   it('says the legal heir order is one example, and where the police-case law text comes from', () => {

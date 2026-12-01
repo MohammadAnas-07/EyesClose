@@ -1,6 +1,6 @@
 {
   "slug": "joint-account",
-  "version": 1,
+  "version": 2,
   "order": 4,
   "title": "If the account was joint",
   "description": "The person who died shared a bank account with someone, or was the only holder.",
@@ -28,17 +28,17 @@
       "verifiedBy": null
     },
     {
-      "text": "To close a joint fixed deposit early, the bank needs the consent of the surviving holders and of the legal heirs of the person who died.",
+      "text": "To close a joint fixed deposit early, the bank needs the consent of the surviving holders and of the legal heirs of the person who died. But if all holders gave the bank a joint instruction for this under a survivor clause, the survivors can close it without the heirs' consent.",
       "source": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12901&Mode=0",
-      "confirms": "RBI Directions 2025, para 14: premature termination \"shall require the consent of the surviving depositors and the legal heir(s) of the deceased joint holder\".",
-      "lastChecked": "2026-11-27",
+      "confirms": "RBI Directions 2025, para 14: premature termination \"shall require the consent of the surviving depositors and the legal heir(s) of the deceased joint holder\". However, with a survivorship clause, if \"a specific mandate is furnished by all the depositors jointly\", survivors may withdraw early \"without seeking the concurrence of the legal heir(s)\".",
+      "lastChecked": "2026-12-01",
       "verifiedBy": null
     },
     {
-      "text": "If the person was the only holder and named a nominee, the bank should not insist on a succession certificate, whatever the amount.",
+      "text": "When the bank pays a nominee or a surviving holder, it must not insist on a succession certificate, whatever the amount.",
       "source": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12901&Mode=0",
-      "confirms": "RBI Directions 2025, para 9: \"the bank shall not insist on production of legal documents such as Succession Certificate\", \"irrespective of the amount\".",
-      "lastChecked": "2026-11-27",
+      "confirms": "RBI Directions 2025, para 9: while making payment to the nominee(s)/ survivor(s), \"the bank shall not insist on production of legal documents such as Succession Certificate\", \"irrespective of the amount\". Para 9 covers nominee and survivor claims; it has no separate rule for an only holder.",
+      "lastChecked": "2026-12-01",
       "verifiedBy": null
     }
   ],
