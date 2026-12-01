@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -144,6 +144,25 @@ describe('the built site', () => {
 
   it('keeps docs/REVIEW_PACKET.md in step with content/', () => {
     expect(() => execFileSync(process.execPath, ['../scripts/review-packet.mjs', '--check'], { cwd: root, stdio: 'pipe' })).not.toThrow();
+  });
+
+  // No network: compares the committed log with the URLs in content/, so a new or changed source cannot go unlogged.
+  it('lists every source URL from content/ in docs/SOURCE_HEALTH.md', () => {
+    const script = "import('../scripts/review-packet.mjs').then((m) => console.log(JSON.stringify(m.sourceUses().map((u) => u.url))))";
+    const urls: string[] = JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', script], { cwd: root, encoding: 'utf8' }));
+    const log = readFileSync(join(root, '../docs/SOURCE_HEALTH.md'), 'utf8');
+    const logged = new Set([...log.split('<!--')[0]!.matchAll(/^\| (https:\S+) \|/gm)].map((m) => m[1]!));
+    expect(urls.length).toBeGreaterThan(30);
+    expect([...new Set(urls)].filter((u) => !logged.has(u))).toEqual([]);
+    expect([...logged].filter((u) => !urls.includes(u))).toEqual([]);
+  });
+
+  it('keeps npm run check-sources out of npm run check and CI', () => {
+    const scripts: Record<string, string> = JSON.parse(readFileSync(join(root, '../package.json'), 'utf8')).scripts;
+    expect(scripts['check-sources']).toContain('scripts/check-sources.mjs');
+    const steps = (scripts.check ?? '').split('&&').map((s) => s.trim().replace(/^npm run /, ''));
+    for (const step of ['check', ...steps]) expect(scripts[step] ?? '').not.toContain('check-sources');
+    expect(readFileSync(join(root, '../.github/workflows/ci.yml'), 'utf8')).not.toContain('check-sources');
   });
 
   it('has a main nav, a CSS-only phone menu, and a footer with the year and the legal line', async () => {

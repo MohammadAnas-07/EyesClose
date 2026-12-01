@@ -1,6 +1,6 @@
 {
   "slug": "no-death-certificate",
-  "version": 6,
+  "version": 7,
   "order": 1,
   "title": "If the death certificate is not ready",
   "description": "The death is not registered yet, or it was registered late.",
@@ -24,7 +24,7 @@
       "text": "A death should be reported for registration within 21 days. There is no fee within that time.",
       "source": "https://dc.crsorgi.gov.in/assets/download/FAQ_of_CRS_Latest.pdf",
       "confirms": "CRS FAQ 1 and 2: \"normal period of 21 days\"; within it \"no fee would be charged\".",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-01",
       "verifiedBy": null
     },
     {
@@ -52,21 +52,21 @@
       "text": "A death is registered where it happened, with the registrar for that municipality, panchayat or local area.",
       "source": "https://dc.crsorgi.gov.in/assets/download/FAQ_of_CRS_Latest.pdf",
       "confirms": "CRS FAQ 5: registered \"at the place of occurrence of the event\"; Registrars appointed for each Municipality, Panchayat or local authority.",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-01",
       "verifiedBy": null
     },
     {
       "text": "If the death happened at home, the head of the household or the nearest relative there reports it. If it happened in a hospital, the hospital reports it.",
       "source": "https://dc.crsorgi.gov.in/assets/download/FAQ_of_CRS_Latest.pdf",
       "confirms": "CRS FAQ 4: house, head of household or nearest relative; hospital, the medical officer in charge.",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-01",
       "verifiedBy": null
     },
     {
       "text": "The person who reports the death gets one free copy. More copies cost a fee.",
       "source": "https://dc.crsorgi.gov.in/assets/download/FAQ_of_CRS_Latest.pdf",
       "confirms": "CRS FAQ 6: \"One free copy\" to the informant; \"any number of copies\" after paying the prescribed fee.",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-01",
       "verifiedBy": null
     },
     {

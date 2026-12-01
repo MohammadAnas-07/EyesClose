@@ -315,7 +315,7 @@ function Item({
               {item.links && (
                 <div className="flex flex-col gap-1">
                   <p className="text-sm font-medium text-ink-soft">From each service's official page</p>
-                  <ul className="flex flex-col gap-3">
+                  <ul className="flex flex-col gap-6">
                     {item.links.map((l) => (
                       <li key={l.source} className="flex flex-col gap-1">
                         {paragraphs(l.text).map((text, n) => (
