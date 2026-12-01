@@ -120,6 +120,9 @@ describe('the built site', () => {
     for (const path of ['/', '/help', '/help/no-nominee', '/data', '/leave']) {
       const body = (await get(path)).body.replace(/\s+/g, ' ');
       expect(body, path).not.toMatch(/professional will|will (be )?(review|check)|before launch/i);
+      // Only the honest "not yet" labels may say "checked by"; nothing may claim someone reviewed it.
+      const claims = body.replace(/(not yet|has not been|nothing here has been) checked by a professional/gi, '');
+      expect(claims, path).not.toMatch(/\b(reviewed|checked|verified|approved) by\b/i);
     }
   });
 

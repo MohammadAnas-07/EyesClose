@@ -10,8 +10,11 @@ It also makes three letters to print, and has pages for harder situations.
 
 The checklist has 33 possible steps. 27 link to an official page. 2 more link to a page that
 covers only part of the step. 4 still have no source and say "Source needed".
+The checklist table below has one row per claim, not per step. "Other email and social accounts" is one step
+with a row for each service it covers. Steps with no source have no row.
 
-Answers stay on the phone. Nothing typed is sent to us or stored.
+Answers stay in the browser. They are not sent to us or collected. The only thing we store is an email address, with the time of consent,
+that someone chooses to give for the waitlist.
 
 ## What it does not do
 
@@ -77,7 +80,7 @@ checked that page. "What the source says" is our note of the source's own words.
 | Help: If police or a post-mortem are involved (/help/police-case) | Under State rules, the police send the body to a government doctor for a post-mortem when the cause of death is in doubt or they think it needed. They also do so when a woman dies within seven years of her marriage by suicide, with reasonable suspicion of a crime, or when a relative asks. | https://training.delhipolice.gov.in/PDF/PublicData/NOTICE_20240614145643825.pdf | 2026-12-01 | BNSS Section 194(3): the officer "shall, subject to such rules as the State Government may prescribe", forward the body "to the nearest Civil Surgeon" when (i) suicide by a woman within seven years of marriage, (ii) her death then with "reasonable suspicion" of an offence, (iii) a relative's request, (iv) "any doubt regarding the cause of death", or (v) the officer thinks it expedient. |
 | Help: If police or a post-mortem are involved (/help/police-case) | For LIC's accident benefit, papers like the FIR and the post-mortem report are normally asked for. | https://licindia.in/web/guest/claims-settlement-requirements | 2026-11-27 | LIC claims requirements, Double Accident Benefit Claims: "documents like FIR, Post-mortem Report are insisted upon". |
 
-### Checklist items (33 claims from 33 items)
+### Checklist items (33 claims from the 29 steps that have a source)
 
 | Where | Claim | Source | Checked | What the source says |
 | --- | --- | --- | --- | --- |
