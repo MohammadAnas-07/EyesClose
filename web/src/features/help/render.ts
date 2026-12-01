@@ -159,7 +159,7 @@ export function helpPageBody(page: HelpPage): string {
     .map((url) => {
       const same = urls.filter((u) => host(u) === host(url));
       const name = same.length > 1 ? `${host(url)}, page ${same.indexOf(url) + 1}` : host(url);
-      return `<li><a href="${esc(url)}" rel="noopener noreferrer" class="inline-flex min-h-11 items-center rounded-control font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink">${esc(name)}</a></li>`;
+      return `<li><a href="${esc(url)}" rel="noopener noreferrer" class="inline-flex min-h-11 items-center rounded-control underline decoration-ink/30 underline-offset-4 hover:decoration-ink">${esc(name)}</a></li>`;
     })
     .join('');
   const verified = page.official.every((c) => c.verifiedBy !== null);
@@ -200,7 +200,10 @@ export function helpPageBody(page: HelpPage): string {
       </section>
 
       <!-- Every source of the page, in view without opening anything. The date checked is near the top. -->
-      <div class="flex flex-wrap items-center gap-x-3 text-sm"><span class="text-ink-soft">Sources:</span><ul class="flex flex-wrap gap-x-3">${sources}</ul></div>
+      <section aria-labelledby="sources" class="flex flex-col gap-2">
+        <h2 id="sources" class="text-xl">Sources</h2>
+        <ul class="flex flex-col">${sources}</ul>
+      </section>
 
       <div class="flex flex-col gap-3 border-t border-line-strong pt-6">
         <a href="/start" class="press inline-flex min-h-13 items-center justify-center rounded-control bg-ink px-8 text-lg font-medium text-surface hover:bg-ink/85 sm:self-start">Start a new checklist</a>
