@@ -173,13 +173,12 @@ export function helpPageBody(page: HelpPage): string {
             ${verified ? '' : '<span class="rounded-control bg-tint px-3 py-1">Not yet checked by a professional</span>'}
             <span class="text-ink-soft">Sources checked on ${checked}</span>
           </p>
-          <div class="flex flex-wrap items-center gap-x-3"><span class="text-ink-soft">Sources:</span><ul class="flex flex-wrap gap-x-3">${sources}</ul></div>
         </div>
       </div>
 
-      <p class="text-lg">${esc(page.opening)}</p>
-
       ${inShort(page)}
+
+      <p class="text-lg">${esc(page.opening)}</p>
 
       <div class="flex flex-col gap-3">
         ${section(
@@ -199,6 +198,9 @@ export function helpPageBody(page: HelpPage): string {
         <p>It can help to talk to a lawyer when:</p>
         ${list(page.lawyer)}
       </section>
+
+      <!-- Every source of the page, in view without opening anything. The date checked is near the top. -->
+      <div class="flex flex-wrap items-center gap-x-3 text-sm"><span class="text-ink-soft">Sources:</span><ul class="flex flex-wrap gap-x-3">${sources}</ul></div>
 
       <div class="flex flex-col gap-3 border-t border-line-strong pt-6">
         <a href="/start" class="press inline-flex min-h-13 items-center justify-center rounded-control bg-ink px-8 text-lg font-medium text-surface hover:bg-ink/85 sm:self-start">Start a new checklist</a>

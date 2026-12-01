@@ -277,13 +277,15 @@ describe('things that must stay in view', () => {
   const dom = (html: string) => new DOMParser().parseFromString(html, 'text/html');
   const inView = (el: Element | null | undefined) => el != null && el.closest('details:not([open])') === null;
 
-  it('points to the late registration rules from "In short" on the death certificate page, right above their section', () => {
+  it('points to the late registration rules from "In short" on the death certificate page, right below the box and intro', () => {
     const page = helpPages.find((p) => p.slug === 'no-death-certificate')!;
     const doc = dom(helpPageBody(page));
     const pointer = [...doc.querySelectorAll('#in-short li')].find((li) => li.textContent === 'After 21 days, late registration rules apply. See below.');
     expect(inView(pointer)).toBe(true);
-    // "See below": the closed section that holds the late rules comes right after the box, its title in view.
-    const next = doc.getElementById('in-short')!.nextElementSibling!;
+    // "See below": the box, then the short intro, then the closed section that holds the late rules, its title in view.
+    const intro = doc.getElementById('in-short')!.nextElementSibling!;
+    expect(intro.textContent).toBe(page.opening);
+    const next = intro.nextElementSibling!;
     const summary = next.querySelector('details > summary h2');
     expect(summary?.textContent).toBe('What the official sources say');
     // A summary shows even when its own details is closed; nothing around it is closed.
