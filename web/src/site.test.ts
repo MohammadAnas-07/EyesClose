@@ -126,6 +126,16 @@ describe('the built site', () => {
     }
   });
 
+  it('promises no email on any page, form text or the README, only says what is true now', async () => {
+    const promise = /we will email|we'll email|when a professional has checked/i;
+    for (const path of [...PAGES, ...LEAVE_RESULTS]) {
+      const body = (await get(path)).body.replace(/\s+/g, ' ');
+      expect(body, path).not.toMatch(promise);
+    }
+    const readme = readFileSync(resolve(root, '../README.md'), 'utf8').replace(/\s+/g, ' ');
+    expect(readme).not.toMatch(promise);
+  });
+
   it('serves /help and each help page as plain HTML with the CSP, and a friendly 404 for unknown slugs', async () => {
     for (const path of ['/help', ...PAGES.filter((p) => p.startsWith('/help/'))]) {
       const page = await get(path);

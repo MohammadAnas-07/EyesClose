@@ -8,7 +8,8 @@ const html = readFileSync(resolve(import.meta.dirname, '../index.html'), 'utf8')
 const section = /<section aria-labelledby="updates"[\s\S]*?<\/section>/.exec(html)![0];
 const script = readFileSync(resolve(import.meta.dirname, '../public/waitlist.js'), 'utf8');
 
-const SUCCESS = 'You are on the list. We will email you when new letters and guides are added.';
+const SUCCESS = 'You are on the list. We have not sent any emails yet.';
+const CONSENT = 'You may email me once when new letters or guides are added. I can leave at any time.';
 let fetchSpy: ReturnType<typeof vi.fn>;
 
 function respond(status: number, body: object = {}) {
@@ -17,7 +18,7 @@ function respond(status: number, body: object = {}) {
 
 function fill(email: string, tick = true) {
   fireEvent.input(screen.getByLabelText('Your email address'), { target: { value: email } });
-  const box = screen.getByLabelText(/Send me an email when new letters and guides are added/) as HTMLInputElement;
+  const box = screen.getByLabelText(CONSENT) as HTMLInputElement;
   if (box.checked !== tick) fireEvent.click(box);
 }
 
@@ -138,6 +139,15 @@ describe('the waitlist form', () => {
     expect(trap.getAttribute('tabindex')).toBe('-1');
     expect(trap.closest('[aria-hidden="true"]')).not.toBeNull();
     expect(trap.closest('.honeypot')).not.toBeNull();
+  });
+
+  it('keeps the consent tick required and unticked, and its words match the text above it', () => {
+    const box = screen.getByLabelText(CONSENT) as HTMLInputElement;
+    expect(box.required).toBe(true);
+    expect(box.checked).toBe(false);
+    const about = document.querySelector('details p')!.textContent!.replace(/\s+/g, ' ');
+    expect(about).toContain('we may email you once when new letters or guides are added.');
+    expect(about).toContain('We have not sent any emails yet.');
   });
 
   it('links to the data page and the leave page', () => {

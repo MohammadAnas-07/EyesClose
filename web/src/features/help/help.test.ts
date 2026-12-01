@@ -299,7 +299,7 @@ describe('things that must stay in view', () => {
     expect(doc.querySelectorAll('#updates ~ * details, section[aria-labelledby="updates"] details').length).toBeGreaterThan(0);
     expect(inView(doc.querySelector('label[for="waitlist-consent"]'))).toBe(true);
     expect(inView(doc.getElementById('waitlist-consent'))).toBe(true);
-    const keep = [...doc.querySelectorAll('p')].find((p) => p.textContent?.includes('We keep only your email address and the time you agreed'));
+    const keep = [...doc.querySelectorAll('p')].find((p) => p.textContent?.includes('We keep only your email address, the time you agreed'));
     expect(inView(keep)).toBe(true);
     expect(inView(doc.querySelector('a[href="/leave"]'))).toBe(true);
   });
