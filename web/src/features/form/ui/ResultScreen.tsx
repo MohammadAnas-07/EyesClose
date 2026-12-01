@@ -32,6 +32,21 @@ export function ResultScreen({ answers, items, checked, dispatch }: Props) {
     });
   const openLetter = (itemId: string, choice: LetterChoice) =>
     dispatch({ type: 'open-letter', itemId, today: todayIso(), institution: choice.institution, subject: choice.subject });
+  // "Do these first": the first three steps of the first time group. The rest of that group follows under its title.
+  const doFirst = groups[0]?.items.slice(0, 3) ?? [];
+  const later = groups.map((g, n) => (n === 0 ? { ...g, items: g.items.slice(3) } : g)).filter((g) => g.items.length > 0);
+  const renderItem = (item: ChecklistItem) => {
+    const choice = letterForItem(item.id);
+    return (
+      <Item
+        key={item.id}
+        item={item}
+        checked={checked.includes(item.id)}
+        onToggle={() => dispatch({ type: 'toggle-item', id: item.id })}
+        onLetter={choice ? () => openLetter(item.id, choice) : undefined}
+      />
+    );
+  };
 
   return (
     <div className="flex flex-col gap-10">
@@ -45,6 +60,32 @@ export function ResultScreen({ answers, items, checked, dispatch }: Props) {
           open.
         </p>
       </div>
+
+      {total === 0 ? (
+        <section className="flex flex-col items-start gap-3 rounded-card bg-tint p-5">
+          <h2 className="text-xl">Nothing to close from these answers</h2>
+          <p>If something was missed, you can go back and change your answers.</p>
+        </section>
+      ) : (
+        <>
+          <div className="-mb-6 flex flex-col gap-1">
+            <p aria-live="polite" className="font-medium">
+              {done} of {total} done
+            </p>
+            <p className="text-sm text-ink-soft">Your ticks are lost if you refresh this page.</p>
+          </div>
+          {/* The first steps of the first time group in the content; no separate ranking. */}
+          <section aria-labelledby="first-heading" className="flex flex-col gap-3">
+            <div className="flex flex-col gap-1">
+              <h2 id="first-heading" className="text-xl">
+                Do these first
+              </h2>
+              <p className="text-sm text-ink-soft">From “{groups[0]!.title}”</p>
+            </div>
+            <ol className="flex flex-col gap-3">{doFirst.map(renderItem)}</ol>
+          </section>
+        </>
+      )}
 
       <section aria-labelledby="letters-heading" className="flex flex-col gap-3">
         <h2 id="letters-heading" className="text-xl">
@@ -126,39 +167,14 @@ export function ResultScreen({ answers, items, checked, dispatch }: Props) {
         </section>
       )}
 
-      {total === 0 ? (
-        <section className="flex flex-col items-start gap-3 rounded-card bg-tint p-5">
-          <h2 className="text-xl">Nothing to close from these answers</h2>
-          <p>If something was missed, you can go back and change your answers.</p>
+      {later.map((g) => (
+        <section key={g.id} aria-labelledby={`${g.id}-heading`} className="flex flex-col gap-3">
+          <h2 id={`${g.id}-heading`} className="text-xl">
+            {g.title}
+          </h2>
+          <ol className="flex flex-col gap-3">{g.items.map(renderItem)}</ol>
         </section>
-      ) : (
-        <>
-          <p aria-live="polite" className="-mb-6 text-sm text-ink-soft">
-            {done} of {total} steps ticked
-          </p>
-          {groups.map((g) => (
-            <section key={g.id} aria-labelledby={`${g.id}-heading`} className="flex flex-col gap-3">
-              <h2 id={`${g.id}-heading`} className="text-xl">
-                {g.title}
-              </h2>
-              <ol className="flex flex-col gap-3">
-                {g.items.map((item) => (
-                  <Item
-                    key={item.id}
-                    item={item}
-                    checked={checked.includes(item.id)}
-                    onToggle={() => dispatch({ type: 'toggle-item', id: item.id })}
-                    onLetter={(() => {
-                      const choice = letterForItem(item.id);
-                      return choice ? () => openLetter(item.id, choice) : undefined;
-                    })()}
-                  />
-                ))}
-              </ol>
-            </section>
-          ))}
-        </>
-      )}
+      ))}
 
       <section aria-labelledby="harder-heading" className="flex flex-col gap-3">
         <h2 id="harder-heading" className="text-xl">
