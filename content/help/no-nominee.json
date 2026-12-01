@@ -1,10 +1,24 @@
 {
   "slug": "no-nominee",
-  "version": 2,
+  "version": 3,
   "order": 2,
   "title": "If there is no nominee",
   "description": "An account, deposit or policy has no nominee.",
   "opening": "A nominee is the person named to receive the money and hold it for the legal heirs. When no one was named, the bank or insurer asks for other papers instead.",
+  "inShort": [
+    {
+      "text": "When there is a nominee, the bank pays the nominee.",
+      "from": "official"
+    },
+    {
+      "text": "The bank should settle within 15 calendar days of getting all papers.",
+      "from": "official"
+    },
+    {
+      "text": "Ask for the claim form and list of papers.",
+      "from": "suggestion"
+    }
+  ],
   "official": [
     {
       "text": "When there is a nominee, the bank pays the nominee. The nominee receives the money as a trustee of the legal heirs, which means they hold it for the heirs.",

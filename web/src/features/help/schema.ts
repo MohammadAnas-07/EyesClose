@@ -30,6 +30,19 @@ export const helpPageSchema = z
     title: shown(60),
     description: shown(120),
     opening: shown(200),
+    // "In short": 2 to 3 points of 12 words at most. Each only restates a sentence already on the page
+    // (see docs/READABLE_MAP_PAGES.md). "official" only when that sentence is official text.
+    inShort: z
+      .array(
+        z
+          .object({
+            text: shown(120).refine((s) => s.split(/\s+/).filter(Boolean).length <= 12, { error: 'At most 12 words.' }),
+            from: z.enum(['official', 'suggestion']),
+          })
+          .strict(),
+      )
+      .min(2)
+      .max(3),
     official: z.array(helpClaimSchema).min(1),
     // Shown under the official points when a source needs a caveat, for example where its text came from.
     note: shown(300).optional(),

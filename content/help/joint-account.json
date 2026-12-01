@@ -1,10 +1,24 @@
 {
   "slug": "joint-account",
-  "version": 2,
+  "version": 3,
   "order": 4,
   "title": "If the account was joint",
   "description": "The person who died shared a bank account with someone, or was the only holder.",
   "opening": "A joint account is shared by two or more people. What happens after a death depends on how the account was opened.",
+  "inShort": [
+    {
+      "text": "With \"either or survivor\" accounts, the bank can pay the surviving holder.",
+      "from": "official"
+    },
+    {
+      "text": "The survivor receives the money as a trustee of the legal heirs.",
+      "from": "official"
+    },
+    {
+      "text": "Tell the bank about the death before anyone uses the account.",
+      "from": "suggestion"
+    }
+  ],
   "official": [
     {
       "text": "For joint accounts opened as \"either or survivor\" or \"anyone or survivor\", the bank can pay the surviving holder.",

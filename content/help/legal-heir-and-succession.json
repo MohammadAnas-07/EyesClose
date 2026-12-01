@@ -1,10 +1,24 @@
 {
   "slug": "legal-heir-and-succession",
-  "version": 3,
+  "version": 4,
   "order": 3,
   "title": "Legal heir and succession certificates",
   "description": "There is no will, or nobody can find it. What these two papers are, and who gives them.",
   "opening": "When there is no will, a bank or insurer may ask for a paper that shows who the legal heirs are.",
+  "inShort": [
+    {
+      "text": "No nominee: a bank can accept a competent authority's legal heir certificate.",
+      "from": "official"
+    },
+    {
+      "text": "Which office issues it is different in each state.",
+      "from": "official"
+    },
+    {
+      "text": "Ask each bank or insurer which paper they accept before applying.",
+      "from": "suggestion"
+    }
+  ],
   "official": [
     {
       "text": "When there is no nominee, a bank can accept a legal heir certificate issued by a competent authority.",

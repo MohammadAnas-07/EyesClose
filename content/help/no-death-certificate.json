@@ -1,10 +1,24 @@
 {
   "slug": "no-death-certificate",
-  "version": 3,
+  "version": 4,
   "order": 1,
   "title": "If the death certificate is not ready",
   "description": "The death is not registered yet, or it was registered late.",
   "opening": "A death certificate is given once the death is registered. Late registration is still possible.",
+  "inShort": [
+    {
+      "text": "A death should be reported for registration within 21 days.",
+      "from": "official"
+    },
+    {
+      "text": "The person who reports the death gets one free copy.",
+      "from": "official"
+    },
+    {
+      "text": "Ask the registrar what applies to you, the papers and the fee.",
+      "from": "suggestion"
+    }
+  ],
   "official": [
     {
       "text": "A death should be reported for registration within 21 days. There is no fee within that time.",
