@@ -57,7 +57,8 @@ On-screen text must be plain English in Latin letters. Do not say who inherits w
 number unless the source page states it. The schema is `web/src/features/help/schema.ts`. Each page also needs a
 shell file at `web/help/<slug>/index.html` and a rewrite in `vercel.json`; tests check both.
 
-After any content change, run `npm run review-packet`.
+After any content change, run `npm run review-packet`. For a reviewer, `npm run review-packet:pdf` makes
+`docs/REVIEW_PACKET.pdf` (A4, headless Chrome; not committed).
 
 ## Letters (`letters/`)
 
