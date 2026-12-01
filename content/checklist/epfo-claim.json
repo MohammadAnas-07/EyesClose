@@ -1,9 +1,9 @@
 {
   "id": "epfo-claim",
-  "version": 5,
+  "version": 6,
   "title": "Provident fund and EPS pension (EPFO)",
   "action": "File a death claim with EPFO",
-  "actionFrom": "official",
+  "actionFrom": "suggestion",
   "points": [
     {
       "text": "Eligible nominees can claim after a member dies.",

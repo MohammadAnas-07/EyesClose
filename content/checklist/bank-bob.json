@@ -1,9 +1,9 @@
 {
   "id": "bank-bob",
-  "version": 5,
+  "version": 6,
   "title": "Bank of Baroda accounts",
   "action": "Make a claim with Bank of Baroda",
-  "actionFrom": "official",
+  "actionFrom": "suggestion",
   "points": [
     {
       "text": "Go to their Bank of Baroda branch.",

@@ -139,7 +139,7 @@ describe('official and suggestion lines', () => {
         expect([...g.querySelectorAll('li')].map((li) => li.textContent)).toEqual(i.points.filter((p) => p.from === g.dataset.from).map((p) => p.text));
       }
       const tag = within(stepOf(i).querySelector('h3')!).queryByText('Our suggestion');
-      expect(tag !== null, i.id).toBe(i.actionFrom === 'suggestion');
+      expect(tag !== null, i.id).toBe(i.actionFrom === 'suggestion' && i.points.some((p) => p.from === 'official'));
     }
   });
 
@@ -153,13 +153,24 @@ describe('official and suggestion lines', () => {
     expect(noSource.filter((id) => shown.some((i) => i.id === id)).length).toBeGreaterThanOrEqual(3);
   });
 
-  it('Airtel: the action and both points are our suggestion, and say so', () => {
+  it('Airtel: the action and both points are our suggestion, and the closed step says so once', () => {
     renderResult();
     const airtel = checklistItems.find((i) => i.id === 'sim-airtel')!;
     expect(airtel.actionFrom).toBe('suggestion');
     expect(airtel.points.every((p) => p.from === 'suggestion')).toBe(true);
-    expect(within(stepOf(airtel).querySelector('h3')!).getByText('Our suggestion')).toBeInTheDocument();
+    const step = stepOf(airtel);
+    const outsideDetails = within(step).getAllByText('Our suggestion').filter((el) => el.closest('details') === null);
+    expect(outsideDetails).toHaveLength(1);
     expect(groups(airtel).map((g) => g.dataset.from)).toEqual(['suggestion']);
+    expect(within(step.querySelector('h3')!).queryByText('Our suggestion')).toBeNull();
+  });
+
+  it('Axis: a suggestion action next to an official point keeps its own tag', () => {
+    renderResult();
+    const axis = checklistItems.find((i) => i.id === 'bank-axis')!;
+    expect(axis.actionFrom).toBe('suggestion');
+    expect(axis.points.some((p) => p.from === 'official')).toBe(true);
+    expect(within(stepOf(axis).querySelector('h3')!).getByText('Our suggestion')).toBeInTheDocument();
   });
 });
 

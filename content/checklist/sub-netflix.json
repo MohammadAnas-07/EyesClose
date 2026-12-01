@@ -1,9 +1,9 @@
 {
   "id": "sub-netflix",
-  "version": 5,
+  "version": 6,
   "title": "Netflix, if they had it",
   "action": "Cancel the Netflix membership",
-  "actionFrom": "official",
+  "actionFrom": "suggestion",
   "points": [
     {
       "text": "With access, use the Cancel Membership link on the Account page.",

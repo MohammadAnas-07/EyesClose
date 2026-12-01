@@ -254,7 +254,8 @@ function Item({
               >
                 {item.action}
               </span>{' '}
-              {item.actionFrom === 'suggestion' && (
+              {/* When every point is ours too, the group label below already says so: one label, not two. */}
+              {item.actionFrom === 'suggestion' && item.points.some((p) => p.from === 'official') && (
                 <span className="mt-1 self-start rounded-control border border-line-control px-2 py-0.5 text-sm text-ink-soft">
                   Our suggestion
                 </span>

@@ -53,7 +53,7 @@ action line and point next to the existing sentence it restates, so a reader can
 
 | On screen | Field | Shown as | Existing sentence it restates |
 | --- | --- | --- | --- |
-| Action: Go to a Vi store to take over the number | official | official | A blood relative or legal heir can take over the number at a Vi store. |
+| Action: Go to a Vi store to take over the number | official | suggestion | A blood relative or legal heir can take over the number at a Vi store. |
 | Point: A blood relative or legal heir can take over the number. | official | official | A blood relative or legal heir can take over the number at a Vi store. |
 | Point: Take the death certificate and proof of relationship or legal heir certificate. | official | official | Take the death certificate, proof of relationship or a legal heir certificate, your own ID and address proof, and Vi's transfer of ownership form. |
 | Point: Also take your ID, address proof and Vi's transfer of ownership form. | official | official | Take the death certificate, proof of relationship or a legal heir certificate, your own ID and address proof, and Vi's transfer of ownership form. |
@@ -72,7 +72,7 @@ action line and point next to the existing sentence it restates, so a reader can
 | --- | --- | --- | --- |
 | Action: Use Google's deceased user request form | contact | suggestion | Google, through its deceased user request form |
 | Point: Google can work with immediate family to close the account. | official | official | Google can work with immediate family to close the Google account of a person who died. |
-| Point: The page also has an option to ask for funds held there. | official | official | It also has an option to ask for funds held in that Google account. |
+| Point: Also: an option to ask for funds held in that Google account. | official | official | It also has an option to ask for funds held in that Google account. |
 | Point: UPI money stays in the linked bank account, so tell the bank. | suggestion | suggestion | UPI money stays in the linked bank account, not with Google, so also tell the bank. |
 
 ## upi-paytm
@@ -103,7 +103,7 @@ action line and point next to the existing sentence it restates, so a reader can
 
 | On screen | Field | Shown as | Existing sentence it restates |
 | --- | --- | --- | --- |
-| Action: Make a death claim with Axis Bank | official | official | Axis Bank asks for its death claim form, the death certificate and the nominee's or survivor's ID document. |
+| Action: Make a death claim with Axis Bank | official | suggestion | Axis Bank asks for its death claim form, the death certificate and the nominee's or survivor's ID document. |
 | Point: Go to their Axis Bank branch. | contact | suggestion | Their Axis Bank branch |
 | Point: The papers depend on the nominee, joint holder and amount. | official | official | The papers are different when there is no nominee or joint holder, and above Rs. 15 lakh. |
 
@@ -111,7 +111,7 @@ action line and point next to the existing sentence it restates, so a reader can
 
 | On screen | Field | Shown as | Existing sentence it restates |
 | --- | --- | --- | --- |
-| Action: Make a claim with Bank of Baroda | official | official | With a nominee, the nominee signs the claim form (Annex I-A). |
+| Action: Make a claim with Bank of Baroda | official | suggestion | With a nominee, the nominee signs the claim form (Annex I-A). |
 | Point: Go to their Bank of Baroda branch. | contact | suggestion | Their Bank of Baroda branch |
 | Point: The papers needed depend on whether there is a nominee. | official | official | The papers needed depend on whether there is a nominee. |
 | Point: With a nominee, the nominee signs the claim form (Annex I-A). | official | official | With a nominee, the nominee signs the claim form (Annex I-A). |
@@ -146,7 +146,7 @@ action line and point next to the existing sentence it restates, so a reader can
 | On screen | Field | Shown as | Existing sentence it restates |
 | --- | --- | --- | --- |
 | Action: Download the claim form from Kotak's page | official | official | Download the claim form from Kotak's page. |
-| Point: Hand in the documents at their Kotak branch. | official | official | When you hand in documents at the branch, collect the Service Request number so you can track the claim. |
+| Point: Hand in the documents at their Kotak branch. | official | suggestion | When you hand in documents at the branch, collect the Service Request number so you can track the claim. |
 | Point: Collect the Service Request number to track the claim. | official | official | When you hand in documents at the branch, collect the Service Request number so you can track the claim. |
 
 ## bank-pnb
@@ -194,7 +194,7 @@ action line and point next to the existing sentence it restates, so a reader can
 
 | On screen | Field | Shown as | Existing sentence it restates |
 | --- | --- | --- | --- |
-| Action: File a death claim with EPFO | official | official | The EPFO website has a "File Death Claim" option that leads to its member portal. |
+| Action: File a death claim with EPFO | official | suggestion | The EPFO website has a "File Death Claim" option that leads to its member portal. |
 | Point: Eligible nominees can claim after a member dies. | official | official | After a member dies, eligible nominees can claim from EPFO. |
 | Point: Use the "File Death Claim" option on the EPFO website. | official | official | The EPFO website has a "File Death Claim" option that leads to its member portal. |
 | Point: Their last employer's HR team may be able to help. | suggestion | suggestion | Their last employer's HR team may be able to help with the claim. |
@@ -278,7 +278,7 @@ action line and point next to the existing sentence it restates, so a reader can
 
 | On screen | Field | Shown as | Existing sentence it restates |
 | --- | --- | --- | --- |
-| Action: Cancel the Netflix membership | official | official | If you have access to the account, use the Cancel Membership link on the Account page. |
+| Action: Cancel the Netflix membership | official | suggestion | If you have access to the account, use the Cancel Membership link on the Account page. |
 | Point: With access, use the Cancel Membership link on the Account page. | official | official | If you have access to the account, use the Cancel Membership link on the Account page. |
 | Point: Without access, contact Netflix with the account email or phone. | official | official | If not, contact Netflix with the account email or phone number and the full payment details. |
 | Point: Give the full payment details too. | official | official | If not, contact Netflix with the account email or phone number and the full payment details. |

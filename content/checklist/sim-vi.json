@@ -1,9 +1,9 @@
 {
   "id": "sim-vi",
-  "version": 5,
+  "version": 6,
   "title": "Vi mobile number",
   "action": "Go to a Vi store to take over the number",
-  "actionFrom": "official",
+  "actionFrom": "suggestion",
   "points": [
     {
       "text": "A blood relative or legal heir can take over the number.",

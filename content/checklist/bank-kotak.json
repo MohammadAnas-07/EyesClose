@@ -1,13 +1,13 @@
 {
   "id": "bank-kotak",
-  "version": 5,
+  "version": 6,
   "title": "Kotak Mahindra Bank accounts",
   "action": "Download the claim form from Kotak's page",
   "actionFrom": "official",
   "points": [
     {
       "text": "Hand in the documents at their Kotak branch.",
-      "from": "official"
+      "from": "suggestion"
     },
     {
       "text": "Collect the Service Request number to track the claim.",

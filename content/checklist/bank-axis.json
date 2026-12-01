@@ -1,9 +1,9 @@
 {
   "id": "bank-axis",
-  "version": 5,
+  "version": 6,
   "title": "Axis Bank accounts",
   "action": "Make a death claim with Axis Bank",
-  "actionFrom": "official",
+  "actionFrom": "suggestion",
   "points": [
     {
       "text": "Go to their Axis Bank branch.",

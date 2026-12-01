@@ -1,6 +1,6 @@
 {
   "id": "upi-gpay",
-  "version": 6,
+  "version": 7,
   "title": "Google Pay",
   "action": "Use Google's deceased user request form",
   "actionFrom": "suggestion",
@@ -10,7 +10,7 @@
       "from": "official"
     },
     {
-      "text": "The page also has an option to ask for funds held there.",
+      "text": "Also: an option to ask for funds held in that Google account.",
       "from": "official"
     },
     {
