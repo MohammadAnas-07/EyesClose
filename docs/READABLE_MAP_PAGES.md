@@ -15,7 +15,7 @@ docs/READABLE_MAP.md does for the checklist.
 
 | In short | Field | Shown as | Existing sentence it restates |
 | --- | --- | --- | --- |
-| Register at the Indian embassy or consulate before the body comes home. | official | official | The death must be registered at the Indian embassy or consulate in that country before the body can be brought back to India. |
+| Bringing the body back needs registration at the Indian embassy or consulate. | official | official | The death must be registered at the Indian embassy or consulate in that country before the body can be brought back to India. |
 | These steps can differ from country to country. | official | official | These steps can differ from country to country. |
 | Contact the Indian embassy or consulate in that country first. | suggestion | suggestion | Contact the Indian embassy or consulate in that country first. |
 
@@ -23,7 +23,7 @@ docs/READABLE_MAP.md does for the checklist.
 
 | In short | Field | Shown as | Existing sentence it restates |
 | --- | --- | --- | --- |
-| The survivor holds the money for the legal heirs. | official | official | The survivor receives the money as a trustee of the legal heirs, which means they hold it for the heirs. |
+| The survivor receives the money as trustee (holder) of the legal heirs. | official | official | The survivor receives the money as a trustee of the legal heirs, which means they hold it for the heirs. |
 | The nominee's right starts only after all the account holders have died. | official | official | In a joint account, the nominee's right starts only after all the account holders have died. |
 | Tell the bank about the death before anyone uses the account. | suggestion | suggestion | Tell the bank about the death before anyone uses the account. |
 
@@ -58,3 +58,16 @@ docs/READABLE_MAP.md does for the checklist.
 | The report goes to the District or Sub-divisional Magistrate within 24 hours. | official | official | The report goes to the District or Sub-divisional Magistrate within 24 hours. |
 | For LIC's accident benefit, papers like the FIR are normally asked for. | official | official | For LIC's accident benefit, papers like the FIR and the post-mortem report are normally asked for. |
 | Ask the police station how to get the FIR and reports. | suggestion | suggestion | Ask the police station handling the case how to get copies of the FIR, the police report on the cause of death and the post-mortem report. |
+
+## Points read against the official page itself
+
+These two points are not the page's exact words, so they were read against the source before keeping them as
+`official`:
+
+- joint-account, "The survivor receives the money as trustee (holder) of the legal heirs." RBI Directions 2025,
+  para 8 covers accounts "opened with survivorship clause" and says, in (iii), that the "nominee(s)/ survivor(s)"
+  receive the payment "as a trustee of the legal heirs of the deceased depositor(s)". "(holder)" is the plain
+  meaning the page already gives: "they hold it for the heirs".
+- death-abroad, "Bringing the body back needs registration at the Indian embassy or consulate." MEA, Transfer of
+  mortal remains: "For the purpose of bringing back the mortal remains of an Indian national, registration of death
+  at the concerned Indian Mission/Post is necessary".
