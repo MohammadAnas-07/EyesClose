@@ -1,17 +1,17 @@
 {
   "slug": "police-case",
-  "version": 4,
+  "version": 5,
   "order": 6,
   "title": "If police or a post-mortem are involved",
   "description": "The death was an accident, a suicide, or not clear, and the police are involved.",
   "opening": "After an accident, a suicide or a death that is not clear, the law asks the police to make an enquiry.",
   "inShort": [
     {
-      "text": "The police report reaches the District or Sub-divisional Magistrate within 24 hours.",
+      "text": "The report goes to the District or Sub-divisional Magistrate within 24 hours.",
       "from": "official"
     },
     {
-      "text": "For LIC's accident benefit, the FIR and post-mortem report are normally asked.",
+      "text": "For LIC's accident benefit, papers like the FIR are normally asked for.",
       "from": "official"
     },
     {

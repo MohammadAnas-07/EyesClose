@@ -1,13 +1,13 @@
 {
   "slug": "death-abroad",
-  "version": 3,
+  "version": 4,
   "order": 5,
   "title": "If the death happened outside India",
   "description": "The person died in another country.",
   "opening": "When an Indian citizen dies in another country, the Indian embassy or consulate there works with the family.",
   "inShort": [
     {
-      "text": "The death must be registered at the embassy before the body returns.",
+      "text": "Register at the Indian embassy or consulate before the body comes home.",
       "from": "official"
     },
     {

@@ -15,7 +15,7 @@ docs/READABLE_MAP.md does for the checklist.
 
 | In short | Field | Shown as | Existing sentence it restates |
 | --- | --- | --- | --- |
-| The death must be registered at the embassy before the body returns. | official | official | The death must be registered at the Indian embassy or consulate in that country before the body can be brought back to India. |
+| Register at the Indian embassy or consulate before the body comes home. | official | official | The death must be registered at the Indian embassy or consulate in that country before the body can be brought back to India. |
 | These steps can differ from country to country. | official | official | These steps can differ from country to country. |
 | Contact the Indian embassy or consulate in that country first. | suggestion | suggestion | Contact the Indian embassy or consulate in that country first. |
 
@@ -23,8 +23,8 @@ docs/READABLE_MAP.md does for the checklist.
 
 | In short | Field | Shown as | Existing sentence it restates |
 | --- | --- | --- | --- |
-| With "either or survivor" accounts, the bank can pay the surviving holder. | official | official | For joint accounts opened as "either or survivor" or "anyone or survivor", the bank can pay the surviving holder. |
-| The survivor receives the money as a trustee of the legal heirs. | official | official | The survivor receives the money as a trustee of the legal heirs, which means they hold it for the heirs. |
+| The survivor holds the money for the legal heirs. | official | official | The survivor receives the money as a trustee of the legal heirs, which means they hold it for the heirs. |
+| The nominee's right starts only after all the account holders have died. | official | official | In a joint account, the nominee's right starts only after all the account holders have died. |
 | Tell the bank about the death before anyone uses the account. | suggestion | suggestion | Tell the bank about the death before anyone uses the account. |
 
 ## legal-heir-and-succession
@@ -47,7 +47,7 @@ docs/READABLE_MAP.md does for the checklist.
 
 | In short | Field | Shown as | Existing sentence it restates |
 | --- | --- | --- | --- |
-| When there is a nominee, the bank pays the nominee. | official | official | When there is a nominee, the bank pays the nominee. |
+| The nominee receives the money as a trustee of the legal heirs. | official | official | The nominee receives the money as a trustee of the legal heirs, which means they hold it for the heirs. |
 | The bank should settle within 15 calendar days of getting all papers. | official | official | The bank should settle the claim within 15 calendar days of getting all the papers it needs. |
 | Ask for the claim form and list of papers. | suggestion | suggestion | Ask the bank or insurer for its claim form and list of papers. |
 
@@ -55,6 +55,6 @@ docs/READABLE_MAP.md does for the checklist.
 
 | In short | Field | Shown as | Existing sentence it restates |
 | --- | --- | --- | --- |
-| The police report reaches the District or Sub-divisional Magistrate within 24 hours. | official | official | The report goes to the District or Sub-divisional Magistrate within 24 hours. |
-| For LIC's accident benefit, the FIR and post-mortem report are normally asked. | official | official | For LIC's accident benefit, papers like the FIR and the post-mortem report are normally asked for. |
+| The report goes to the District or Sub-divisional Magistrate within 24 hours. | official | official | The report goes to the District or Sub-divisional Magistrate within 24 hours. |
+| For LIC's accident benefit, papers like the FIR are normally asked for. | official | official | For LIC's accident benefit, papers like the FIR and the post-mortem report are normally asked for. |
 | Ask the police station how to get the FIR and reports. | suggestion | suggestion | Ask the police station handling the case how to get copies of the FIR, the police report on the cause of death and the post-mortem report. |
