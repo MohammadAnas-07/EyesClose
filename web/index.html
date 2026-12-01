@@ -69,11 +69,10 @@
             <h1 id="top" class="text-display text-balance">
               When someone is gone, make everything easier for the people they leave behind.
             </h1>
-            <p class="max-w-prose text-lg sm:text-xl">
-              After a death in the family, every bank, phone company, pension office and payment app has its own way of
-              doing things. Answer about ten questions and you get a list of what to close first, who to contact, and a
-              link to each official page.
-            </p>
+            <div class="flex max-w-prose flex-col gap-3 text-lg sm:text-xl">
+              <p>After a death in the family, every bank, phone company, pension office and payment app has its own way of doing things.</p>
+              <p>Answer about ten questions and you get a list of what to close first, who to contact, and a link to each official page.</p>
+            </div>
             <div class="flex flex-col gap-3">
               <a href="/start" class="press inline-flex min-h-13 items-center justify-center rounded-control bg-ink px-8 text-lg font-medium text-surface hover:bg-ink/85 sm:self-start">
                 Start the checklist
@@ -109,7 +108,7 @@
         <div class="mx-auto flex w-full max-w-300 flex-col gap-8 lg:gap-10">
           <div class="section-intro">
             <h2 id="how" class="text-section">How it works</h2>
-            <p class="text-ink-soft">Three short steps. You can choose "Not sure" for any question.</p>
+            <p class="text-ink-soft">Three short steps.</p>
           </div>
           <ol class="grid gap-4 lg:grid-cols-3 lg:gap-6">
             <li class="flex flex-col gap-4 rounded-card bg-paper p-6">
@@ -156,13 +155,15 @@
           <div class="flex flex-col gap-8">
             <div class="section-intro">
               <h2 id="today" class="text-section">What you get today</h2>
-              <p class="text-ink-soft">Everything is free, and your answers stay in your browser.</p>
             </div>
             <ul class="flex flex-col gap-4">
               <li class="tick-item">A checklist built from %STEPS_TOTAL% possible steps. You only see the ones that match your answers.</li>
               <li class="tick-item">
                 %STEPS_FULL% of those steps link to the official page they come from, such as the RBI, EPFO, a bank or a phone
-                company. %STEPS_PARTIAL% more link to a page that covers only part of the step, and the step says so. For the
+                company.
+              </li>
+              <li class="tick-item">
+                %STEPS_PARTIAL% more link to a page that covers only part of the step, and the step says so. For the
                 other %STEPS_NONE% we have not found an official page yet, and the step says so.
               </li>
               <li class="tick-item">
@@ -203,14 +204,16 @@
             </div>
             <figcaption class="text-sm text-ink-soft">Sample: the covering letter for a bank. Blank lines are left for you to fill in by hand.</figcaption>
           </figure>
-          <ul class="flex flex-col gap-4 lg:col-start-1 lg:row-start-2 lg:self-start">
-            <li class="tick-item">The letter goes with the bank's own claim form. It does not replace it.</li>
+          <details class="group lg:col-start-1 lg:row-start-2 lg:self-start">
+            <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-control font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink [&::-webkit-details-marker]:hidden">About the letter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="size-5 shrink-0 transition-transform duration-fast group-open:rotate-180"><path d="m6 9 6 6 6-6" /></svg></summary>
+          <ul class="mt-4 flex flex-col gap-4">
             <li class="tick-item">Banks ask for their claim form. This letter is not a legal requirement.</li>
             <li class="tick-item">
               Account numbers, phone numbers and addresses are not typed into the app. Write them by hand on the printed
-              letter. Nothing you type is sent to us.
+              letter.
             </li>
           </ul>
+          </details>
         </div>
       </section>
 
@@ -219,10 +222,7 @@
           <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
             <div class="section-intro">
               <h2 id="harder" class="text-section">If your situation is harder</h2>
-              <p class="text-ink-soft">
-                Some families do not fit the usual steps. These pages say what official sources say about each case, and
-                when a lawyer can help.
-              </p>
+              <p class="text-ink-soft">What official sources say about each case, and when a lawyer can help.</p>
             </div>
             <a href="/help" class="text-link shrink-0 self-start sm:self-auto">See all harder situations</a>
           </div>
@@ -242,17 +242,11 @@
                 daughter, wife or husband doing it for the first time. The app is in English, in short sentences.
               </p>
             </div>
-            <ul class="glance">
-              <li><span class="font-medium">Free</span><span class="text-ink-soft">No sign-up, no account</span></li>
-              <li><span class="font-medium">About ten questions</span><span class="text-ink-soft">Choose "Not sure" when you do not know</span></li>
-              <li><span class="font-medium">Stays in your browser</span><span class="text-ink-soft">Nothing you type is sent to us</span></li>
-            </ul>
           </div>
           <div class="section-intro">
             <h2 id="limits" class="text-section">What it does not do</h2>
             <ul class="flex list-disc flex-col gap-3 pl-5 marker:text-ink-soft">
               <li>This is general information, not legal advice.</li>
-              <li>Each step links to the official page it comes from, or says that we are still looking for one.</li>
               <li>
                 Nothing here has been checked by a professional yet. Each step is marked "Not yet checked by a
                 professional".
@@ -273,7 +267,6 @@
             </div>
             <div class="order-last flex flex-col gap-3 self-start rounded-card border border-line-strong bg-surface p-5 lg:order-none lg:col-start-1 lg:row-start-2">
               <p class="font-medium">Can't find your answer?</p>
-              <p class="text-ink-soft">See how we handle your data, or read the pages on harder situations.</p>
               <ul class="flex flex-col gap-1">
                 <li><a href="/data" class="text-link">How we handle your data</a></li>
                 <li><a href="/help" class="text-link">Harder situations</a></li>
@@ -289,11 +282,8 @@
             <details name="faq" class="faq-item">
               <summary><span>Do you keep my answers?</span><span class="faq-icon" aria-hidden="true"></span></summary>
               <div class="faq-answer">
-                <p>
-                  No. Your answers stay in your browser and are not sent to us. When you close or refresh
-                  the page, they are gone. On a computer, anyone can check this in the browser's developer tools, which
-                  list every request the page makes.
-                </p>
+                <p>No. Your answers stay in your browser and are not sent to us. When you close or refresh the page, they are gone.</p>
+                <p>On a computer, anyone can check this in the browser's developer tools, which list every request the page makes.</p>
               </div>
             </details>
             <details name="faq" class="faq-item">
@@ -310,9 +300,9 @@
               <div class="faq-answer">
                 <p>
                   You can still start. The checklist adds a step for it: a death should be reported to the local
-                  registrar within 21 days, and there is no fee within that time. Many other steps need the certificate,
-                  so it helps to get it early.
+                  registrar within 21 days, and there is no fee within that time.
                 </p>
+                <p>Many other steps need the certificate, so it helps to get it early.</p>
               </div>
             </details>
             <details name="faq" class="faq-item">
@@ -321,7 +311,10 @@
                 <p>
                   SBI, HDFC Bank, ICICI Bank, Axis Bank, Punjab National Bank, Bank of Baroda, Kotak Mahindra Bank and
                   Canara Bank by name, and other banks in general. Jio, Airtel, Vi and BSNL. PhonePe, Google Pay and
-                  Paytm. EPFO and central government pension. Life, health and vehicle insurance, loans and credit cards.
+                  Paytm.
+                </p>
+                <p>
+                  EPFO and central government pension. Life, health and vehicle insurance, loans and credit cards.
                   Google, Facebook, Netflix and Amazon accounts. Registering the death itself.
                 </p>
               </div>
@@ -339,10 +332,13 @@
             </p>
           </div>
           <div class="flex max-w-xl flex-col gap-6">
-            <p>
-              Leave your email address and we will email you when new letters and guides are added, or when a
-              professional has checked them. Nothing else. You can leave the list at any time.
-            </p>
+            <details class="group">
+              <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-control font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink [&::-webkit-details-marker]:hidden">What the list is for <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="size-5 shrink-0 transition-transform duration-fast group-open:rotate-180"><path d="m6 9 6 6 6-6" /></svg></summary>
+              <p class="mt-2">
+                Leave your email address and we will email you when new letters and guides are added, or when a
+                professional has checked them. Nothing else. You can leave the list at any time.
+              </p>
+            </details>
             <noscript>
               <p class="rounded-control bg-note px-4 py-3 text-note-ink">
                 This form needs JavaScript, which is turned off in your browser. Everything else on this site works

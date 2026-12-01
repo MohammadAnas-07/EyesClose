@@ -1,10 +1,24 @@
 {
   "slug": "police-case",
-  "version": 3,
+  "version": 5,
   "order": 6,
   "title": "If police or a post-mortem are involved",
   "description": "The death was an accident, a suicide, or not clear, and the police are involved.",
   "opening": "After an accident, a suicide or a death that is not clear, the law asks the police to make an enquiry.",
+  "inShort": [
+    {
+      "text": "The report goes to the District or Sub-divisional Magistrate within 24 hours.",
+      "from": "official"
+    },
+    {
+      "text": "For LIC's accident benefit, papers like the FIR are normally asked for.",
+      "from": "official"
+    },
+    {
+      "text": "Ask the police station how to get the FIR and reports.",
+      "from": "suggestion"
+    }
+  ],
   "official": [
     {
       "text": "When police learn of a suicide, a death caused by another person, an animal, a machine or an accident, or a death that gives reasonable suspicion of a crime by someone else, they tell the nearest Executive Magistrate. Unless State rules or a magistrate's order say otherwise, they go to the body.",

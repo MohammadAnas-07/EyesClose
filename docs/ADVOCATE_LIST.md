@@ -19,6 +19,7 @@ them. Each page keeps its "When to talk to a lawyer" note and the label "Not yet
 | G3 | /help/death-abroad (lawyer note) | "The family does not agree about burial, cremation or bringing the body home." | Who counts as the "legal heir" whose consent MEA asks for when the family disagrees? |
 | H8 | Checklist: Loans and credit cards | "Card companies must state in their Most Important Terms how they recover dues after a cardholder dies." | Are legal heirs personally liable for a loan or card debt, or only up to what they inherit? |
 | R1 | Checklist: top block ("A suggested start, not a fixed order") | The first 3 steps of the first time group. The group comes from each step's content file. The order inside a group comes from code (`CATEGORY_ORDER` in `web/src/features/form/checklist.ts`): death certificate, then SIM, then UPI apps, then banks. No source gives this order. The PhonePe step's own suggestion says "the bank step matters most". | In the first days, which steps should a family do first? Should banks come before the SIM and UPI app steps? |
+| R2 | /help/joint-account ("In short") | "The survivor receives the money as trustee of the legal heirs." | Does a plain-language line for "trustee" need to be added next to this, and is the survivor's duty to the heirs described correctly for a family? |
 
 ## Other questions
 
