@@ -101,6 +101,12 @@ describe('help content', () => {
   it('keeps the survivor exception for closing a joint fixed deposit', () => {
     expect(pageText('joint-account')).toContain('the survivors can close it without the heirs\' consent');
   });
+  it('gives the police the condition the law sets, not any unclear death', () => {
+    expect(pageText('police-case')).toContain('reasonable suspicion of a crime by someone else');
+  });
+  it('lists the post-mortem cases, including the seven-year cases, under State rules', () => {
+    expect(pageText('police-case')).toMatch(/Under State rules, the police send the body[\s\S]*seven years of her marriage by suicide/);
+  });
 
   it('says the legal heir order is one example, and where the police-case law text comes from', () => {
     const heir = helpPageBody(helpPages.find((p) => p.slug === 'legal-heir-and-succession')!);

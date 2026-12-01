@@ -32,7 +32,7 @@ checked that page. "What the source says" is our note of the source's own words.
 
 ## Factual claims
 
-### Harder situations pages (39 claims)
+### Harder situations pages (38 claims)
 
 | Where | Claim | Source | Checked | What the source says |
 | --- | --- | --- | --- | --- |
@@ -70,10 +70,9 @@ checked that page. "What the source says" is our note of the source's own words.
 | Help: If the death happened outside India (/help/death-abroad) | If the person had insurance that covers it, the insurer normally arranges the transport. The embassy may also ask the employer to pay. | https://www.mea.gov.in/faq-bringing-back-mortal.htm | 2026-11-27 | MEA FAQ: transported "by the insurance agency, if the person has an insurance policy which provides for the same"; they "pursue with the employer to bear the cost". |
 | Help: If the death happened outside India (/help/death-abroad) | If the family needs help with the cost, the embassy can consider a request, based on need. | https://www.mea.gov.in/transfer-of-mortal-remains.htm | 2026-11-27 | MEA transfer page: "the Indian Embassy can consider your request on a 'means tested' basis". |
 | Help: If the death happened outside India (/help/death-abroad) | Families can apply online to bring the body back, and track the request with the ID they are given. | https://www.mea.gov.in/faq-bringing-back-mortal.htm | 2026-11-27 | MEA FAQ: "you can register for bringing back the deadbody in the website provided"; an ID is given to track the application. |
-| Help: If police or a post-mortem are involved (/help/police-case) | When police learn of a suicide, a death caused by another person, an animal, a machine or an accident, or a death that raises suspicion, they tell the nearest Executive Magistrate and go to where the body is. | https://training.delhipolice.gov.in/PDF/PublicData/NOTICE_20240614145643825.pdf | 2026-11-27 | Delhi Police Academy BNSS Handbook, Section 194(1) BNSS (old CrPC 174), quoted in full. |
+| Help: If police or a post-mortem are involved (/help/police-case) | When police learn of a suicide, a death caused by another person, an animal, a machine or an accident, or a death that gives reasonable suspicion of a crime by someone else, they tell the nearest Executive Magistrate. Unless State rules or a magistrate's order say otherwise, they go to the body. | https://training.delhipolice.gov.in/PDF/PublicData/NOTICE_20240614145643825.pdf | 2026-12-01 | BNSS Section 194(1), Delhi Police Academy handbook: suicide, killed "by another or by an animal or by machinery or by an accident", or "circumstances raising a reasonable suspicion that some other person has committed an offence"; goes to the body "unless otherwise directed by any rule made by the State Government, or by any general or special order of the District or Sub-divisional Magistrate". |
 | Help: If police or a post-mortem are involved (/help/police-case) | There, with two or more local people present, the police write a report on the apparent cause of death. The report goes to the District or Sub-divisional Magistrate within 24 hours. | https://training.delhipolice.gov.in/PDF/PublicData/NOTICE_20240614145643825.pdf | 2026-11-27 | BNSS Section 194(1) and 194(2): investigation "in the presence of two or more respectable inhabitants"; report forwarded "within twenty-four hours". |
-| Help: If police or a post-mortem are involved (/help/police-case) | If there is any doubt about the cause of death, the police can send the body to a government doctor for a medical examination, also called a post-mortem. | https://training.delhipolice.gov.in/PDF/PublicData/NOTICE_20240614145643825.pdf | 2026-11-27 | BNSS Section 194(3)(iv) and (v): where "there is any doubt regarding the cause of death", forward the body "to the nearest Civil Surgeon, or other qualified medical person". |
-| Help: If police or a post-mortem are involved (/help/police-case) | When a woman dies within seven years of her marriage, a relative can ask for this medical examination. | https://training.delhipolice.gov.in/PDF/PublicData/NOTICE_20240614145643825.pdf | 2026-11-27 | BNSS Section 194(3)(iii): death of a woman within seven years of marriage "and any relative of the woman has made a request in this behalf". |
+| Help: If police or a post-mortem are involved (/help/police-case) | Under State rules, the police send the body to a government doctor for a post-mortem when the cause of death is in doubt or they think it needed. They also do so when a woman dies within seven years of her marriage by suicide, with reasonable suspicion of a crime, or when a relative asks. | https://training.delhipolice.gov.in/PDF/PublicData/NOTICE_20240614145643825.pdf | 2026-12-01 | BNSS Section 194(3): the officer "shall, subject to such rules as the State Government may prescribe", forward the body "to the nearest Civil Surgeon" when (i) suicide by a woman within seven years of marriage, (ii) her death then with "reasonable suspicion" of an offence, (iii) a relative's request, (iv) "any doubt regarding the cause of death", or (v) the officer thinks it expedient. |
 | Help: If police or a post-mortem are involved (/help/police-case) | For LIC's accident benefit, papers like the FIR and the post-mortem report are normally asked for. | https://licindia.in/web/guest/claims-settlement-requirements | 2026-11-27 | LIC claims requirements, Double Accident Benefit Claims: "documents like FIR, Post-mortem Report are insisted upon". |
 
 ### Checklist items (33 claims from 33 items)
@@ -124,7 +123,7 @@ checked that page. "What the source says" is our note of the source's own words.
 ### Notes shown with the official points
 
 - Help: Legal heir and succession certificates. The Puducherry order is one example from one place. It does not show what happens in other states.
-- Help: If police or a post-mortem are involved. The first four points come from section 194 of the Bharatiya Nagarik Suraksha Sanhita, 2023, as printed in a Delhi Police Academy handbook. We could not fetch the official text of the law itself.
+- Help: If police or a post-mortem are involved. The first three points come from section 194 of the Bharatiya Nagarik Suraksha Sanhita, 2023, as printed in a Delhi Police Academy handbook. We could not fetch the official text of the law itself.
 
 ## Partly covered
 
@@ -149,10 +148,10 @@ These were not confirmed from an official page, so they are not stated as fact i
 - Help: If the account was joint. Who the bank pays when a joint account has no survivor clause. The RBI directions we read do not say it directly. (left out of the page)
 - Help: If the death happened outside India. How a death certificate from another country is used for bank and insurance claims in India. (left out of the page)
 - Help: If the death happened outside India. What to do when the family lives abroad and the death happened in India. We did not find an official page, so this part was left out. (left out of the page)
-- Help: If police or a post-mortem are involved. How a family gets copies of the post-mortem and inquest reports. The state police pages we tried did not load. (left out of the page)
+- Help: If police or a post-mortem are involved. How a family gets copies of the post-mortem report and the police report. The state police pages we tried did not load. (left out of the page)
 - Help: If police or a post-mortem are involved. Compensation claims after a road accident (Motor Accident Claims Tribunal). (left out of the page)
 - Help: If police or a post-mortem are involved. What other insurers, apart from LIC's accident benefit, ask for after an unnatural death. (left out of the page)
-- Help: If police or a post-mortem are involved. The official text of section 194 of the Bharatiya Nagarik Suraksha Sanhita. India Code and the Home Ministry site did not load when we tried. (left out of the page)
+- Help: If police or a post-mortem are involved. The official text of section 194 of the Bharatiya Nagarik Suraksha Sanhita. India Code and the Home Ministry site did not load when we tried, last on 1 December 2026. (left out of the page)
 - Checklist: Crypto and online investments. We did not find an official regulator or government page on this. The app shows "Source needed".
 - Checklist: Other subscriptions. We did not find one official page for this. We checked RBI's e-mandate rules, which are written for the cardholder. The app shows "Source needed".
 - Checklist: Other UPI or wallet apps. We looked at NPCI's pages and the Amazon Pay wallet terms and did not find anything about a death. The app shows "Source needed".
@@ -176,9 +175,9 @@ These are marked in the app as our own suggestion, not from an official page.
 - Help: If the account was joint. If the account had only one holder and no nominee, read the page "If there is no nominee".
 - Help: If the death happened outside India. Contact the Indian embassy or consulate in that country first. Its website lists who to call.
 - Help: If the death happened outside India. Ask for several copies of the death certificate from that country, with an English translation if it is in another language. Banks and insurers in India ask for proof of death.
-- Help: If police or a post-mortem are involved. Ask the police station handling the case how to get copies of the FIR, the inquest report and the post-mortem report. Insurers and banks may ask for them.
+- Help: If police or a post-mortem are involved. Ask the police station handling the case how to get copies of the FIR, the police report on the cause of death and the post-mortem report. Insurers and banks may ask for them.
 - Help: If police or a post-mortem are involved. Make sure the death is registered. The page "If the death certificate is not ready" explains how.
-- Help: If police or a post-mortem are involved. It is fine to ask a friend or relative to go to the police station with you.
+- Help: If police or a post-mortem are involved. You may want to take a friend or relative to the police station with you.
 - Checklist: Find their bank accounts. Look for passbooks, cheque books, bank letters and bank messages on their phone. Then tell each bank about the death.
 - Checklist: Crypto and online investments. Do not log in to their accounts. Make a list of the apps, emails and papers that mention them, and talk to a professional before anything is moved.
 - Checklist: Get the death certificate. Most steps on this list need a copy of the death certificate.
