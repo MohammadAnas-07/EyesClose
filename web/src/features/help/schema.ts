@@ -44,6 +44,8 @@ export const helpPageSchema = z
       .min(2)
       .max(3),
     official: z.array(helpClaimSchema).min(1),
+    // Opens "What the official sources say" by default, when it holds rules a family must see (late registration).
+    openOfficial: z.literal(true).optional(),
     // Shown under the official points when a source needs a caveat, for example where its text came from.
     note: shown(300).optional(),
     suggestions: z.array(shown(200)).max(4),

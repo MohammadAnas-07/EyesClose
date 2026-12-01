@@ -5,7 +5,7 @@ sentence on that page that it restates, so a reader can check that nothing new w
 docs/READABLE_MAP.md does for the checklist.
 
 - Field `official`: a point under "What the official sources say". `suggestion`: a point under "What families often
-  do next", which is our own advice.
+  do next", which is our own advice. `opening`: the page's own intro, which is our text.
 - `Shown as` is the label on screen: "From the official page" or "Our suggestion". A point is `official` only when
   the sentence it restates is official text.
 - The full text of each page is unchanged and stays in its sections. A test checks that every quote below is still
@@ -40,7 +40,7 @@ docs/READABLE_MAP.md does for the checklist.
 | In short | Field | Shown as | Existing sentence it restates |
 | --- | --- | --- | --- |
 | A death should be reported for registration within 21 days. | official | official | A death should be reported for registration within 21 days. |
-| The person who reports the death gets one free copy. | official | official | The person who reports the death gets one free copy. |
+| After 21 days, late registration rules apply. See below. | opening | suggestion | Late registration is still possible. |
 | Ask the registrar what applies to you, the papers and the fee. | suggestion | suggestion | Ask the registrar which of these applies to you, what papers they need, and what the fee is. |
 
 ## no-nominee

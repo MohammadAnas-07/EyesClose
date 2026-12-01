@@ -1,6 +1,6 @@
 {
   "slug": "no-death-certificate",
-  "version": 4,
+  "version": 5,
   "order": 1,
   "title": "If the death certificate is not ready",
   "description": "The death is not registered yet, or it was registered late.",
@@ -11,8 +11,8 @@
       "from": "official"
     },
     {
-      "text": "The person who reports the death gets one free copy.",
-      "from": "official"
+      "text": "After 21 days, late registration rules apply. See below.",
+      "from": "suggestion"
     },
     {
       "text": "Ask the registrar what applies to you, the papers and the fee.",
@@ -91,6 +91,7 @@
       "verifiedBy": null
     }
   ],
+  "openOfficial": true,
   "suggestions": [
     "Ask the registrar which of these applies to you, what papers they need, and what the fee is.",
     "You can start the steps on your checklist that do not need the certificate.",

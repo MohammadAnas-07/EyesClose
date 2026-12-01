@@ -126,9 +126,8 @@ describe('help content', () => {
   it('keeps the visible text of each page under about 400 words', () => {
     for (const page of helpPages) {
       const main = /<main[\s\S]*<\/main>/.exec(helpPageBody(page))![0];
-      // Closed sections show only their title; the rest is one tap away.
-      expect(main).not.toContain('<details open');
-      const visible = main.replace(/<details[\s\S]*?<\/details>/g, (d) => /<summary[\s\S]*?<\/summary>/.exec(d)![0]);
+      // Closed sections show only their title; an open section counts in full.
+      const visible = main.replace(/<details class[\s\S]*?<\/details>/g, (d) => /<summary[\s\S]*?<\/summary>/.exec(d)![0]);
       expect(text(visible).split(' ').length, page.slug).toBeLessThan(450);
     }
   });
@@ -245,7 +244,7 @@ describe('readable help pages', () => {
       for (const [n, row] of rows.entries()) {
         const [, field, shownAs, quote] = row.slice(2, -2).split(' | ');
         expect(shownAs, row).toBe(page.inShort[n]!.from);
-        const pool = field === 'official' ? page.official.map((c) => c.text) : page.suggestions;
+        const pool = field === 'official' ? page.official.map((c) => c.text) : field === 'opening' ? [page.opening] : page.suggestions;
         expect(pool.some((t) => t.includes(quote!)), row).toBe(true);
         if (shownAs === 'official') expect(field, row).toBe('official');
       }
@@ -257,7 +256,7 @@ describe('readable help pages', () => {
       const doc = dom(helpPageBody(page));
       const sections = [...doc.querySelectorAll('main details')];
       expect(sections.map((d) => d.querySelector(':scope > summary h2')?.textContent)).toEqual(['What the official sources say', 'What families often do next']);
-      for (const d of sections) expect(d.hasAttribute('open')).toBe(false);
+      expect(sections.map((d) => d.hasAttribute('open'))).toEqual([page.openOfficial === true, false]);
       expect(outside(doc.getElementById('lawyer'))).toBe(true);
     }
   });
