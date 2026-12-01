@@ -15,17 +15,16 @@ describe('FormFlow', () => {
     render(<FormFlow />);
     answerAll();
     expect(screen.getByRole('heading', { level: 1, name: 'Your checklist' })).toBeInTheDocument();
-    expect(screen.getByText('For Test Name Markerone')).toBeInTheDocument();
+    expect(screen.getByText(/^For Test Name Markerone: \d+ steps, grouped by time\.$/)).toBeInTheDocument();
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
-    expect(headings).toEqual(['Your letters', 'Good to know', 'First 7 days', 'Weeks 2 to 4', 'Later', 'If your situation is harder']);
-    const first = within(screen.getByRole('region', { name: 'First 7 days' })).getAllByRole('heading', { level: 3 });
-    expect(first.map((h) => h.textContent)).toEqual([
-      'Get the death certificate',
-      'Jio mobile number',
-      'PhonePe',
-      'SBI accounts',
-      'Other bank accounts',
-    ]);
+    expect(headings).toEqual(['A suggested start, not a fixed order', 'Your letters', 'Good to know', 'First 7 days', 'Weeks 2 to 4', 'Later', 'If your situation is harder']);
+    const titles = (region: string) =>
+      within(screen.getByRole('region', { name: region }))
+        .getAllByRole('heading', { level: 3 })
+        .map((h) => h.querySelector('label > span')?.textContent);
+    // The first three steps of "First 7 days" move up into the suggested start; the rest stay under the group title.
+    expect(titles('A suggested start, not a fixed order')).toEqual(['Get the death certificate', 'Jio mobile number', 'PhonePe']);
+    expect(titles('First 7 days')).toEqual(['SBI accounts', 'Other bank accounts']);
     expect(screen.getByText('A joint account, a nominee or a will')).toBeInTheDocument();
     // Notes start collapsed; only their titles show.
     const family = screen.getByText('If family members disagree').closest('details');
@@ -35,8 +34,8 @@ describe('FormFlow', () => {
     expect(screen.getAllByText('Our suggestion').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Not yet checked by a professional').length).toBeGreaterThan(0);
 
-    fireEvent.click(screen.getByLabelText('Jio mobile number'));
-    expect(screen.getByText(/^1 of \d+ steps ticked$/)).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText(/^Jio mobile number /));
+    expect(screen.getByText(/^1 of \d+ done$/)).toBeInTheDocument();
   });
 
   it('asks kindly for an answer and keeps the user on the same question', () => {

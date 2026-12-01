@@ -1,7 +1,19 @@
 {
   "id": "upi-phonepe",
-  "version": 3,
+  "version": 5,
   "title": "PhonePe",
+  "action": "Contact PhonePe support and tell them about the death",
+  "actionFrom": "suggestion",
+  "points": [
+    {
+      "text": "Ask which papers they need.",
+      "from": "suggestion"
+    },
+    {
+      "text": "The money itself is in the linked bank account.",
+      "from": "suggestion"
+    }
+  ],
   "official": null,
   "suggestion": "Contact PhonePe support, tell them about the death, and ask which papers they need. The money itself is in the linked bank account, so the bank step matters most.",
   "group": "first-7-days",

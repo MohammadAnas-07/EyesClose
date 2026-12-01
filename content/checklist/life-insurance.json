@@ -1,7 +1,19 @@
 {
   "id": "life-insurance",
-  "version": 3,
+  "version": 5,
   "title": "Life insurance",
+  "action": "Tell the insurance company as early as possible",
+  "actionFrom": "official",
+  "points": [
+    {
+      "text": "It will ask for a filled claim form.",
+      "from": "official"
+    },
+    {
+      "text": "It will also ask for the death certificate and the policy document.",
+      "from": "official"
+    }
+  ],
   "official": "Tell the insurance company as early as possible. It will then ask for a filled claim form, the death certificate and the policy document.",
   "suggestion": null,
   "group": "weeks-2-4",

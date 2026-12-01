@@ -1,7 +1,23 @@
 {
   "id": "death-certificate-register",
-  "version": 4,
+  "version": 6,
   "title": "Get the death certificate",
+  "action": "Report the death to the local registrar within 21 days",
+  "actionFrom": "official",
+  "points": [
+    {
+      "text": "There is no fee to register within 21 days.",
+      "from": "official"
+    },
+    {
+      "text": "One copy of the certificate is free; more copies cost a fee.",
+      "from": "official"
+    },
+    {
+      "text": "Most steps on this list need a copy of the death certificate.",
+      "from": "suggestion"
+    }
+  ],
   "official": "A death should be reported to the local registrar for registration within 21 days. There is no fee to register it within 21 days. One copy of the certificate is free; more copies cost a fee.",
   "suggestion": "Most steps on this list need a copy of the death certificate.",
   "group": "first-7-days",

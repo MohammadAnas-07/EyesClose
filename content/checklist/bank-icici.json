@@ -1,7 +1,23 @@
 {
   "id": "bank-icici",
-  "version": 3,
+  "version": 5,
   "title": "ICICI Bank accounts",
+  "action": "Download the claim forms from ICICI Bank's page",
+  "actionFrom": "official",
+  "points": [
+    {
+      "text": "Contact their ICICI Bank branch.",
+      "from": "suggestion"
+    },
+    {
+      "text": "The papers depend on whether there is a nominee.",
+      "from": "official"
+    },
+    {
+      "text": "With no nominee, they also depend on the amount.",
+      "from": "official"
+    }
+  ],
   "official": "ICICI Bank's page has the claim forms to download. The papers needed depend on whether there is a nominee, and, when there is none, on the amount.",
   "suggestion": null,
   "group": "first-7-days",

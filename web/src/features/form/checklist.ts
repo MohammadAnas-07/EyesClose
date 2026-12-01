@@ -25,6 +25,11 @@ export const CATEGORY_ORDER = [
 
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
+export const wordCount = (s: string) => s.split(/\s+/).filter(Boolean).length;
+// One short line, 12 words at most: what to do, or what to carry, where to go and what to ask.
+const lineFrom = z.enum(['official', 'suggestion']);
+const shortLine = (max: number) => z.string().min(1).max(max).refine((s) => wordCount(s) <= 12, { error: 'At most 12 words.' });
+
 /**
  * Shape of one file in content/checklist/. A null source means "source needed".
  * confirms: one line of what the full source page itself says, recorded when it was last checked.
@@ -35,6 +40,14 @@ export const checklistItemSchema = z
     id: z.string().regex(/^[a-z0-9-]+$/),
     version: z.number().int().positive(),
     title: z.string().min(1).max(80),
+    // Shown before the details. Each line only restates text already in this step (see docs/READABLE_MAP.md).
+    action: shortLine(80),
+    // Where the line comes from: "official" only when it restates the official text; otherwise "suggestion".
+    actionFrom: lineFrom,
+    points: z
+      .array(z.object({ text: shortLine(120), from: lineFrom }).strict())
+      .min(2)
+      .max(3),
     official: z.string().min(1).max(400).nullable(),
     suggestion: z.string().min(1).max(300).nullable(),
     group: z.enum(GROUPS.map((g) => g.id) as [string, ...string[]]),
@@ -64,6 +77,9 @@ export const checklistItemSchema = z
   .refine((i) => i.official !== null || i.suggestion !== null, { error: 'An item needs official text or a suggestion.' })
   .refine((i) => i.partialCoverage === undefined || i.source !== null || i.links !== undefined, {
     error: 'Only a step with a source can be partly covered.',
+  })
+  .refine((i) => i.source !== null || i.links !== undefined || [i.actionFrom, ...i.points.map((p) => p.from)].every((f) => f === 'suggestion'), {
+    error: 'A step without a source can only have lines marked as our suggestion.',
   })
   .refine((i) => i.sourceNeeded === undefined || (i.source === null && i.links === undefined), {
     error: 'sourceNeeded is only for a step without a source.',

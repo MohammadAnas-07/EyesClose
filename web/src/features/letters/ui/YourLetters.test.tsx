@@ -105,7 +105,7 @@ describe('Your letters', () => {
   it('Google Pay: no letter, because Google has its own online form', () => {
     expect(rows({ mobile: [] as never, upi: ['gpay'] })).toEqual(['None of the steps in your checklist has a letter yet.']);
     renderResult({ mobile: [] as never, upi: ['gpay'] });
-    const card = screen.getByRole('heading', { level: 3, name: 'Google Pay' }).closest('li')!;
+    const card = screen.getByRole('heading', { level: 3, name: /^Google Pay / }).closest('li')!;
     expect(within(card).queryByRole('button', { name: 'Make this letter' })).toBeNull();
   });
 
@@ -124,7 +124,7 @@ describe('Your letters', () => {
     for (const [bank, title] of Object.entries(named)) {
       const dispatch = vi.fn();
       const { unmount } = renderResult({ banks: [bank] as Answers['banks'], mobile: [] as never }, dispatch);
-      const card = screen.getByRole('heading', { level: 3, name: `${title} accounts` }).closest('li')!;
+      const card = screen.getByRole('heading', { level: 3, name: new RegExp(`^${title} accounts `) }).closest('li')!;
       fireEvent.click(within(card).getByRole('button', { name: 'Make this letter' }));
       expect(dispatch).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'open-letter', itemId: `bank-${bank}` }));
       expect(within(screen.getByRole('region', { name: 'Your letters' })).getAllByRole('listitem')).toHaveLength(1);

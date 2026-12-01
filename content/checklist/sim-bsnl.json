@@ -1,7 +1,19 @@
 {
   "id": "sim-bsnl",
-  "version": 3,
+  "version": 5,
   "title": "BSNL mobile number",
+  "action": "Ask at a BSNL customer service centre about the number",
+  "actionFrom": "suggestion",
+  "points": [
+    {
+      "text": "Ask how to close the number or keep it in the family.",
+      "from": "suggestion"
+    },
+    {
+      "text": "Ask which papers to bring.",
+      "from": "suggestion"
+    }
+  ],
   "official": "A DoT rule for all mobile companies says a number cannot be passed to another person, except by a change of name between blood relatives or legal heirs. The relative fills a new customer form, goes through the checks for a new customer, and gets a new SIM. When the owner has died, the death certificate is enough in place of their consent. The address cannot be changed.",
   "suggestion": "Ask at a BSNL customer service centre how to close the number or keep it in the family, and which papers to bring.",
   "group": "first-7-days",

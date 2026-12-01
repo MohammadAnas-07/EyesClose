@@ -1,7 +1,23 @@
 {
   "id": "sub-amazon",
-  "version": 4,
+  "version": 6,
   "title": "Amazon, if they had it",
+  "action": "Contact Amazon customer service about the account",
+  "actionFrom": "suggestion",
+  "points": [
+    {
+      "text": "Save any photos or files you want to keep first.",
+      "from": "suggestion"
+    },
+    {
+      "text": "Closing the account is permanent and deletes its content.",
+      "from": "official"
+    },
+    {
+      "text": "Without sign-in, Amazon asks for the death certificate and a declaration.",
+      "from": "official"
+    }
+  ],
   "official": "Amazon shares account information or acts on the account only for the authorised person of the estate. If you cannot sign in with the account's email, Amazon asks for a copy of the death certificate and a declaration form showing you have authority. Closing the account is permanent and deletes content like photos, music and books.",
   "suggestion": "Save any photos or files you want to keep before asking for closure.",
   "group": "later",

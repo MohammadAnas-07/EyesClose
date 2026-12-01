@@ -1,7 +1,19 @@
 {
   "id": "bank-canara",
-  "version": 3,
+  "version": 5,
   "title": "Canara Bank accounts",
+  "action": "Submit the claim online or at the Canara Bank branch",
+  "actionFrom": "official",
+  "points": [
+    {
+      "text": "The branch can enter the documents for you.",
+      "from": "official"
+    },
+    {
+      "text": "Original documents go to the branch before the money is paid.",
+      "from": "official"
+    }
+  ],
   "official": "You can submit the claim on Canara Bank's online death claim portal, or give the documents to the branch, which enters them for you. The original documents go to the branch before the money is paid.",
   "suggestion": null,
   "group": "first-7-days",

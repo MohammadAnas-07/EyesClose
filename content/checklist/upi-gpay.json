@@ -1,7 +1,23 @@
 {
   "id": "upi-gpay",
-  "version": 4,
+  "version": 7,
   "title": "Google Pay",
+  "action": "Use Google's deceased user request form",
+  "actionFrom": "suggestion",
+  "points": [
+    {
+      "text": "Google can work with immediate family to close the account.",
+      "from": "official"
+    },
+    {
+      "text": "Also: an option to ask for funds held in that Google account.",
+      "from": "official"
+    },
+    {
+      "text": "UPI money stays in the linked bank account, so tell the bank.",
+      "from": "suggestion"
+    }
+  ],
   "official": "Google can work with immediate family to close the Google account of a person who died. This page is about the Google account. It also has an option to ask for funds held in that Google account.",
   "suggestion": "UPI money stays in the linked bank account, not with Google, so also tell the bank.",
   "group": "first-7-days",

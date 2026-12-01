@@ -1,7 +1,19 @@
 {
   "id": "online-facebook",
-  "version": 4,
+  "version": 6,
   "title": "Facebook",
+  "action": "Ask Facebook to make the profile a memorial account",
+  "actionFrom": "official",
+  "points": [
+    {
+      "text": "Use Facebook's help centre.",
+      "from": "suggestion"
+    },
+    {
+      "text": "Facebook acts after it gets a valid request about the death.",
+      "from": "official"
+    }
+  ],
   "official": "You can ask Facebook to turn the profile into a memorial account. Facebook does this after it gets a valid request about the death.",
   "suggestion": null,
   "group": "later",
