@@ -1,15 +1,15 @@
 {
   "id": "death-certificate-register",
-  "version": 3,
+  "version": 4,
   "title": "Get the death certificate",
-  "official": "A death should be reported to the local registrar for registration within 21 days. There is no fee if it is reported within 21 days.",
+  "official": "A death should be reported to the local registrar for registration within 21 days. There is no fee to register it within 21 days. One copy of the certificate is free; more copies cost a fee.",
   "suggestion": "Most steps on this list need a copy of the death certificate.",
   "group": "first-7-days",
   "category": "documents",
   "contact": "The birth and death registrar of your local municipality or gram panchayat",
   "source": "https://dc.crsorgi.gov.in/assets/download/FAQ_of_CRS_Latest.pdf",
-  "lastChecked": "2026-11-27",
-  "confirms": "CRS FAQ: \"normal period of 21 days\" for reporting a death; \"no fee would be charged\" within it.",
+  "lastChecked": "2026-12-01",
+  "confirms": "CRS FAQ: \"normal period of 21 days\" for reporting a death; \"no fee would be charged\" within it. FAQ 6: \"One free copy\" to the informant under section 12; more copies after paying the prescribed fee.",
   "verifiedBy": null,
   "when": [
     {

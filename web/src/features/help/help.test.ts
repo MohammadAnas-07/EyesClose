@@ -90,7 +90,7 @@ describe('help content', () => {
     expect(all).not.toMatch(/at any time/i);
     expect(all).toContain('within 30 days, it is registered on payment of a late fee');
     expect(all).toContain('written permission from the District Registrar');
-    expect(all).toContain('From 1 October 2026');
+    expect(all).toContain('Since 1 October 2026');
     expect(all).toContain('Judicial Magistrate of the first class');
     for (const c of page.official.filter((c) => /late fee|District Registrar|Judicial Magistrate/.test(c.text)))
       expect(c.source).toMatch(/egazette\.gov\.in|crsorgi\.gov\.in|censusindia\.gov\.in/);
