@@ -304,3 +304,26 @@ describe('things that must stay in view', () => {
     expect(inView(doc.querySelector('a[href="/leave"]'))).toBe(true);
   });
 });
+
+describe('help page order', () => {
+  const dom = (html: string) => new DOMParser().parseFromString(html, 'text/html');
+  const before = (a: Node, b: Node) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+
+  it('puts "Not yet checked", then "In short", then the intro and the sections; the sources sit open at the end', () => {
+    for (const page of helpPages) {
+      const doc = dom(helpPageBody(page));
+      const label = [...doc.querySelectorAll('main span')].find((s) => s.textContent === 'Not yet checked by a professional')!;
+      const box = doc.getElementById('in-short')!;
+      const intro = [...doc.querySelectorAll('main p')].find((p) => p.textContent === page.opening)!;
+      const firstSection = doc.querySelector('main details')!;
+      expect(before(label, box), page.slug).toBe(true);
+      expect(before(box, intro), page.slug).toBe(true);
+      expect(before(box, firstSection), page.slug).toBe(true);
+      const sources = doc.querySelector('section[aria-labelledby="sources"]')!;
+      expect(sources.closest('details'), page.slug).toBeNull();
+      const hrefs = [...sources.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+      expect(hrefs, page.slug).toEqual([...new Set(page.official.map((c) => c.source))]);
+      for (const a of sources.querySelectorAll('a')) expect(a.className).toContain('min-h-11');
+    }
+  });
+});
