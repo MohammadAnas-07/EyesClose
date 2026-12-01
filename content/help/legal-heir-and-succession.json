@@ -1,6 +1,6 @@
 {
   "slug": "legal-heir-and-succession",
-  "version": 2,
+  "version": 3,
   "order": 3,
   "title": "Legal heir and succession certificates",
   "description": "There is no will, or nobody can find it. What these two papers are, and who gives them.",
@@ -28,10 +28,10 @@
       "verifiedBy": null
     },
     {
-      "text": "For amounts above its limit, a bank may ask for a succession certificate, a legal heir certificate or a sworn affidavit.",
+      "text": "Above its limit, a bank settles the claim on one of three papers: a succession certificate, a legal heir certificate, or an affidavit by an independent person who knows the family.",
       "source": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12901&Mode=0",
-      "confirms": "RBI Directions 2025, para 10(b).",
-      "lastChecked": "2026-11-27",
+      "confirms": "RBI Directions 2025, para 10(b): Succession Certificate, OR Legal Heir Certificate, or an affidavit \"sworn before a Notary Public/ Judge/ Judicial Magistrate\" by \"an independent person who is well known to the family of the deceased\".",
+      "lastChecked": "2026-12-01",
       "verifiedBy": null
     },
     {

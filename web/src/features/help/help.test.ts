@@ -96,6 +96,12 @@ describe('help content', () => {
       expect(c.source).toMatch(/egazette\.gov\.in|crsorgi\.gov\.in|censusindia\.gov\.in/);
   });
 
+  // Exceptions and conditions the source has, which a family could act wrongly without (RBI para 14, BNSS s.194).
+  const pageText = (slug: string) => helpPages.find((p) => p.slug === slug)!.official.map((c) => c.text).join(' ');
+  it('keeps the survivor exception for closing a joint fixed deposit', () => {
+    expect(pageText('joint-account')).toContain('the survivors can close it without the heirs\' consent');
+  });
+
   it('says the legal heir order is one example, and where the police-case law text comes from', () => {
     const heir = helpPageBody(helpPages.find((p) => p.slug === 'legal-heir-and-succession')!);
     expect(heir).toContain('As one example only: in Puducherry');
