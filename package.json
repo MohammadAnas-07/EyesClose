@@ -2,6 +2,7 @@
   "name": "eyesclose",
   "private": true,
   "version": "0.0.0",
+  "license": "MIT",
   "description": "A digital cleanup kit for families after a death. Runs in the browser and keeps answers on the device.",
   "workspaces": [
     "web",
