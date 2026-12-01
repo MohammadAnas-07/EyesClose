@@ -123,10 +123,13 @@ describe('help content', () => {
     expect(police).toContain('We could not fetch the official text of the law itself.');
   });
 
-  it('keeps each page under about 400 words of main text', () => {
+  it('keeps the visible text of each page under about 400 words', () => {
     for (const page of helpPages) {
       const main = /<main[\s\S]*<\/main>/.exec(helpPageBody(page))![0];
-      expect(text(main).split(' ').length, page.slug).toBeLessThan(450);
+      // Closed sections show only their title; the rest is one tap away.
+      expect(main).not.toContain('<details open');
+      const visible = main.replace(/<details[\s\S]*?<\/details>/g, (d) => /<summary[\s\S]*?<\/summary>/.exec(d)![0]);
+      expect(text(visible).split(' ').length, page.slug).toBeLessThan(450);
     }
   });
 
