@@ -253,14 +253,35 @@ function Item({
                 className={`text-xl text-pretty transition-colors duration-fast ${checked ? 'text-ink-soft line-through decoration-ink/40' : ''}`}
               >
                 {item.action}
-              </span>
+              </span>{' '}
+              {item.actionFrom === 'suggestion' && (
+                <span className="mt-1 self-start rounded-control border border-line-control px-2 py-0.5 text-sm text-ink-soft">
+                  Our suggestion
+                </span>
+              )}
             </label>
           </h3>
-          <ul id={`${id}-points`} className="flex list-disc flex-col gap-1 pl-5 marker:text-ink-soft">
-            {item.points.map((point) => (
-              <li key={point.text}>{point.text}</li>
-            ))}
-          </ul>
+          {/* Official lines and our own advice are never mixed: two groups, each with its own label. */}
+          <div id={`${id}-points`} className="flex flex-col gap-3">
+            {(['official', 'suggestion'] as const).map((from) => {
+              const lines = item.points.filter((p) => p.from === from);
+              if (lines.length === 0) return null;
+              return (
+                <div
+                  key={from}
+                  data-from={from}
+                  className={`flex flex-col gap-1 ${from === 'suggestion' ? 'border-l-2 border-line-control pl-3' : ''}`}
+                >
+                  <p className="text-sm font-medium text-ink-soft">{from === 'official' ? 'From the official page' : 'Our suggestion'}</p>
+                  <ul className={`flex flex-col gap-1 pl-5 marker:text-ink-soft ${from === 'official' ? 'list-disc' : 'list-[circle]'}`}>
+                    {lines.map((p) => (
+                      <li key={p.text}>{p.text}</li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
           {/* Always visible, also while the details are closed. */}
           <div className="flex flex-wrap items-center gap-2 text-sm">
             {item.verifiedBy === null && <span className="rounded-control bg-tint px-3 py-1">Not yet checked by a professional</span>}

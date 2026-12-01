@@ -91,7 +91,9 @@ describe('step layout', () => {
       outside(i.action);
       const points = step.querySelector(`#item-${i.id}-points`)!;
       expect(points.closest('details')).toBeNull();
-      expect([...points.querySelectorAll('li')].map((li) => li.textContent)).toEqual(i.points.map((p) => p.text));
+      expect([...points.querySelectorAll('li')].map((li) => li.textContent)).toEqual(
+        [...i.points.filter((p) => p.from === 'official'), ...i.points.filter((p) => p.from === 'suggestion')].map((p) => p.text),
+      );
       outside('Not yet checked by a professional');
       if (!hasSource(i)) outside('Source needed');
       if (i.partialCoverage) outside('Partly covered');
