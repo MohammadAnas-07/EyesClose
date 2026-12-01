@@ -111,6 +111,58 @@ describe('step layout', () => {
   });
 });
 
+describe('official and suggestion lines', () => {
+  const noSource = ['crypto-online', 'sub-other', 'upi-other', 'upi-phonepe'];
+  const groups = (i: ChecklistItem) => [...stepOf(i).querySelectorAll<HTMLElement>('[data-from]')];
+
+  it('every action and point says where it comes from, and steps without a source are all our suggestion', () => {
+    for (const i of checklistItems) {
+      expect(['official', 'suggestion'], i.id).toContain(i.actionFrom);
+      for (const p of i.points) expect(['official', 'suggestion'], `${i.id}: ${p.text}`).toContain(p.from);
+    }
+    expect(checklistItems.filter((i) => !hasSource(i)).map((i) => i.id).sort()).toEqual(noSource);
+    const good = checklistItems.find((i) => i.id === 'crypto-online')!;
+    expect(checklistItemSchema.safeParse({ ...good, actionFrom: 'official' }).success).toBe(false);
+    expect(checklistItemSchema.safeParse({ ...good, actionFrom: undefined }).success).toBe(false);
+    expect(checklistItemSchema.safeParse({ ...good, points: good.points.map((p) => ({ text: p.text })) }).success).toBe(false);
+  });
+
+  it('shows the official group first, then our suggestion, each label once, outside the details', () => {
+    renderResult();
+    for (const i of shown) {
+      const kinds = [...new Set(i.points.map((p) => p.from))].sort();
+      const shownGroups = groups(i);
+      expect(shownGroups.map((g) => g.dataset.from), i.id).toEqual(kinds);
+      for (const g of shownGroups) {
+        expect(g.closest('details')).toBeNull();
+        expect(g.querySelector('p')).toHaveTextContent(g.dataset.from === 'official' ? 'From the official page' : 'Our suggestion');
+        expect([...g.querySelectorAll('li')].map((li) => li.textContent)).toEqual(i.points.filter((p) => p.from === g.dataset.from).map((p) => p.text));
+      }
+      const tag = within(stepOf(i).querySelector('h3')!).queryByText('Our suggestion');
+      expect(tag !== null, i.id).toBe(i.actionFrom === 'suggestion');
+    }
+  });
+
+  it('steps without a source show only "Our suggestion"', () => {
+    renderResult();
+    for (const id of noSource) {
+      const i = checklistItems.find((x) => x.id === id)!;
+      if (!shown.includes(i)) continue;
+      expect(groups(i).map((g) => g.dataset.from), id).toEqual(['suggestion']);
+    }
+    expect(noSource.filter((id) => shown.some((i) => i.id === id)).length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('Airtel: the action and both points are our suggestion, and say so', () => {
+    renderResult();
+    const airtel = checklistItems.find((i) => i.id === 'sim-airtel')!;
+    expect(airtel.actionFrom).toBe('suggestion');
+    expect(airtel.points.every((p) => p.from === 'suggestion')).toBe(true);
+    expect(within(stepOf(airtel).querySelector('h3')!).getByText('Our suggestion')).toBeInTheDocument();
+    expect(groups(airtel).map((g) => g.dataset.from)).toEqual(['suggestion']);
+  });
+});
+
 describe('top of the checklist', () => {
   it('the suggested start holds at most 3 steps, from the first time group', () => {
     renderResult();
