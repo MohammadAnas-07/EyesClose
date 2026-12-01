@@ -17,6 +17,18 @@ const cell = (s) => String(s ?? '').replaceAll('|', '\\|').replaceAll('\n', ' ')
 const row = (...cells) => `| ${cells.map(cell).join(' | ')} |`;
 const table = (rows) => ['| Where | Claim | Source | Checked | What the source says |', '| --- | --- | --- | --- | --- |', ...rows].join('\n');
 
+/** Every source URL in content/ with the step, page or letter that uses it. Also used by scripts/check-sources.mjs. */
+export function sourceUses() {
+  return [
+    ...read('help').flatMap((p) => p.official.map((c) => ({ url: c.source, where: `Help: /help/${p.slug}` }))),
+    ...read('checklist').flatMap((i) => [
+      ...(i.source ? [{ url: i.source, where: `Checklist: ${i.id}` }] : []),
+      ...(i.links ?? []).map((l) => ({ url: l.source, where: `Checklist: ${i.id} (${l.name})` })),
+    ]),
+    ...read('letters').flatMap((l) => (l.sources ?? []).map((s) => ({ url: s.url, where: `Letter: ${l.id}` }))),
+  ];
+}
+
 export function buildPacket() {
   const help = read('help').sort((a, b) => a.order - b.order);
   const checklist = read('checklist');
@@ -48,7 +60,7 @@ export function buildPacket() {
   ];
   const notes = help.filter((p) => p.note).map((p) => `- Help: ${p.title}. ${p.note}`);
   const lawyer = help.flatMap((p) => [`**${p.title}**`, '', ...p.lawyer.map((s) => `- ${s}`), '']);
-  const urls = [...new Set([...help.flatMap((p) => p.official.map((c) => c.source)), ...checklist.flatMap((i) => [i.source, ...(i.links ?? []).map((l) => l.source)]), ...letters.flatMap((l) => (l.sources ?? []).map((s) => s.url))].filter(Boolean))].sort();
+  const urls = [...new Set(sourceUses().map((u) => u.url))].sort();
 
   return `# EyesClose: review packet
 
