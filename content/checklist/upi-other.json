@@ -1,7 +1,12 @@
 {
   "id": "upi-other",
-  "version": 3,
+  "version": 4,
   "title": "Other UPI or wallet apps",
+  "action": "Contact each app's support team",
+  "points": [
+    "Tell them about the death.",
+    "Ask which papers they need."
+  ],
   "official": null,
   "suggestion": "Contact each app's support team, tell them about the death, and ask which papers they need.",
   "group": "first-7-days",

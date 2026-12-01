@@ -25,6 +25,10 @@ export const CATEGORY_ORDER = [
 
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
+export const wordCount = (s: string) => s.split(/\s+/).filter(Boolean).length;
+// One short line, 12 words at most: what to do, or what to carry, where to go and what to ask.
+const shortLine = (max: number) => z.string().min(1).max(max).refine((s) => wordCount(s) <= 12, { error: 'At most 12 words.' });
+
 /**
  * Shape of one file in content/checklist/. A null source means "source needed".
  * confirms: one line of what the full source page itself says, recorded when it was last checked.
@@ -35,6 +39,9 @@ export const checklistItemSchema = z
     id: z.string().regex(/^[a-z0-9-]+$/),
     version: z.number().int().positive(),
     title: z.string().min(1).max(80),
+    // Shown before the details. Each line only restates text already in this step (see docs/READABLE_MAP.md).
+    action: shortLine(80),
+    points: z.array(shortLine(120)).min(2).max(3),
     official: z.string().min(1).max(400).nullable(),
     suggestion: z.string().min(1).max(300).nullable(),
     group: z.enum(GROUPS.map((g) => g.id) as [string, ...string[]]),

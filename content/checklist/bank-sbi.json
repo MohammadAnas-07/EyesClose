@@ -1,7 +1,12 @@
 {
   "id": "bank-sbi",
-  "version": 3,
+  "version": 4,
   "title": "SBI accounts",
+  "action": "Lodge the claim at any SBI branch or online",
+  "points": [
+    "Get an acknowledgment of the claim.",
+    "SBI's deceased settlement page has the claim forms."
+  ],
   "official": "You can lodge the claim at any SBI branch or online, and get an acknowledgment. SBI's deceased settlement page has the claim forms.",
   "suggestion": null,
   "group": "first-7-days",

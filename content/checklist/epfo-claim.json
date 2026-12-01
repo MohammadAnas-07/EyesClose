@@ -1,7 +1,13 @@
 {
   "id": "epfo-claim",
-  "version": 3,
+  "version": 4,
   "title": "Provident fund and EPS pension (EPFO)",
+  "action": "File a death claim with EPFO",
+  "points": [
+    "Eligible nominees can claim after a member dies.",
+    "Use the \"File Death Claim\" option on the EPFO website.",
+    "Their last employer's HR team may be able to help."
+  ],
   "official": "After a member dies, eligible nominees can claim from EPFO. The EPFO website has a \"File Death Claim\" option that leads to its member portal.",
   "suggestion": "Their last employer's HR team may be able to help with the claim.",
   "group": "weeks-2-4",

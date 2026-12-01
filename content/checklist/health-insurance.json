@@ -1,7 +1,12 @@
 {
   "id": "health-insurance",
-  "version": 3,
+  "version": 4,
   "title": "Health insurance",
+  "action": "Tell the insurer about the death",
+  "points": [
+    "If the policyholder died, the claim money goes to the nominee.",
+    "If others are on the same policy, ask how their cover continues."
+  ],
   "official": "If the policyholder dies, the claim money is paid to the nominee. In a family floater policy, all family members share one sum insured.",
   "suggestion": "Tell the insurer about the death. If others in the family are on the same policy, ask how their cover continues.",
   "group": "weeks-2-4",

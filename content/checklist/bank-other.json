@@ -1,7 +1,12 @@
 {
   "id": "bank-other",
-  "version": 3,
+  "version": 4,
   "title": "Other bank accounts",
+  "action": "Lodge a claim at a branch of each bank",
+  "points": [
+    "Any branch of the bank can take the claim.",
+    "With all papers, the bank should settle within 15 calendar days."
+  ],
   "official": "A claim can be lodged at any branch of the bank. Once a bank has all the papers, RBI directions say it should settle a deposit claim within 15 calendar days.",
   "suggestion": null,
   "group": "first-7-days",

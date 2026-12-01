@@ -1,7 +1,13 @@
 {
   "id": "sim-vi",
-  "version": 3,
+  "version": 4,
   "title": "Vi mobile number",
+  "action": "Go to a Vi store to take over the number",
+  "points": [
+    "A blood relative or legal heir can take over the number.",
+    "Take the death certificate and proof of relationship or legal heir certificate.",
+    "Also take your ID, address proof and Vi's transfer of ownership form."
+  ],
   "official": "A blood relative or legal heir can take over the number at a Vi store. Take the death certificate, proof of relationship or a legal heir certificate, your own ID and address proof, and Vi's transfer of ownership form.",
   "suggestion": null,
   "group": "first-7-days",

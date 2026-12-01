@@ -1,7 +1,12 @@
 {
   "id": "bank-hdfc",
-  "version": 3,
+  "version": 4,
   "title": "HDFC Bank accounts",
+  "action": "Make a claim at their HDFC Bank branch",
+  "points": [
+    "A nominee needs the claim form, death certificate and own ID.",
+    "The papers are different when there is no nominee."
+  ],
   "official": "A nominee needs the claim form (Annex I-A), the death certificate and their own ID document. The papers are different when there is no nominee.",
   "suggestion": null,
   "group": "first-7-days",

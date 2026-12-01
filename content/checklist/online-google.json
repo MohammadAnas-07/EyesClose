@@ -1,7 +1,12 @@
 {
   "id": "online-google",
-  "version": 3,
+  "version": 4,
   "title": "Google account and Gmail",
+  "action": "Use Google's deceased user request form",
+  "points": [
+    "Google can work with immediate family to close the account.",
+    "Google may share some data, but cannot give out passwords."
+  ],
   "official": "Google can work with immediate family to close the account of a person who died, and may share some of its data. Google cannot give out passwords.",
   "suggestion": null,
   "group": "later",
