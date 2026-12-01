@@ -86,3 +86,18 @@ in content was set to 2026-12-01 for that source only.
 ## Needs a decision
 
 Nothing from the flagged links. Every page we could open still says what our text says.
+
+## Weak sources, tried again
+
+| Source | Result | URLs tried | What we did |
+| --- | --- | --- | --- |
+| BNSS section 194 (/help/police-case, now from a Delhi Police Academy handbook) | Could not open | India Code: https://indiacode.nic.in/bitstream/123456789/20099/3/A2023-46.pdf and https://www.indiacode.nic.in/handle/123456789/20099 (both HTTP 504, three tries). MHA: https://www.mha.gov.in/en/commoncontent/new-criminal-laws (sends you to the home page; no copy of the law found there). eGazette: we did not find the notification of the Act. | Nothing changed. The page keeps its note that the official text could not be fetched. Still a weak source. |
+| Registration of Births and Deaths Act, current text (Act_03 file is the 1969 original) | Not found | India Code consolidated text: https://www.indiacode.nic.in/bitstream/123456789/1682/1/A1969-18.pdf and https://www.indiacode.nic.in/handle/123456789/1682 (HTTP 504). Census copy https://censusindia.gov.in/nada/index.php/catalog/42545/download/46171/CRS_BD_ACT.pdf opens but is also the old text. | We did not find a consolidated current text. Read from the amending acts instead: the 2023 Act (https://egazette.gov.in/WriteReadData/2023/248044.pdf, section 11) replaced 13(2) and 13(3). New 13(2): after thirty days but within one year, "written permission of the District Registrar or such other authority", a fee and a "self-attested document". The 2026 Act (https://dc.crsorgi.gov.in/assets/download/RBD_act_2026.pdf, section 2) replaced 13(3) with 13(3) (one to two years, District, Sub-Divisional or authorised Executive Magistrate) and 13(3A) (after two years, Judicial Magistrate of the first class). Neither changed 13(1). This matches our text. No change. |
+| Punjab and Haryana High Court Rules, Vol. II Ch. 6-B (/help/legal-heir-and-succession) | Found a newer copy, but it says "Proposed" | https://highcourtchd.gov.in/spl/cpr/volumes/FRD_Volume2.pdf ("Proposed Preface to Revised Volume-II"). Part-B, rule 9 says Notification No. 781 of 1914 is still in force, and that applications "may ordinarily be dealt with by the empowered Civil Judges" (Civil Judges, Senior and Junior Division, in place of Subordinate Judges). | Logged only. The copy calls itself proposed, so we cannot tell it is in force. Our line ("usually go to a Subordinate Judge") is on docs/ADVOCATE_LIST.md (C3). Text and source unchanged. Needs a decision: see below. |
+| DoT instruction of 9 Aug 2012 on change of name (SIM steps) | Not found | https://dot.gov.in/access-services/subscriber-verification, https://dot.gov.in/node/19892, https://dot.gov.in/node/20165 (pages load only with a script, so no text could be read). https://www.dot.gov.in/static/uploads/2026/08/a33efb38510135ff0b94df7c3530b9af.pdf opens (Circular 3/User Identification/2026 of 17 Aug 2026) but is about re-verifying connections and does not cover a death. | We did not find a newer instruction. Nothing changed. |
+
+## Needs a decision (weak sources)
+
+- Punjab and Haryana: the High Court's "Proposed" revised Volume II says "Civil Judges" where our line says
+  "Subordinate Judge". If the revised volume is in force, the line should change. It is advocate item C3, so we
+  left it.
