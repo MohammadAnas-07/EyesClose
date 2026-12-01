@@ -22,11 +22,13 @@ const decode = (s) =>
 
 async function check(url) {
   try {
-    const res = await fetch(url, { redirect: 'follow', headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const res = await fetch(url, { redirect: 'follow', headers: { 'User-Agent': USER_AGENT, 'Accept-Language': 'en-IN,en;q=0.9' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
     const type = res.headers.get('content-type') ?? '';
     const body = type.includes('html') ? await res.text() : '';
     await res.body?.cancel().catch(() => {});
-    const title = type.includes('pdf') ? '(PDF file)' : decode(body.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '');
+    const raw = type.includes('pdf') ? '(PDF file)' : decode(body.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '');
+    // Docs are English only (rules.md), so a title in another script is not copied in.
+    const title = /^[\x20-\x7E–—‘’]*$/.test(raw) ? raw : '(title not in English)';
     const a = new URL(url);
     const b = new URL(res.url);
     const moved = a.host !== b.host ? 'different host' : a.pathname.replace(/\/$/, '') !== b.pathname.replace(/\/$/, '') ? 'different path' : 'no';
@@ -39,9 +41,14 @@ async function check(url) {
 
 // Titles from the last run, so a changed title is flagged.
 const previous = existsSync(out) ? readFileSync(out, 'utf8').replaceAll('\r\n', '\n') : '';
-const oldTitle = new Map(
-  [...previous.split(MARKER)[0].matchAll(/^\| (https:\S+) \| [^\n]*?\| ([^|\n]*) \| [^|\n]* \| [^|\n]* \|$/gm)].map((m) => [m[1], m[2].trim()]),
-);
+// Cells are split on pipes that are not escaped, because many titles contain an escaped pipe.
+const parseRows = (text) =>
+  text
+    .split(MARKER)[0]
+    .split('\n')
+    .filter((l) => l.startsWith('| https:'))
+    .map((l) => l.slice(2, -2).split(/ (?<!\\)\| /));
+const oldTitle = new Map(parseRows(previous).map((c) => [c[0], c[5].replaceAll('\\|', '|')]));
 
 const uses = sourceUses();
 const urls = [...new Set(uses.map((u) => u.url))].sort();
@@ -51,7 +58,7 @@ for (const [n, url] of urls.entries()) {
   if (n > 0) await sleep(PAUSE_MS);
   const r = await check(url);
   const was = oldTitle.get(url);
-  const titleChanged = was !== undefined && r.title !== '' && was !== '' && was !== cell(r.title) ? `yes (was: ${was})` : 'no';
+  const titleChanged = was !== undefined && r.title !== '' && was !== '' && was !== r.title ? `yes (was: ${was})` : 'no';
   const where = uses.filter((u) => u.url === url).map((u) => u.where).join('; ');
   rows.push(`| ${url} | ${cell(where)} | ${cell(r.status)} | ${cell(r.final)} | ${cell(r.moved)} | ${cell(r.title)} | ${cell(titleChanged)} | ${r.result} |`);
   console.log(`${n + 1}/${urls.length} ${r.result} ${r.status} ${url}`);
