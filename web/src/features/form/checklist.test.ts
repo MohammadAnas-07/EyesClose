@@ -126,6 +126,8 @@ describe('buildChecklist', () => {
     expect(airtel.official).toContain('2012 DoT rule');
     expect(airtel.suggestion).toContain('The DoT rule allows');
     expect(airtel.suggestion).toContain('Airtel\'s own charter');
+    expect(airtel.links?.[0]?.source).toMatch(/^https:\/\/assets\.airtel\.in\/.+Charter/);
+    expect(airtel.links?.[0]?.text).toContain('"under any circumstances"');
   });
 
   it('crypto yes: a later step and the crypto note', () => {

@@ -119,14 +119,14 @@ What we did: changed, added a sentence, left, could not confirm, logged for advo
 | H1 | SAMAJH NAHI | Changed | content/checklist/vehicle.json | Parivahan: the 30-day notice states the intention to use the vehicle. Some states ask for more papers, such as a legal heirs' declaration. |
 | H2 | SAMAJH NAHI | Left | none | Log only. |
 | H3 | SAMAJH NAHI | Left | none | Log only. |
-| H4 | GALAT | Changed | content/checklist/sim-airtel.json | The 2012 DoT rule and the Airtel charter (Sept 2023, https://assets.airtel.in/teams/simplycms/ADTECH/docs/Airtel_Telecom_Consumers_Charter_Sept_23.pdf) are both stated, so they do not read as a contradiction. Ask the store what it accepts. |
+| H4 | GALAT | Changed | content/checklist/sim-airtel.json | The 2012 DoT rule is the official point. The Airtel charter (Sept 2023) is now its own sourced link on the step, with the "under any circumstances" quote. The suggestion says the two differ: ask the store what it accepts. |
 | H5 | GALAT | Left (source did not support) | content/checklist/online-other.json | The Microsoft page says files are "deleted shortly after", that you can close the account if you know the login, and that a court order "does not guarantee" help. Step text unchanged. The packet note was incomplete and is fixed. The line about logging in as someone else was not added, because we did not read the other services' pages for it. |
 | H6 | SAMAJH NAHI | Added a sentence | content/checklist/online-other.json | Apple: "In the U.S., Israel, and other locales" for the court-order route. |
 | H7 | SAMAJH NAHI | Changed | content/checklist/upi-gpay.json | The Google page is for the Google account. Our suggestion says UPI money stays in the bank account. |
 | H8 | ADVOCATE | Logged for advocate | docs/ADVOCATE_LIST.md | Heirs' liability for loans and cards. |
 | H9 | SAMAJH NAHI | Changed | content/checklist/death-certificate-register.json | CRS FAQ 6: one copy free, more copies cost a fee. |
 | H10 | SAMAJH NAHI | Changed | scripts/review-packet.mjs | The packet now says what the site says: answers stay in the browser and are not sent or collected. The only stored data is a waitlist email with its consent time. |
-| H11 | SAMAJH NAHI | Changed (packet wording) | scripts/review-packet.mjs | 33 steps is right. 29 have a source and 4 do not. The table has 33 rows because "Other email and social accounts" has 5 rows, one per service. The old heading said "33 claims from 33 items", which read as 33 sourced steps plus 4. |
+| H11 | SAMAJH NAHI | Changed (packet wording) | scripts/review-packet.mjs | 33 steps is right. 29 have a source and 4 do not. When the memo was written the table had 33 rows, because "Other email and social accounts" has 5 rows, one per service. The old heading said "33 claims from 33 items", which read as 33 sourced steps plus 4. Now 34 rows, because the Airtel charter is its own row. The heading and intro say this. |
 
 ## What was checked for H10
 

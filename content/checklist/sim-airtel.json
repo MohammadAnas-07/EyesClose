@@ -1,16 +1,26 @@
 {
   "id": "sim-airtel",
-  "version": 5,
+  "version": 6,
   "title": "Airtel mobile number",
   "official": "A 2012 DoT rule for all mobile companies says a number cannot be passed to another person, except by a change of name between blood relatives or legal heirs. The relative fills a new customer form, goes through the checks for a new customer, and gets a new SIM. When the owner has died, the death certificate is enough in place of their consent. The address cannot be changed.",
-  "suggestion": "The DoT rule allows a change of name to a blood relative or legal heir. But Airtel's own charter says numbers cannot be transferred \"under any circumstances\". So ask at an Airtel store what it accepts, whether to close the number or keep it in the family, and which papers to bring.",
+  "suggestion": "The DoT rule allows a change of name to a blood relative or legal heir, but Airtel's own charter says no transfer. So ask at an Airtel store what it accepts, whether to close the number or keep it in the family, and which papers to bring.",
   "group": "first-7-days",
   "category": "sim",
   "contact": "An Airtel store",
   "source": "https://www.dot.gov.in/static/uploads/2026/02/7584a7bd36234512e26ece5d2c7b5017.pdf",
   "lastChecked": "2026-12-01",
-  "confirms": "DoT instruction, 9 Aug 2012, para 7: name change only between blood relatives or legal heirs; death certificate instead of NOC. Airtel charter (Sept 2023): no transfer \"under any circumstances\".",
+  "confirms": "DoT instruction, 9 Aug 2012, para 7: name change only between blood relatives or legal heirs, with a new customer form and SIM; death certificate instead of NOC; no address change.",
   "verifiedBy": null,
+  "links": [
+    {
+      "name": "Airtel charter",
+      "text": "Airtel's own charter says a customer cannot transfer a SIM or mobile number to any other person \"under any circumstances\".",
+      "source": "https://assets.airtel.in/teams/simplycms/ADTECH/docs/Airtel_Telecom_Consumers_Charter_Sept_23.pdf",
+      "confirms": "Airtel Telecom Consumers Charter (Sept 2023): the subscriber \"is not entitled to transfer/assign/lease the SIM card(s)/mobile phone numbers to any other person under any circumstances\".",
+      "lastChecked": "2026-12-01",
+      "verifiedBy": null
+    }
+  ],
   "when": [
     {
       "question": "mobile",
