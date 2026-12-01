@@ -119,7 +119,7 @@ What we did: changed, added a sentence, left, could not confirm, logged for advo
 | H1 | SAMAJH NAHI | Changed | content/checklist/vehicle.json | Parivahan: the 30-day notice states the intention to use the vehicle. Some states ask for more papers, such as a legal heirs' declaration. |
 | H2 | SAMAJH NAHI | Left | none | Log only. |
 | H3 | SAMAJH NAHI | Left | none | Log only. |
-| H4 | GALAT | Changed | content/checklist/sim-airtel.json | The 2012 DoT rule is the official point. The Airtel charter (Sept 2023) is now its own sourced link on the step, with the "under any circumstances" quote. The suggestion says the two differ: ask the store what it accepts. |
+| H4 | GALAT | Changed | content/checklist/sim-airtel.json | The 2012 DoT rule is the official point. The Airtel charter (2025 edition, the one airtel.in links to; same wording as 2020 and Sept 2023) is now its own sourced link on the step, with the "under any circumstances" quote. The suggestion says the two differ: ask the store what it accepts. |
 | H5 | GALAT | Left (source did not support) | content/checklist/online-other.json | The Microsoft page says files are "deleted shortly after", that you can close the account if you know the login, and that a court order "does not guarantee" help. Step text unchanged. The packet note was incomplete and is fixed. The line about logging in as someone else was not added, because we did not read the other services' pages for it. |
 | H6 | SAMAJH NAHI | Added a sentence | content/checklist/online-other.json | Apple: "In the U.S., Israel, and other locales" for the court-order route. |
 | H7 | SAMAJH NAHI | Changed | content/checklist/upi-gpay.json | The Google page is for the Google account. Our suggestion says UPI money stays in the bank account. |

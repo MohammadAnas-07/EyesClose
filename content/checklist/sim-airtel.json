@@ -1,6 +1,6 @@
 {
   "id": "sim-airtel",
-  "version": 6,
+  "version": 7,
   "title": "Airtel mobile number",
   "official": "A 2012 DoT rule for all mobile companies says a number cannot be passed to another person, except by a change of name between blood relatives or legal heirs. The relative fills a new customer form, goes through the checks for a new customer, and gets a new SIM. When the owner has died, the death certificate is enough in place of their consent. The address cannot be changed.",
   "suggestion": "The DoT rule allows a change of name to a blood relative or legal heir, but Airtel's own charter says no transfer. So ask at an Airtel store what it accepts, whether to close the number or keep it in the family, and which papers to bring.",
@@ -15,8 +15,8 @@
     {
       "name": "Airtel charter",
       "text": "Airtel's own charter says a customer cannot transfer a SIM or mobile number to any other person \"under any circumstances\".",
-      "source": "https://assets.airtel.in/teams/simplycms/ADTECH/docs/Airtel_Telecom_Consumers_Charter_Sept_23.pdf",
-      "confirms": "Airtel Telecom Consumers Charter (Sept 2023): the subscriber \"is not entitled to transfer/assign/lease the SIM card(s)/mobile phone numbers to any other person under any circumstances\".",
+      "source": "https://assets.airtel.in/static-assets/cms/Airtel_Telecom_Consumers_Charter_English_2025.pdf",
+      "confirms": "Airtel Telecom Consumers Charter (2025, linked from airtel.in/telecom-tariff/telecom-charter): the subscriber \"is not entitled to transfer/assign/lease the SIM card(s)/mobile phone numbers to any other person under any circumstances\".",
       "lastChecked": "2026-12-01",
       "verifiedBy": null
     }
