@@ -53,7 +53,7 @@ a lawyer. If there is a will, a nominee question or a family disagreement, a law
   - If police or a post-mortem are involved
   - Legal heir and succession certificates
 - A data page, [/data](https://eyesclose.vercel.app/data), that says what we collect and what we do not.
-- A waitlist on the home page, for an email when new letters and guides are added.
+- An optional waitlist on the home page, for news about new letters and guides. No emails have been sent yet.
 
 Each checklist step shows a short action and a few points, grouped under "From the official page" and "Our
 suggestion". The official text and the source link are inside "Details and source".
@@ -146,7 +146,7 @@ docs/     build, database and test notes, and the review files below
 ## Where the sources and reviews live
 
 - [docs/REVIEW_PACKET.md](docs/REVIEW_PACKET.md): every claim with its source, made from `content/`.
-- [docs/ADVOCATE_LIST.md](docs/ADVOCATE_LIST.md): questions from the student review for a practising advocate.
+- [docs/ADVOCATE_LIST.md](docs/ADVOCATE_LIST.md): questions for a practising advocate, from the student review and from our own checks.
 - [docs/SOURCE_HEALTH.md](docs/SOURCE_HEALTH.md): what each source link returned on the last check.
 - [docs/REVIEW_RESPONSE.md](docs/REVIEW_RESPONSE.md): each student review comment and what we did with it.
 - [docs/READABLE_MAP.md](docs/READABLE_MAP.md): each short checklist line next to the sentence it restates.
