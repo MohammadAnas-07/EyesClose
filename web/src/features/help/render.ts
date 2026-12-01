@@ -117,7 +117,7 @@ const chevron = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const paras = (text: string, cls = '') => paragraphs(text).map((t) => `<p${cls ? ` class="${cls}"` : ''}>${esc(t.trim())}</p>`).join('');
 
 /** A closed native section: the title is the summary. No script. */
-const section = (id: string, title: string, inner: string, open = false) => `<details${open ? ' open' : ''} class="group rounded-card border border-line-strong bg-surface">
+const section = (id: string, title: string, inner: string) => `<details class="group rounded-card border border-line-strong bg-surface">
         <summary class="flex min-h-13 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 hover:bg-tint [&::-webkit-details-marker]:hidden">
           <h2 id="${id}" class="text-xl">${title}</h2>
           ${chevron}
@@ -177,16 +177,15 @@ export function helpPageBody(page: HelpPage): string {
         </div>
       </div>
 
-      ${inShort(page)}
-
       <p class="text-lg">${esc(page.opening)}</p>
+
+      ${inShort(page)}
 
       <div class="flex flex-col gap-3">
         ${section(
           'official',
           'What the official sources say',
           `<ul class="flex flex-col gap-3">${claims}</ul>${page.note ? `<p class="text-sm text-ink-soft">${esc(page.note)}</p>` : ''}`,
-          page.openOfficial,
         )}
         ${section(
           'next',

@@ -1,6 +1,6 @@
 {
   "slug": "no-death-certificate",
-  "version": 5,
+  "version": 6,
   "order": 1,
   "title": "If the death certificate is not ready",
   "description": "The death is not registered yet, or it was registered late.",
@@ -91,7 +91,6 @@
       "verifiedBy": null
     }
   ],
-  "openOfficial": true,
   "suggestions": [
     "Ask the registrar which of these applies to you, what papers they need, and what the fee is.",
     "You can start the steps on your checklist that do not need the certificate.",

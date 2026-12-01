@@ -256,7 +256,7 @@ describe('readable help pages', () => {
       const doc = dom(helpPageBody(page));
       const sections = [...doc.querySelectorAll('main details')];
       expect(sections.map((d) => d.querySelector(':scope > summary h2')?.textContent)).toEqual(['What the official sources say', 'What families often do next']);
-      expect(sections.map((d) => d.hasAttribute('open'))).toEqual([page.openOfficial === true, false]);
+      for (const d of sections) expect(d.hasAttribute('open')).toBe(false);
       expect(outside(doc.getElementById('lawyer'))).toBe(true);
     }
   });
@@ -277,14 +277,19 @@ describe('things that must stay in view', () => {
   const dom = (html: string) => new DOMParser().parseFromString(html, 'text/html');
   const inView = (el: Element | null | undefined) => el != null && el.closest('details:not([open])') === null;
 
-  it('points to the late registration rules from "In short" on the death certificate page, outside closed sections', () => {
+  it('points to the late registration rules from "In short" on the death certificate page, right above their section', () => {
     const page = helpPages.find((p) => p.slug === 'no-death-certificate')!;
     const doc = dom(helpPageBody(page));
     const pointer = [...doc.querySelectorAll('#in-short li')].find((li) => li.textContent === 'After 21 days, late registration rules apply. See below.');
     expect(inView(pointer)).toBe(true);
-    // The section with the late rules is open on this page, so they are in view too.
+    // "See below": the closed section that holds the late rules comes right after the box, its title in view.
+    const next = doc.getElementById('in-short')!.nextElementSibling!;
+    const summary = next.querySelector('details > summary h2');
+    expect(summary?.textContent).toBe('What the official sources say');
+    // A summary shows even when its own details is closed; nothing around it is closed.
+    expect(inView(summary!.closest("details")!.parentElement)).toBe(true);
     const late = [...doc.querySelectorAll('main p')].find((p) => p.textContent?.includes('after 21 days but within 30 days'));
-    expect(inView(late)).toBe(true);
+    expect(late?.closest('details')).toBe(next.querySelector('details'));
   });
 
   it('keeps the waitlist consent line, what we keep and the leave link in view with the details closed', () => {
