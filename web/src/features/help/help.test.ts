@@ -198,3 +198,78 @@ describe('"If your situation is harder" order', () => {
     expect(order({ jointAccount: 'yes' }).slice(-2)).toEqual(['death-abroad', 'police-case']);
   });
 });
+
+describe('readable help pages', () => {
+  const dom = (html: string) => new DOMParser().parseFromString(html, 'text/html');
+  const words = (t: string) => t.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
+  const sentences = (t: string) => [...new Intl.Segmenter('en', { granularity: 'sentence' }).segment(t.trim())].length;
+  const outside = (el: Element | null) => el !== null && el.closest('details') === null;
+
+  it('keeps "Not yet checked", every source link and "In short" visible with the sections closed', () => {
+    for (const page of helpPages) {
+      const doc = dom(helpPageBody(page));
+      const label = [...doc.querySelectorAll('span')].find((s) => s.textContent === 'Not yet checked by a professional') ?? null;
+      expect(outside(label), page.slug).toBe(true);
+      for (const c of page.official) {
+        const links = [...doc.querySelectorAll(`a[href="${c.source}"]`)];
+        expect(links.some(outside), `${page.slug} ${c.source}`).toBe(true);
+      }
+      const box = doc.getElementById('in-short');
+      expect(outside(box)).toBe(true);
+      const items = box!.querySelectorAll('li');
+      expect(items.length).toBeGreaterThanOrEqual(2);
+      expect(items.length).toBeLessThanOrEqual(3);
+    }
+  });
+
+  it('shows "In short" official points first, then our suggestion, each with its label', () => {
+    for (const page of helpPages) {
+      const groups = [...dom(helpPageBody(page)).querySelectorAll<HTMLElement>('#in-short [data-from]')];
+      const kinds = groups.map((g) => g.dataset.from);
+      expect(kinds, page.slug).toEqual(['official', 'suggestion'].filter((k) => page.inShort.some((i) => i.from === k)));
+      for (const g of groups) {
+        expect(g.querySelector('p')!.textContent).toBe(g.dataset.from === 'official' ? 'From the official page' : 'Our suggestion');
+        expect([...g.querySelectorAll('li')].map((li) => li.textContent)).toEqual(page.inShort.filter((i) => i.from === g.dataset.from).map((i) => i.text));
+        if (g.dataset.from === 'suggestion') expect(g.className).toContain('border-l-2');
+      }
+    }
+  });
+
+  it('READABLE_MAP_PAGES quotes each "In short" point next to a sentence still word for word on that page', () => {
+    const map = readFileSync(repo('docs/READABLE_MAP_PAGES.md'), 'utf8');
+    for (const page of helpPages) {
+      const section = map.split(`## ${page.slug}\n`)[1]?.split('\n## ')[0];
+      expect(section, page.slug).toBeDefined();
+      const rows = section!.split('\n').filter((l) => l.startsWith('| ') && !l.startsWith('| In short') && !l.startsWith('| ---'));
+      expect(rows.map((r) => r.slice(2).split(' | ')[0])).toEqual(page.inShort.map((i) => i.text));
+      for (const [n, row] of rows.entries()) {
+        const [, field, shownAs, quote] = row.slice(2, -2).split(' | ');
+        expect(shownAs, row).toBe(page.inShort[n]!.from);
+        const pool = field === 'official' ? page.official.map((c) => c.text) : page.suggestions;
+        expect(pool.some((t) => t.includes(quote!)), row).toBe(true);
+        if (shownAs === 'official') expect(field, row).toBe('official');
+      }
+    }
+  });
+
+  it('makes the long sections native details, closed, titled by their heading; the lawyer note stays open', () => {
+    for (const page of helpPages) {
+      const doc = dom(helpPageBody(page));
+      const sections = [...doc.querySelectorAll('main details')];
+      expect(sections.map((d) => d.querySelector(':scope > summary h2')?.textContent)).toEqual(['What the official sources say', 'What families often do next']);
+      for (const d of sections) expect(d.hasAttribute('open')).toBe(false);
+      expect(outside(doc.getElementById('lawyer'))).toBe(true);
+    }
+  });
+
+  it('has no paragraph over 45 words on the help pages, /help and the home page, except a single long sentence', () => {
+    const pages = [...helpPages.map(helpPageBody), helpIndexBody(helpPages), readFileSync(repo('web/index.html'), 'utf8')];
+    const long: string[] = [];
+    for (const html of pages)
+      for (const el of dom(html).querySelectorAll('main p, main li:not(:has(p, li))')) {
+        const t = (el.textContent ?? '').replace(/\s+/g, ' ');
+        if (words(t) > 45 && sentences(t) > 1) long.push(t);
+      }
+    expect(long).toEqual([]);
+  });
+});
