@@ -1,0 +1,135 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { render, screen, within } from '@testing-library/react';
+import type { Answers } from '../answers';
+import { buildChecklist, checklistItemSchema, hasSource, wordCount, type ChecklistItem } from '../checklist';
+import { checklistItems } from '../content';
+import { paragraphs } from '../paragraphs';
+import { ResultScreen } from './ResultScreen';
+
+const repo = (p: string) => resolve(process.cwd(), '..', p);
+
+// Every value any step listens for, so every step but the "not sure" catch-alls appears at once.
+const everything = { name: '' } as Record<string, unknown>;
+for (const item of checklistItems)
+  for (const { question, anyOf } of item.when) everything[question] = [...new Set([...((everything[question] as string[]) ?? []), ...anyOf])];
+const answers = everything as unknown as Answers;
+const shown = buildChecklist(answers, checklistItems).flatMap((g) => g.items);
+
+const renderResult = (checked: string[] = []) =>
+  render(<ResultScreen answers={answers} items={checklistItems} checked={checked} dispatch={vi.fn()} />);
+const stepOf = (item: ChecklistItem) => document.getElementById(`item-${item.id}`)!.closest('li')!;
+
+describe('action line and points', () => {
+  it('every step has one action line and 2 to 3 short points', () => {
+    for (const i of checklistItems) {
+      expect(wordCount(i.action), i.id).toBeLessThanOrEqual(12);
+      expect(i.action.length, i.id).toBeLessThanOrEqual(80);
+      expect(i.points.length, i.id).toBeGreaterThanOrEqual(2);
+      expect(i.points.length, i.id).toBeLessThanOrEqual(3);
+      for (const p of i.points) expect(wordCount(p), `${i.id}: ${p}`).toBeLessThanOrEqual(12);
+    }
+  });
+
+  it('rejects an action over 12 words or 80 characters, and too few, too many or too long points', () => {
+    const good = checklistItems.find((i) => i.id === 'bank-sbi')!;
+    expect(checklistItemSchema.safeParse(good).success).toBe(true);
+    const thirteen = 'one two three four five six seven eight nine ten eleven twelve thirteen';
+    for (const bad of [
+      { action: thirteen },
+      { action: 'x'.repeat(81) },
+      { points: ['Only one.'] },
+      { points: ['One.', 'Two.', 'Three.', 'Four.'] },
+      { points: ['One.', thirteen] },
+    ])
+      expect(checklistItemSchema.safeParse({ ...good, ...bad }).success, JSON.stringify(bad)).toBe(false);
+  });
+
+  it('READABLE_MAP quotes each line next to a sentence still word for word in that step', () => {
+    const map = readFileSync(repo('docs/READABLE_MAP.md'), 'utf8');
+    for (const i of checklistItems) {
+      const section = map.split(`## ${i.id}\n`)[1]?.split('\n## ')[0];
+      expect(section, i.id).toBeDefined();
+      const rows = section!.split('\n').filter((l) => /^\| (Action|Point): /.test(l));
+      expect(rows.map((r) => r.split(' | ')[0]!.replace(/^\| (Action|Point): /, ''))).toEqual([i.action, ...i.points]);
+      for (const row of rows) {
+        const [, field, quote] = row.slice(0, -2).split(' | ');
+        const text = field === 'links' ? i.links!.map((l) => l.name).join(', ') : (i[field as keyof ChecklistItem] as string);
+        expect(text, `${i.id} ${field}`).toContain(quote);
+      }
+    }
+  });
+});
+
+describe('long text', () => {
+  it('splits into paragraphs of 40 words or less, at sentence ends, without changing a word', () => {
+    const texts = checklistItems.flatMap((i) => [i.official, i.suggestion, ...(i.links ?? []).map((l) => l.text)]).filter((t) => t !== null);
+    for (const t of texts) {
+      const parts = paragraphs(t);
+      expect(parts.join('')).toBe(t);
+      for (const p of parts) expect(wordCount(p), p).toBeLessThanOrEqual(40);
+    }
+    // "Rs. 15 lakh" and "U.S., Israel" stay inside their sentence.
+    expect(paragraphs('A b c. The papers differ above Rs. 15 lakh. D e.', 6)).toEqual(['A b c. ', 'The papers differ above Rs. 15 lakh. ', 'D e.']);
+  });
+
+  it('has no paragraph over 45 words on the result screen', () => {
+    renderResult();
+    for (const el of document.querySelectorAll('p, li:not(:has(p, li, input))')) expect(wordCount(el.textContent ?? ''), el.textContent!).toBeLessThanOrEqual(45);
+  });
+});
+
+describe('step layout', () => {
+  it('shows the action, points, labels and badges outside a closed native details', () => {
+    renderResult();
+    for (const i of shown) {
+      const step = stepOf(i);
+      const outside = (text: string) => {
+        const el = within(step).getByText(text);
+        expect(el.closest('details'), `${i.id}: ${text}`).toBeNull();
+      };
+      outside(i.action);
+      const points = step.querySelector(`#item-${i.id}-points`)!;
+      expect(points.closest('details')).toBeNull();
+      expect([...points.querySelectorAll('li')].map((li) => li.textContent)).toEqual(i.points);
+      outside('Not yet checked by a professional');
+      if (!hasSource(i)) outside('Source needed');
+      if (i.partialCoverage) outside('Partly covered');
+
+      const details = step.querySelector('details')!;
+      expect(details).toBeInstanceOf(HTMLDetailsElement);
+      expect(details.open).toBe(false);
+      expect(details.querySelector(':scope > summary')).toHaveTextContent('Details and source');
+      // The source link, and the split between official text and our suggestion, are inside.
+      const hrefs = within(details).queryAllByRole('link').map((a) => a.getAttribute('href'));
+      for (const url of [i.source, ...(i.links ?? []).map((l) => l.source)]) if (url) expect(hrefs).toContain(url);
+      if (i.official) expect(within(details).getByText('From the official page')).toBeInTheDocument();
+      if (i.suggestion) expect(within(details).getByText('Our suggestion')).toBeInTheDocument();
+    }
+  });
+});
+
+describe('top of the checklist', () => {
+  it('"Do these first" holds at most 3 steps, from the first time group', () => {
+    renderResult();
+    const first = within(screen.getByRole('region', { name: 'Do these first' })).getAllByRole('checkbox');
+    expect(first.length).toBeGreaterThan(0);
+    expect(first.length).toBeLessThanOrEqual(3);
+    const group = buildChecklist(answers, checklistItems)[0]!;
+    expect(first.map((b) => b.id)).toEqual(group.items.slice(0, 3).map((i) => `item-${i.id}`));
+  });
+
+  it('progress counts ticked boxes among the steps shown, and the total is the steps shown', () => {
+    // A step ticked before the answers changed (here HDFC, after the banks answer became SBI only) does not count.
+    const onlySbi = { ...answers, banks: ['sbi'] } as Answers;
+    const visible = buildChecklist(onlySbi, checklistItems).flatMap((g) => g.items);
+    const ticked = visible.slice(0, 4).map((i) => i.id);
+    render(<ResultScreen answers={onlySbi} items={checklistItems} checked={[...ticked, 'bank-hdfc']} dispatch={vi.fn()} />);
+    const boxes = screen.getAllByRole('checkbox');
+    expect(boxes).toHaveLength(visible.length);
+    const done = boxes.filter((b) => (b as HTMLInputElement).checked).length;
+    expect(done).toBe(4);
+    expect(screen.getByText(`${done} of ${visible.length} done`)).toBeInTheDocument();
+    expect(screen.getByText('Your ticks are lost if you refresh this page.')).toBeInTheDocument();
+  });
+});
