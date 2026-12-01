@@ -32,7 +32,7 @@ export function ResultScreen({ answers, items, checked, dispatch }: Props) {
     });
   const openLetter = (itemId: string, choice: LetterChoice) =>
     dispatch({ type: 'open-letter', itemId, today: todayIso(), institution: choice.institution, subject: choice.subject });
-  // "Do these first": the first three steps of the first time group. The rest of that group follows under its title.
+  // The suggested start: the first three steps of the first time group. The rest of that group follows under its title.
   const doFirst = groups[0]?.items.slice(0, 3) ?? [];
   const later = groups.map((g, n) => (n === 0 ? { ...g, items: g.items.slice(3) } : g)).filter((g) => g.items.length > 0);
   const renderItem = (item: ChecklistItem) => {
@@ -73,13 +73,14 @@ export function ResultScreen({ answers, items, checked, dispatch }: Props) {
             </p>
             <p className="text-sm text-ink-soft">Your ticks are lost if you refresh this page.</p>
           </div>
-          {/* The first steps of the first time group in the content; no separate ranking. */}
+          {/* The first steps of the first time group. The order inside a group is CATEGORY_ORDER (code), which has no
+              source, so the heading says it is not a fixed order. Open question R1 in docs/ADVOCATE_LIST.md. */}
           <section aria-labelledby="first-heading" className="flex flex-col gap-3">
             <div className="flex flex-col gap-1">
               <h2 id="first-heading" className="text-xl">
-                Do these first
+                A suggested start, not a fixed order
               </h2>
-              <p className="text-sm text-ink-soft">From “{groups[0]!.title}”</p>
+              <p className="text-sm text-ink-soft">The first steps from “{groups[0]!.title}”</p>
             </div>
             <ol className="flex flex-col gap-3">{doFirst.map(renderItem)}</ol>
           </section>

@@ -110,9 +110,9 @@ describe('step layout', () => {
 });
 
 describe('top of the checklist', () => {
-  it('"Do these first" holds at most 3 steps, from the first time group', () => {
+  it('the suggested start holds at most 3 steps, from the first time group', () => {
     renderResult();
-    const first = within(screen.getByRole('region', { name: 'Do these first' })).getAllByRole('checkbox');
+    const first = within(screen.getByRole('region', { name: 'A suggested start, not a fixed order' })).getAllByRole('checkbox');
     expect(first.length).toBeGreaterThan(0);
     expect(first.length).toBeLessThanOrEqual(3);
     const group = buildChecklist(answers, checklistItems)[0]!;
