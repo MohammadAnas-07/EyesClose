@@ -12,7 +12,7 @@ The database never sees any of it, because the browser never sends it.
 
 | Table | Fields | Why | Personal data? |
 | --- | --- | --- | --- |
-| `waitlist` (built) | `email` (lowercased, unique, at most 254 characters), `consent_at`, `created_at` | Know how many people want updates, and email them when new letters and guides are added or checked. | Yes (email). Consent first, nothing else stored, deletable. |
+| `waitlist` (built) | `email` (lowercased, unique, at most 254 characters), `consent_at`, `created_at` | Know how many people joined. We may email them once when new letters or guides are added. No email has been sent, and no email sender is set up. | Yes (email). Consent first, nothing else stored, deletable. |
 | `feedback` (planned) | message, consent given at, created at | Learn what to fix. | Possibly, if someone types it. Tell users not to. Deletable. |
 | `event_counts` (planned) | event name, day, count | Counts like `letter_generated`. | No. No user id, IP or cookie. |
 

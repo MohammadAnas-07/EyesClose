@@ -19,7 +19,7 @@
   var TEXT = {
     empty: 'Please type your email address.',
     email: 'Please check the email address. It should look like name@example.com.',
-    consent: 'Please tick the box, so we know you agree to the emails.',
+    consent: 'Please tick the box to agree.',
     sending: 'Adding you…',
     busy: 'There have been many tries from this connection. Please wait a few minutes and try again.',
     offline: 'You seem to be offline. Your email address is still in the box. Please try again when you are connected.',
