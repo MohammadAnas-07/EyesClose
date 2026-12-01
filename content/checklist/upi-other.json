@@ -1,11 +1,18 @@
 {
   "id": "upi-other",
-  "version": 4,
+  "version": 5,
   "title": "Other UPI or wallet apps",
   "action": "Contact each app's support team",
+  "actionFrom": "suggestion",
   "points": [
-    "Tell them about the death.",
-    "Ask which papers they need."
+    {
+      "text": "Tell them about the death.",
+      "from": "suggestion"
+    },
+    {
+      "text": "Ask which papers they need.",
+      "from": "suggestion"
+    }
   ],
   "official": null,
   "suggestion": "Contact each app's support team, tell them about the death, and ask which papers they need.",

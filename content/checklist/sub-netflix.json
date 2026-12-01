@@ -1,12 +1,22 @@
 {
   "id": "sub-netflix",
-  "version": 4,
+  "version": 5,
   "title": "Netflix, if they had it",
   "action": "Cancel the Netflix membership",
+  "actionFrom": "official",
   "points": [
-    "With access, use the Cancel Membership link on the Account page.",
-    "Without access, contact Netflix with the account email or phone.",
-    "Give the full payment details too."
+    {
+      "text": "With access, use the Cancel Membership link on the Account page.",
+      "from": "official"
+    },
+    {
+      "text": "Without access, contact Netflix with the account email or phone.",
+      "from": "official"
+    },
+    {
+      "text": "Give the full payment details too.",
+      "from": "official"
+    }
   ],
   "official": "If you have access to the account, use the Cancel Membership link on the Account page. If not, contact Netflix with the account email or phone number and the full payment details.",
   "suggestion": null,

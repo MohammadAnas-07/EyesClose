@@ -1,11 +1,18 @@
 {
   "id": "loans-cards",
-  "version": 4,
+  "version": 5,
   "title": "Loans and credit cards",
   "action": "Tell each card company and lender about the death",
+  "actionFrom": "suggestion",
   "points": [
-    "Ask how they handle the dues.",
-    "Card companies must state how they recover dues after a death."
+    {
+      "text": "Ask how they handle the dues.",
+      "from": "suggestion"
+    },
+    {
+      "text": "Card companies must state how they recover dues after a death.",
+      "from": "official"
+    }
   ],
   "official": "Card companies must state in their Most Important Terms how they recover dues after a cardholder dies.",
   "suggestion": "Tell each card company and lender about the death and ask how they handle the dues. We have not found an official page for loans yet.",

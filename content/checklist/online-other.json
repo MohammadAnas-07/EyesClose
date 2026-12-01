@@ -1,11 +1,18 @@
 {
   "id": "online-other",
-  "version": 5,
+  "version": 6,
   "title": "Other email and social accounts",
   "action": "Look in each service's help pages for what to do",
+  "actionFrom": "suggestion",
   "points": [
-    "Each service has its own steps.",
-    "Details cover Microsoft, Apple, Instagram, X and LinkedIn."
+    {
+      "text": "Each service has its own steps.",
+      "from": "suggestion"
+    },
+    {
+      "text": "Details cover Microsoft, Apple, Instagram, X and LinkedIn.",
+      "from": "official"
+    }
   ],
   "official": null,
   "suggestion": "Each service has its own steps. Look in its help pages for what to do after a death.",

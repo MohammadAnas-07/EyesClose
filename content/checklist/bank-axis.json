@@ -1,11 +1,18 @@
 {
   "id": "bank-axis",
-  "version": 4,
+  "version": 5,
   "title": "Axis Bank accounts",
   "action": "Make a death claim with Axis Bank",
+  "actionFrom": "official",
   "points": [
-    "Go to their Axis Bank branch.",
-    "The papers depend on the nominee, joint holder and amount."
+    {
+      "text": "Go to their Axis Bank branch.",
+      "from": "suggestion"
+    },
+    {
+      "text": "The papers depend on the nominee, joint holder and amount.",
+      "from": "official"
+    }
   ],
   "official": "Axis Bank asks for its death claim form, the death certificate and the nominee's or survivor's ID document. The papers are different when there is no nominee or joint holder, and above Rs. 15 lakh.",
   "suggestion": null,

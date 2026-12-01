@@ -1,12 +1,22 @@
 {
   "id": "family-pension",
-  "version": 4,
+  "version": 5,
   "title": "Central government pension",
   "action": "Apply for family pension in Form 14",
+  "actionFrom": "official",
   "points": [
-    "Add a copy of the death certificate.",
-    "If the pension order has the amount, apply to the paying bank.",
-    "Otherwise, apply to the Head of Office."
+    {
+      "text": "Add a copy of the death certificate.",
+      "from": "official"
+    },
+    {
+      "text": "If the pension order has the amount, apply to the paying bank.",
+      "from": "official"
+    },
+    {
+      "text": "Otherwise, apply to the Head of Office.",
+      "from": "official"
+    }
   ],
   "official": "The family applies for family pension in Form 14 with a copy of the death certificate: to the bank that pays the pension if the amount is in the pension order, otherwise to the Head of Office.",
   "suggestion": "State pensions may differ, so contact the pension office.",

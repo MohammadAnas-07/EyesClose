@@ -1,12 +1,22 @@
 {
   "id": "bank-bob",
-  "version": 4,
+  "version": 5,
   "title": "Bank of Baroda accounts",
   "action": "Make a claim with Bank of Baroda",
+  "actionFrom": "official",
   "points": [
-    "Go to their Bank of Baroda branch.",
-    "The papers needed depend on whether there is a nominee.",
-    "With a nominee, the nominee signs the claim form (Annex I-A)."
+    {
+      "text": "Go to their Bank of Baroda branch.",
+      "from": "suggestion"
+    },
+    {
+      "text": "The papers needed depend on whether there is a nominee.",
+      "from": "official"
+    },
+    {
+      "text": "With a nominee, the nominee signs the claim form (Annex I-A).",
+      "from": "official"
+    }
   ],
   "official": "The papers needed depend on whether there is a nominee. With a nominee, the nominee signs the claim form (Annex I-A).",
   "suggestion": null,

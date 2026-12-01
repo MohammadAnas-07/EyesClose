@@ -1,11 +1,18 @@
 {
   "id": "sub-other",
-  "version": 4,
+  "version": 5,
   "title": "Other subscriptions",
   "action": "Cancel their regular payments",
+  "actionFrom": "suggestion",
   "points": [
-    "Look at bank and card statements for regular payments.",
-    "Then cancel each one with the company."
+    {
+      "text": "Look at bank and card statements for regular payments.",
+      "from": "suggestion"
+    },
+    {
+      "text": "Then cancel each one with the company.",
+      "from": "suggestion"
+    }
   ],
   "official": null,
   "suggestion": "Look at bank and card statements for regular payments. Then cancel each one with the company.",

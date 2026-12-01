@@ -258,7 +258,7 @@ function Item({
           </h3>
           <ul id={`${id}-points`} className="flex list-disc flex-col gap-1 pl-5 marker:text-ink-soft">
             {item.points.map((point) => (
-              <li key={point}>{point}</li>
+              <li key={point.text}>{point.text}</li>
             ))}
           </ul>
           {/* Always visible, also while the details are closed. */}

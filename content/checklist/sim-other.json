@@ -1,11 +1,18 @@
 {
   "id": "sim-other",
-  "version": 4,
+  "version": 5,
   "title": "Their other mobile number",
   "action": "Check which company the number is with",
+  "actionFrom": "suggestion",
   "points": [
-    "Then ask at its store how to close the number.",
-    "Or ask how to keep it in the family."
+    {
+      "text": "Then ask at its store how to close the number.",
+      "from": "suggestion"
+    },
+    {
+      "text": "Or ask how to keep it in the family.",
+      "from": "suggestion"
+    }
   ],
   "official": "A DoT rule for all mobile companies says a number cannot be passed to another person, except by a change of name between blood relatives or legal heirs. The relative fills a new customer form, goes through the checks for a new customer, and gets a new SIM. When the owner has died, the death certificate is enough in place of their consent. The address cannot be changed.",
   "suggestion": "Check which company the number is with. Then ask at its store how to close the number or keep it in the family.",

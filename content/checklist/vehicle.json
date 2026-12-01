@@ -1,12 +1,22 @@
 {
   "id": "vehicle",
-  "version": 5,
+  "version": 6,
   "title": "Vehicle and its insurance",
   "action": "Tell the RTO within 30 days to keep using the vehicle",
+  "actionFrom": "official",
   "points": [
-    "Within three months, use Form 31 to move it into your name.",
-    "Some states ask for more papers.",
-    "Also tell the vehicle insurer."
+    {
+      "text": "Within three months, use Form 31 to move it into your name.",
+      "from": "official"
+    },
+    {
+      "text": "Some states ask for more papers.",
+      "from": "official"
+    },
+    {
+      "text": "Also tell the vehicle insurer.",
+      "from": "suggestion"
+    }
   ],
   "official": "To keep using the vehicle, tell the RTO within 30 days about the death and that you plan to use it. Then apply with Form 31 within three months to move it into your name. Some states ask for more papers, such as a declaration by all the legal heirs.",
   "suggestion": "Also tell the vehicle insurer.",

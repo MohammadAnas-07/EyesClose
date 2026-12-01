@@ -27,7 +27,7 @@ describe('action line and points', () => {
       expect(i.action.length, i.id).toBeLessThanOrEqual(80);
       expect(i.points.length, i.id).toBeGreaterThanOrEqual(2);
       expect(i.points.length, i.id).toBeLessThanOrEqual(3);
-      for (const p of i.points) expect(wordCount(p), `${i.id}: ${p}`).toBeLessThanOrEqual(12);
+      for (const { text: p } of i.points) expect(wordCount(p), `${i.id}: ${p}`).toBeLessThanOrEqual(12);
     }
   });
 
@@ -38,9 +38,9 @@ describe('action line and points', () => {
     for (const bad of [
       { action: thirteen },
       { action: 'x'.repeat(81) },
-      { points: ['Only one.'] },
-      { points: ['One.', 'Two.', 'Three.', 'Four.'] },
-      { points: ['One.', thirteen] },
+      { points: [{ text: 'Only one.', from: 'official' }] },
+      { points: ['One.', 'Two.', 'Three.', 'Four.'].map((text) => ({ text, from: 'official' })) },
+      { points: ['One.', thirteen].map((text) => ({ text, from: 'official' })) },
     ])
       expect(checklistItemSchema.safeParse({ ...good, ...bad }).success, JSON.stringify(bad)).toBe(false);
   });
@@ -51,9 +51,9 @@ describe('action line and points', () => {
       const section = map.split(`## ${i.id}\n`)[1]?.split('\n## ')[0];
       expect(section, i.id).toBeDefined();
       const rows = section!.split('\n').filter((l) => /^\| (Action|Point): /.test(l));
-      expect(rows.map((r) => r.split(' | ')[0]!.replace(/^\| (Action|Point): /, ''))).toEqual([i.action, ...i.points]);
+      expect(rows.map((r) => r.split(' | ')[0]!.replace(/^\| (Action|Point): /, ''))).toEqual([i.action, ...i.points.map((p) => p.text)]);
       for (const row of rows) {
-        const [, field, quote] = row.slice(0, -2).split(' | ');
+        const [, field, , quote] = row.slice(0, -2).split(' | ');
         const text = field === 'links' ? i.links!.map((l) => l.name).join(', ') : (i[field as keyof ChecklistItem] as string);
         expect(text, `${i.id} ${field}`).toContain(quote);
       }
@@ -91,7 +91,7 @@ describe('step layout', () => {
       outside(i.action);
       const points = step.querySelector(`#item-${i.id}-points`)!;
       expect(points.closest('details')).toBeNull();
-      expect([...points.querySelectorAll('li')].map((li) => li.textContent)).toEqual(i.points);
+      expect([...points.querySelectorAll('li')].map((li) => li.textContent)).toEqual(i.points.map((p) => p.text));
       outside('Not yet checked by a professional');
       if (!hasSource(i)) outside('Source needed');
       if (i.partialCoverage) outside('Partly covered');
