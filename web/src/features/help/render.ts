@@ -153,8 +153,14 @@ export function helpPageBody(page: HelpPage): string {
     )
     .join('');
   // Every source of the page stays visible while the sections are closed.
-  const sources = [...new Set(page.official.map((c) => c.source))]
-    .map((url) => `<li><a href="${esc(url)}" rel="noopener noreferrer" class="inline-flex min-h-11 items-center rounded-control font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink">${esc(host(url))}</a></li>`)
+  // Two pages on the same site get "page 1", "page 2", so no two links share a name.
+  const urls = [...new Set(page.official.map((c) => c.source))];
+  const sources = urls
+    .map((url) => {
+      const same = urls.filter((u) => host(u) === host(url));
+      const name = same.length > 1 ? `${host(url)}, page ${same.indexOf(url) + 1}` : host(url);
+      return `<li><a href="${esc(url)}" rel="noopener noreferrer" class="inline-flex min-h-11 items-center rounded-control font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink">${esc(name)}</a></li>`;
+    })
     .join('');
   const verified = page.official.every((c) => c.verifiedBy !== null);
   return `${siteHeader}
