@@ -128,7 +128,7 @@ describe('the built site', () => {
 
   it('promises no email on any page, form text or the README, only says what is true now', async () => {
     const promise = /we will email|we'll email|when a professional has checked/i;
-    for (const path of [...PAGES, ...LEAVE_RESULTS]) {
+    for (const path of [...PAGES, ...LEAVE_RESULTS, '/waitlist.js']) {
       const body = (await get(path)).body.replace(/\s+/g, ' ');
       expect(body, path).not.toMatch(promise);
     }

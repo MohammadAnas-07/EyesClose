@@ -79,7 +79,7 @@ describe('the waitlist form', () => {
     fill('', false);
     submit();
     expect(screen.getByText('Please type your email address.')).toBeInTheDocument();
-    expect(screen.getByText('Please tick the box, so we know you agree to the emails.')).toBeInTheDocument();
+    expect(screen.getByText('Please tick the box to agree.')).toBeInTheDocument();
     expect(screen.getByLabelText('Your email address').getAttribute('aria-invalid')).toBe('true');
     fill('not-an-email');
     submit();
