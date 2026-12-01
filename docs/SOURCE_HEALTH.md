@@ -101,3 +101,15 @@ Nothing from the flagged links. Every page we could open still says what our tex
 - Punjab and Haryana: the High Court's "Proposed" revised Volume II says "Civil Judges" where our line says
   "Subordinate Judge". If the revised volume is in force, the line should change. It is advocate item C3, so we
   left it.
+
+## The four "source needed" steps, searched again
+
+We looked for a page from the service itself (help centre, policy or terms) about a user who has died. No step
+moved, so the counts stay at 33 steps: 27 with a full source, 2 partly covered, 4 source needed.
+
+| Step | What we tried | Result |
+| --- | --- | --- |
+| upi-phonepe | PhonePe wallet, UPI and general terms (https://www.phonepe.com/terms-conditions/wallet, /upi, /general): these are India pages and opened, but have no words about death, a deceased user, a legal heir or a nominee. PhonePe's help article on gold after the buyer's death (cms.phonepe.com/en/myhelp/.../what-happens-gold-bought-case-buyers-death) now sends you to https://help.phonepe.com/, which loads only with a script, so we could not read it. It would cover only gold, not the PhonePe account. We did not find a U.S. page this time. | We did not find a page that covers the step. Left as "source needed". |
+| upi-other | NPCI UPI FAQ (https://www.npci.org.in/what-we-do/upi/faqs) refused an automated request (HTTP 403). A search of NPCI pages found nothing about a death. This step covers many apps, and adding one app's page would add a service. | We did not find one. Left as "source needed". |
+| sub-other | A search for one official page on cancelling a person's subscriptions after a death found nothing. This step covers many companies. | We did not find one. Left as "source needed". |
+| crypto-online | A search of FIU-IND, SEBI and RBI found no official page on a crypto holder who has died. Results were articles and blogs, which we do not use. | We did not find one. Left as "source needed". |
