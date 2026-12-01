@@ -272,3 +272,28 @@ describe('readable help pages', () => {
     expect(long).toEqual([]);
   });
 });
+
+describe('things that must stay in view', () => {
+  const dom = (html: string) => new DOMParser().parseFromString(html, 'text/html');
+  const inView = (el: Element | null | undefined) => el != null && el.closest('details:not([open])') === null;
+
+  it('points to the late registration rules from "In short" on the death certificate page, outside closed sections', () => {
+    const page = helpPages.find((p) => p.slug === 'no-death-certificate')!;
+    const doc = dom(helpPageBody(page));
+    const pointer = [...doc.querySelectorAll('#in-short li')].find((li) => li.textContent === 'After 21 days, late registration rules apply. See below.');
+    expect(inView(pointer)).toBe(true);
+    // The section with the late rules is open on this page, so they are in view too.
+    const late = [...doc.querySelectorAll('main p')].find((p) => p.textContent?.includes('after 21 days but within 30 days'));
+    expect(inView(late)).toBe(true);
+  });
+
+  it('keeps the waitlist consent line, what we keep and the leave link in view with the details closed', () => {
+    const doc = dom(readFileSync(repo('web/index.html'), 'utf8'));
+    expect(doc.querySelectorAll('#updates ~ * details, section[aria-labelledby="updates"] details').length).toBeGreaterThan(0);
+    expect(inView(doc.querySelector('label[for="waitlist-consent"]'))).toBe(true);
+    expect(inView(doc.getElementById('waitlist-consent'))).toBe(true);
+    const keep = [...doc.querySelectorAll('p')].find((p) => p.textContent?.includes('We keep only your email address and the time you agreed'));
+    expect(inView(keep)).toBe(true);
+    expect(inView(doc.querySelector('a[href="/leave"]'))).toBe(true);
+  });
+});
