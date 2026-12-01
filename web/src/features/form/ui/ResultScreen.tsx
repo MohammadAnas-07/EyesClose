@@ -7,6 +7,8 @@ import { notesFor } from '../notes';
 import { letterForItem, type LetterChoice } from '../../letters/content';
 import { todayIso } from '../../letters/details';
 import { helpPages, helpRowsFor } from '../../help/content';
+import { longDate } from '../../help/render';
+import { paragraphs } from '../paragraphs';
 import { ChevronIcon, ExternalIcon, InfoIcon, LetterIcon, LockIcon } from './icons';
 
 interface Props {
@@ -210,6 +212,7 @@ function Item({
   onLetter?: () => void;
 }) {
   const id = `item-${item.id}`;
+  const link = 'inline-flex min-h-11 items-center gap-1 self-start text-sm font-medium underline decoration-ink/30 hover:decoration-ink';
   return (
     <li
       className={`rounded-card border p-4 transition-colors duration-fast ${
@@ -222,90 +225,105 @@ function Item({
           type="checkbox"
           checked={checked}
           onChange={onToggle}
-          aria-describedby={[item.official && `${id}-official`, item.links && `${id}-links`, item.suggestion && `${id}-suggestion`]
-            .filter(Boolean)
-            .join(' ')}
+          aria-describedby={`${id}-points`}
           className="tick mt-0.5 size-6 shrink-0 cursor-pointer appearance-none rounded-control border-2 border-line-control bg-surface transition-colors duration-fast checked:border-ink checked:bg-ink"
         />
-        <div className="flex min-w-0 flex-col gap-2">
-          <h3
-            className={`text-lg tracking-normal transition-colors duration-fast ${
-              checked ? 'text-ink-soft line-through decoration-ink/40' : ''
-            }`}
-          >
-            <label htmlFor={id} className="cursor-pointer">
-              {item.title}
+        <div className="flex min-w-0 flex-1 flex-col gap-3">
+          {/* The task comes first; the source-backed text it restates is in the details below. */}
+          <h3 className="tracking-normal">
+            <label htmlFor={id} className="flex cursor-pointer flex-col gap-0.5">
+              <span className="text-sm font-medium text-ink-soft">{item.title}</span>{' '}
+              <span
+                className={`text-xl text-pretty transition-colors duration-fast ${checked ? 'text-ink-soft line-through decoration-ink/40' : ''}`}
+              >
+                {item.action}
+              </span>
             </label>
           </h3>
-          {item.official && (
-            <div id={`${id}-official`}>
-              <p className="text-sm font-medium text-ink-soft">From the official page</p>
-              <p>{item.official}</p>
-            </div>
-          )}
-          {item.links && (
-            <div id={`${id}-links`}>
-              <p className="text-sm font-medium text-ink-soft">From each service's official page</p>
-              <ul className="flex flex-col gap-1">
-                {item.links.map((link) => (
-                  <li key={link.source}>
-                    <p>
-                      <span className="font-medium">{link.name}: </span>
-                      {link.text}
-                    </p>
-                    <a href={link.source} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-medium underline decoration-ink/30 hover:decoration-ink text-sm">
-                      Official page
-                      <ExternalIcon className="size-4" />
-                      <span className="sr-only">for {link.name} (opens in a new tab)</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {item.suggestion && (
-            <div id={`${id}-suggestion`}>
-              <p className="text-sm font-medium text-ink-soft">Our suggestion</p>
-              <p>{item.suggestion}</p>
-            </div>
-          )}
-          {item.contact && (
-            <p>
-              <span className="text-ink-soft">Who to contact: </span>
-              {item.contact}
-            </p>
-          )}
+          <ul id={`${id}-points`} className="flex list-disc flex-col gap-1 pl-5 marker:text-ink-soft">
+            {item.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+          {/* Always visible, also while the details are closed. */}
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            {item.verifiedBy === null && <span className="rounded-control bg-tint px-3 py-1">Not yet checked by a professional</span>}
+            {!hasSource(item) && <span className="rounded-control bg-note px-3 py-1 text-note-ink">Source needed</span>}
+            {item.partialCoverage && <span className="rounded-control bg-note px-3 py-1 text-note-ink">Partly covered</span>}
+          </div>
           {onLetter && (
-            <Button variant="secondary" onClick={onLetter} className="mt-1 self-start">
+            <Button variant="secondary" onClick={onLetter} className="self-start">
               <LetterIcon className="size-5" />
               Make this letter
             </Button>
           )}
-          <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-            {item.verifiedBy === null && <span className="rounded-control bg-tint px-3 py-1">Not yet checked by a professional</span>}
-            {item.source ? (
-              <a
-                href={item.source}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-1 font-medium underline decoration-ink/30 hover:decoration-ink"
-              >
-                Official page
-                <ExternalIcon className="size-4" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            ) : (
-              !hasSource(item) && <span className="rounded-control bg-note px-3 py-1 text-note-ink">Source needed</span>
-            )}
-            {item.partialCoverage && (
-              <>
-                <span className="rounded-control bg-note px-3 py-1 text-note-ink">Partly covered</span>
-                <p className="basis-full text-ink-soft">{item.partialCoverage}</p>
-              </>
-            )}
-          </div>
+          <details className="group border-t border-line-strong">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 pt-2 font-medium [&::-webkit-details-marker]:hidden">
+              Details and source
+              <ChevronIcon className="size-5 shrink-0 text-ink-soft transition-transform duration-fast group-open:rotate-180" />
+            </summary>
+            <div className="flex flex-col gap-4 pt-2">
+              {item.official && (
+                <div className="flex flex-col gap-1">
+                  <p className="text-sm font-medium text-ink-soft">From the official page</p>
+                  {paragraphs(item.official).map((text) => (
+                    <p key={text}>{text}</p>
+                  ))}
+                  {item.source && (
+                    <SourceLink href={item.source} checkedOn={item.lastChecked} className={link} />
+                  )}
+                </div>
+              )}
+              {item.links && (
+                <div className="flex flex-col gap-1">
+                  <p className="text-sm font-medium text-ink-soft">From each service's official page</p>
+                  <ul className="flex flex-col gap-3">
+                    {item.links.map((l) => (
+                      <li key={l.source} className="flex flex-col gap-1">
+                        {paragraphs(l.text).map((text, n) => (
+                          <p key={text}>
+                            {n === 0 && <span className="font-medium">{l.name}: </span>}
+                            {text}
+                          </p>
+                        ))}
+                        <SourceLink href={l.source} checkedOn={l.lastChecked} name={l.name} className={link} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {item.suggestion && (
+                <div className="flex flex-col gap-1">
+                  <p className="text-sm font-medium text-ink-soft">Our suggestion</p>
+                  {paragraphs(item.suggestion).map((text) => (
+                    <p key={text}>{text}</p>
+                  ))}
+                </div>
+              )}
+              {item.contact && (
+                <p>
+                  <span className="text-ink-soft">Who to contact: </span>
+                  {item.contact}
+                </p>
+              )}
+              {item.partialCoverage && <p className="text-ink-soft">{item.partialCoverage}</p>}
+            </div>
+          </details>
         </div>
       </div>
     </li>
+  );
+}
+
+function SourceLink({ href, checkedOn, name, className }: { href: string; checkedOn: string | null; name?: string; className: string }) {
+  return (
+    <p className="flex flex-wrap items-center gap-x-3 text-sm text-ink-soft">
+      <a href={href} target="_blank" rel="noopener noreferrer" className={`${className} text-ink`}>
+        Official page
+        <ExternalIcon className="size-4" />
+        <span className="sr-only">{name ? `for ${name} ` : ''}(opens in a new tab)</span>
+      </a>
+      {checkedOn && <span>Source checked on {longDate(checkedOn)}</span>}
+    </p>
   );
 }

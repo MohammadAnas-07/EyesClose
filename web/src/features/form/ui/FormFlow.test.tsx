@@ -19,7 +19,7 @@ describe('FormFlow', () => {
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(headings).toEqual(['Your letters', 'Good to know', 'First 7 days', 'Weeks 2 to 4', 'Later', 'If your situation is harder']);
     const first = within(screen.getByRole('region', { name: 'First 7 days' })).getAllByRole('heading', { level: 3 });
-    expect(first.map((h) => h.textContent)).toEqual([
+    expect(first.map((h) => h.querySelector('label > span')?.textContent)).toEqual([
       'Get the death certificate',
       'Jio mobile number',
       'PhonePe',
@@ -35,7 +35,7 @@ describe('FormFlow', () => {
     expect(screen.getAllByText('Our suggestion').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Not yet checked by a professional').length).toBeGreaterThan(0);
 
-    fireEvent.click(screen.getByLabelText('Jio mobile number'));
+    fireEvent.click(screen.getByLabelText(/^Jio mobile number /));
     expect(screen.getByText(/^1 of \d+ steps ticked$/)).toBeInTheDocument();
   });
 
