@@ -2,6 +2,7 @@
   "name": "@eyesclose/server",
   "private": true,
   "version": "0.0.0",
+  "license": "MIT",
   "type": "module",
   "description": "Tiny backend for the waitlist, feedback and anonymous counters only. Never receives form answers.",
   "scripts": {
