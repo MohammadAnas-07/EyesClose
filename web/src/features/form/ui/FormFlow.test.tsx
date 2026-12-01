@@ -15,7 +15,7 @@ describe('FormFlow', () => {
     render(<FormFlow />);
     answerAll();
     expect(screen.getByRole('heading', { level: 1, name: 'Your checklist' })).toBeInTheDocument();
-    expect(screen.getByText('For Test Name Markerone')).toBeInTheDocument();
+    expect(screen.getByText(/^For Test Name Markerone: \d+ steps, grouped by time\.$/)).toBeInTheDocument();
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(headings).toEqual(['Do these first', 'Your letters', 'Good to know', 'First 7 days', 'Weeks 2 to 4', 'Later', 'If your situation is harder']);
     const titles = (region: string) =>

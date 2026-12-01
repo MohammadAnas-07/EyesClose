@@ -54,10 +54,9 @@ export function ResultScreen({ answers, items, checked, dispatch }: Props) {
         <h1 tabIndex={-1} className="text-title text-balance outline-none">
           Your checklist
         </h1>
-        {answers.name && <p className="text-lg">For {answers.name}</p>}
-        <p className="text-ink-soft">
-          Start with the first group, and take one step at a time. Ticks stay only while this page is
-          open.
+        <p className="text-lg">
+          {answers.name && `For ${answers.name}: `}
+          {total} {total === 1 ? 'step' : 'steps'}, grouped by time.
         </p>
       </div>
 
