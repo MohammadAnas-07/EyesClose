@@ -61,7 +61,7 @@ const bankLetter = JSON.parse(
   readFileSync(new URL('../content/letters/bank-covering-letter.json', import.meta.url), 'utf8'),
 ) as Letter;
 
-/** The real pages, for the sitemap. The 404 page is left out on purpose. */
+/** The real pages. The sitemap lists all but /leave. The 404 page is left out on purpose. */
 export const PAGES = ['/', '/start', '/data', '/help', ...helpPages.map((p) => `/help/${p.slug}`), '/leave'];
 /** The pages /api/leave sends people to. Not in the sitemap. */
 export const LEAVE_RESULTS = ['/leave/done', '/leave/check', '/leave/error'];
@@ -119,7 +119,8 @@ function siteFiles(): Plugin {
         fileName: 'robots.txt',
         source: `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
       });
-      const urls = PAGES.map((p) => `  <url><loc>${SITE_URL}${p === '/' ? '/' : p}</loc></url>`).join('\n');
+      // /leave is marked noindex, so it stays out of the sitemap.
+      const urls = PAGES.filter((p) => p !== '/leave').map((p) => `  <url><loc>${SITE_URL}${p === '/' ? '/' : p}</loc></url>`).join('\n');
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',

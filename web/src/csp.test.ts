@@ -20,7 +20,7 @@ function directivesFor(path: string) {
   };
 }
 
-const PATHS = ['/', '/start', '/start/x', '/data', '/help/no-nominee', '/api/waitlist', '/api/leave', '/does-not-exist'];
+const PATHS = ['/', '/start', '/start/x', '/data', '/help', '/help/no-nominee', '/assets/x.js', '/og-image.png', '/sitemap.xml', '/api/waitlist', '/api/leave', '/does-not-exist'];
 const LEAVE = ['/leave', '/leave/', '/leave/done', '/leave/check', '/leave/error', '/leave/index.html'];
 
 describe('Content-Security-Policy', () => {
@@ -51,6 +51,8 @@ describe('Content-Security-Policy', () => {
       const { directives } = directivesFor(path);
       expect(directives.get('frame-ancestors')).toEqual(["'none'"]);
       expect(directives.get('object-src')).toEqual(["'none'"]);
+      // 'none' is stricter than 'self': the pages use no <base> tag.
+      expect(directives.get('base-uri')).toEqual(["'none'"]);
       expect(directives.get('require-trusted-types-for')).toEqual(["'script'"]);
     }
     for (const path of PATHS) expect(directivesFor(path).directives.get('form-action'), path).toEqual(["'none'"]);
@@ -74,9 +76,22 @@ describe('Content-Security-Policy', () => {
           'Referrer-Policy',
           'Strict-Transport-Security',
           'X-Content-Type-Options',
+          'X-Frame-Options',
         ].sort(),
       );
       expect(headers['Referrer-Policy']).toBe('no-referrer');
+      expect(headers['X-Content-Type-Options']).toBe('nosniff');
+      expect(headers['X-Frame-Options']).toBe('DENY');
+      // No preload: getting off the browsers' preload list is slow and hard.
+      expect(headers['Strict-Transport-Security']).toBe('max-age=63072000; includeSubDomains');
+      expect(headers['Permissions-Policy']).toBe('camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()');
+    }
+  });
+
+  it('sends each header from one rule only, so no path gets two values', () => {
+    for (const path of [...PATHS, ...LEAVE]) {
+      const keys = vercel.headers.filter((r) => new RegExp(`^${r.source}$`).test(path)).flatMap((r) => r.headers.map((h) => h.key));
+      expect(keys.length, path).toBe(new Set(keys).size);
     }
   });
 });

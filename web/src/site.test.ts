@@ -321,10 +321,28 @@ describe('the built site', () => {
 
   it('has a data page, robots.txt, a sitemap of the real pages and a share image', async () => {
     expect((await get('/data')).status).toBe(200);
-    expect((await get('/robots.txt')).body).toContain('Sitemap: ');
-    const sitemap = (await get('/sitemap.xml')).body;
-    for (const path of PAGES) expect(sitemap).toContain(`${path}</loc>`);
+    expect((await get('/robots.txt')).body).toBe('User-agent: *\nAllow: /\n\nSitemap: https://eyesclose.example/sitemap.xml\n');
+    // Every page we list is in the sitemap unless it is marked noindex, and every sitemap URL is a real page.
+    const locs = [...(await get('/sitemap.xml')).body.matchAll(/<loc>https:\/\/eyesclose\.example([^<]*)<\/loc>/g)].map((m) => m[1]!);
+    const indexed: string[] = [];
+    for (const path of PAGES) if (!(await get(path)).body.includes('<meta name="robots" content="noindex" />')) indexed.push(path);
+    expect(locs).toEqual(indexed);
+    expect(locs).not.toContain('/leave');
+    for (const path of locs) expect((await get(path)).status, path).toBe(200);
     expect((await fetch(`${base}/og-image.png`)).headers.get('content-type')).toBe('image/png');
+  });
+
+  it('keeps every page title at 30 to 60 characters and every description at 70 to 160', async () => {
+    const text = (s: string) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+    for (const path of PAGES) {
+      const body = (await get(path)).body;
+      const t = text(title(body)!);
+      const d = text(/<meta name="description" content="([^"]*)"/.exec(body)![1]!);
+      expect(t.length, `${path}: ${t}`).toBeGreaterThanOrEqual(30);
+      expect(t.length, `${path}: ${t}`).toBeLessThanOrEqual(60);
+      expect(d.length, `${path}: ${d}`).toBeGreaterThanOrEqual(70);
+      expect(d.length, `${path}: ${d}`).toBeLessThanOrEqual(160);
+    }
   });
 
   it('gives every page the favicon links, and every real page the share image tags with an absolute https URL', async () => {
@@ -391,7 +409,7 @@ describe('the dev server (npm run dev)', () => {
         ['/start', 'Start the checklist | EyesClose'],
         ['/start/some/old/link', 'Start the checklist | EyesClose'],
         ['/data', 'How we handle your data | EyesClose'],
-        ['/help', 'Harder situations | EyesClose'],
+        ['/help', 'Help for harder situations | EyesClose'],
         ['/help/no-nominee', 'If there is no nominee | EyesClose'],
       ]) {
         const res = await fetch(url + path);
