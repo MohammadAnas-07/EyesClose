@@ -321,9 +321,14 @@ describe('the built site', () => {
 
   it('has a data page, robots.txt, a sitemap of the real pages and a share image', async () => {
     expect((await get('/data')).status).toBe(200);
-    expect((await get('/robots.txt')).body).toContain('Sitemap: ');
-    const sitemap = (await get('/sitemap.xml')).body;
-    for (const path of PAGES) expect(sitemap).toContain(`${path}</loc>`);
+    expect((await get('/robots.txt')).body).toBe('User-agent: *\nAllow: /\n\nSitemap: https://eyesclose.example/sitemap.xml\n');
+    // Every page we list is in the sitemap unless it is marked noindex, and every sitemap URL is a real page.
+    const locs = [...(await get('/sitemap.xml')).body.matchAll(/<loc>https:\/\/eyesclose\.example([^<]*)<\/loc>/g)].map((m) => m[1]!);
+    const indexed: string[] = [];
+    for (const path of PAGES) if (!(await get(path)).body.includes('<meta name="robots" content="noindex" />')) indexed.push(path);
+    expect(locs).toEqual(indexed);
+    expect(locs).not.toContain('/leave');
+    for (const path of locs) expect((await get(path)).status, path).toBe(200);
     expect((await fetch(`${base}/og-image.png`)).headers.get('content-type')).toBe('image/png');
   });
 
