@@ -108,7 +108,8 @@ const list = (items: string[]) =>
   `<ul class="flex list-disc flex-col gap-3 pl-5 marker:text-ink-soft">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
 
 export function helpPageHead(page: HelpPage): string {
-  return head(page.title, page.description, `/help/${page.slug}`);
+  // The card text alone is too short for search results, so the head adds what every help page holds.
+  return head(page.title, `${page.description} What the official pages say, with links.`, `/help/${page.slug}`);
 }
 
 const chevron = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="size-5 shrink-0 text-ink-soft transition-transform duration-fast group-open:rotate-180"><path d="m6 9 6 6 6-6" /></svg>`;
@@ -215,7 +216,7 @@ export function helpPageBody(page: HelpPage): string {
 }
 
 export function helpIndexHead(): string {
-  return head('Harder situations', 'What official sources say when the usual steps do not fit: no death certificate, no nominee, no will, a joint account, a death abroad, or a police case.', '/help');
+  return head('Help for harder situations', 'What official sources say when the usual steps do not fit: no death certificate, no nominee, no will, a joint account, a death abroad, or a police case.', '/help');
 }
 
 export function helpIndexBody(pages: HelpPage[]): string {

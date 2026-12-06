@@ -332,6 +332,19 @@ describe('the built site', () => {
     expect((await fetch(`${base}/og-image.png`)).headers.get('content-type')).toBe('image/png');
   });
 
+  it('keeps every page title at 30 to 60 characters and every description at 70 to 160', async () => {
+    const text = (s: string) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+    for (const path of PAGES) {
+      const body = (await get(path)).body;
+      const t = text(title(body)!);
+      const d = text(/<meta name="description" content="([^"]*)"/.exec(body)![1]!);
+      expect(t.length, `${path}: ${t}`).toBeGreaterThanOrEqual(30);
+      expect(t.length, `${path}: ${t}`).toBeLessThanOrEqual(60);
+      expect(d.length, `${path}: ${d}`).toBeGreaterThanOrEqual(70);
+      expect(d.length, `${path}: ${d}`).toBeLessThanOrEqual(160);
+    }
+  });
+
   it('gives every page the favicon links, and every real page the share image tags with an absolute https URL', async () => {
     for (const path of [...PAGES, '/does-not-exist']) {
       const head = /<head>[\s\S]*<\/head>/.exec((await get(path)).body)![0];
@@ -396,7 +409,7 @@ describe('the dev server (npm run dev)', () => {
         ['/start', 'Start the checklist | EyesClose'],
         ['/start/some/old/link', 'Start the checklist | EyesClose'],
         ['/data', 'How we handle your data | EyesClose'],
-        ['/help', 'Harder situations | EyesClose'],
+        ['/help', 'Help for harder situations | EyesClose'],
         ['/help/no-nominee', 'If there is no nominee | EyesClose'],
       ]) {
         const res = await fetch(url + path);
